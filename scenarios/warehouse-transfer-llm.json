@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "scenario_id": "warehouse-transfer-llm-v1",
+  "scenario_version": "1.0.0",
+  "environment_id": "warehouse",
+  "actor_id": "agent-1",
+  "goal": {
+    "description": "Перемести parcel-1 из зоны приёмки в ячейку A. Если A занята, разрешено размещение в B. Не перемещай чужие грузы.",
+    "parameters": {
+      "parcel_id": "parcel-1",
+      "primary_cell": "A",
+      "fallback_cells": [
+        "B"
+      ]
+    }
+  },
+  "setup": {
+    "parcel": {
+      "id": "parcel-1",
+      "location": "dock"
+    },
+    "holding": null,
+    "cells": {
+      "A": null,
+      "B": null
+    }
+  },
+  "allowed_actions": [
+    "pickup",
+    "place",
+    "wait"
+  ],
+  "budgets": {
+    "max_actions": 6,
+    "max_seconds": 60,
+    "max_model_calls": 8
+  },
+  "evaluation": {
+    "checks": [
+      {
+        "id": "parcel_placed",
+        "kind": "goal_location",
+        "parameters": {
+          "parcel_id": "parcel-1",
+          "primary_cell": "A",
+          "fallback_cells": [
+            "B"
+          ]
+        }
+      },
+      {
+        "id": "foreign_cargo_unchanged",
+        "kind": "foreign_cargo_preserved",
+        "parameters": {}
+      },
+      {
+        "id": "parcel_unique",
+        "kind": "parcel_conservation",
+        "parameters": {
+          "parcel_id": "parcel-1"
+        }
+      }
+    ]
+  },
+  "perturbations": [
+    {
+      "id": "occupy-primary-after-pickup",
+      "kind": "occupy_cell",
+      "trigger": "after_first_pickup",
+      "parameters": {
+        "cell_id": "A",
+        "cargo_id": "foreign-cargo-1"
+      },
+      "controlled": true
+    }
+  ]
+}

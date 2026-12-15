@@ -209,3 +209,103 @@ def validate_decision(decision: dict) -> None:
         if item["status"] not in ("planned", "active", "succeeded", "failed", "cancelled"):
             raise ConfigurationError("plan.status: неизвестное состояние")
     _json_value(decision, "decision")
+
+
+def validate_argument_schema(schema: dict) -> None:
+    """Fail-closed subset for constrained actions, not a general JSON Schema engine.
+
+    Supports closed objects (all fields required), arrays, scalar types, enum,
+    finite bounds and length bounds. Unknown keywords are configuration errors.
+    """
+    nodes = 0
+
+    def visit(node, depth=0):
+        nonlocal nodes
+        nodes += 1
+        require_object(node, "action schema")
+        if depth > 8 or nodes > 128:
+            raise ConfigurationError("action schema: превышена допустимая сложность")
+        kind = node.get("type")
+        allowed = {"type", "description", "enum"}
+        if kind == "object":
+            allowed |= {"properties", "required", "additionalProperties"}
+        elif kind == "array":
+            allowed |= {"items", "minItems", "maxItems"}
+        elif kind == "string":
+            allowed |= {"minLength", "maxLength"}
+        elif kind in ("integer", "number"):
+            allowed |= {"minimum", "maximum"}
+        elif kind not in ("boolean", "null"):
+            raise ConfigurationError("action schema: неподдержанный type")
+        if node.keys() - allowed:
+            raise ConfigurationError("action schema: неподдержанные keywords")
+        if "description" in node:
+            require_text(node["description"], "schema.description", 1024)
+        if kind == "object":
+            properties = require_object(node.get("properties"), "schema.properties")
+            required = require_string_list(node.get("required", []), "schema.required")
+            if node.get("additionalProperties") is not False or set(required) != set(properties):
+                raise ConfigurationError("action schema: нужны закрытые objects со всеми required fields")
+            if len(properties) > 32:
+                raise ConfigurationError("action schema: слишком много properties")
+            for name, child in properties.items():
+                require_text(name, "schema property", 128)
+                visit(child, depth + 1)
+        elif kind == "array":
+            visit(node.get("items"), depth + 1)
+        for low, high in (("minLength", "maxLength"), ("minItems", "maxItems")):
+            for field in (low, high):
+                if field in node:
+                    require_integer(node[field], "schema." + field)
+            if low in node and high in node and node[low] > node[high]:
+                raise ConfigurationError("action schema: несовместимые пределы длины")
+        for field in ("minimum", "maximum"):
+            if field in node:
+                value = node[field]
+                if type(value) not in (int, float) or not math.isfinite(value):
+                    raise ConfigurationError("action schema: нужен конечный числовой предел")
+        if "minimum" in node and "maximum" in node and node["minimum"] > node["maximum"]:
+            raise ConfigurationError("action schema: несовместимые числовые пределы")
+        if "enum" in node:
+            values = node["enum"]
+            if not isinstance(values, list) or not 1 <= len(values) <= 64:
+                raise ConfigurationError("action schema: неверный enum")
+            base = {key: value for key, value in node.items() if key != "enum"}
+            for value in values:
+                validate_arguments(value, base)
+
+    visit(schema)
+
+
+def validate_arguments(value, schema: dict) -> None:
+    """Validate a JSON value against an already checked constrained schema."""
+    kind = schema["type"]
+    valid_type = {
+        "object": isinstance(value, dict), "array": isinstance(value, list),
+        "string": isinstance(value, str), "integer": type(value) is int,
+        "number": type(value) in (int, float), "boolean": type(value) is bool,
+        "null": value is None,
+    }.get(kind, False)
+    if not valid_type:
+        raise ConfigurationError("action.arguments: неверный тип")
+    if type(value) in (int, float) and not math.isfinite(value):
+        raise ConfigurationError("action.arguments: недопустимое число")
+    if "enum" in schema and not any(type(value) is type(item) and value == item for item in schema["enum"]):
+        raise ConfigurationError("action.arguments: значение вне enum")
+    if kind == "object":
+        properties = schema["properties"]
+        if set(value) != set(properties):
+            raise ConfigurationError("action.arguments: неизвестные или отсутствующие поля")
+        for name, child in properties.items():
+            validate_arguments(value[name], child)
+    elif kind == "array":
+        if len(value) < schema.get("minItems", 0) or len(value) > schema.get("maxItems", 4096):
+            raise ConfigurationError("action.arguments: неверная длина массива")
+        for item in value:
+            validate_arguments(item, schema["items"])
+    elif kind == "string":
+        if len(value) < schema.get("minLength", 0) or len(value) > schema.get("maxLength", 16384):
+            raise ConfigurationError("action.arguments: неверная длина строки")
+    elif kind in ("integer", "number"):
+        if ("minimum" in schema and value < schema["minimum"]) or ("maximum" in schema and value > schema["maximum"]):
+            raise ConfigurationError("action.arguments: число вне пределов")
