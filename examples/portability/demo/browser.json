@@ -1,0 +1,85 @@
+{
+  "browser": "Chrome 159.0.8154.59",
+  "tool": "Playwright MCP",
+  "viewport": [
+    1440,
+    940
+  ],
+  "run_id": "4d5b7a4c-f81e-4e14-abcf-6cfc7a1191b2",
+  "imports": [
+    "warehouse-scripted-67",
+    "warehouse-llm-67",
+    "warehouse-scripted-68",
+    "warehouse-llm-68",
+    "warehouse-scripted-69",
+    "warehouse-llm-69"
+  ],
+  "replay_requests": [],
+  "replay_speed": 2,
+  "position": "14/14",
+  "page_errors": [
+    "favicon.ico 404"
+  ],
+  "capture": {
+    "fps": 5,
+    "frames": 135,
+    "width": 1440,
+    "height": 1060,
+    "duration_seconds": 27,
+    "encoder": "libx264"
+  },
+  "files": {
+    "plan.png": {
+      "sha256": "2f6d90030e2c71ec81f3416fbc1f66d05c9a5bbd2ddcb18a1422efe47b444ed8",
+      "events": {
+        "7": "5b71fa00-a9d9-4c11-82f4-26705a6de46f"
+      }
+    },
+    "causal.png": {
+      "sha256": "304b509889288321e94be83dfd6e2f65061bacd14429baad50906b3816119981",
+      "events": {
+        "11": "f63d3a19-4791-4aa2-aa66-3ca1c76b6f3e"
+      }
+    },
+    "final.png": {
+      "sha256": "7a4f79e08e62f93064870541f704792fa09de2538683e8af14b1468a63764c7e",
+      "events": {
+        "14": "33c02a07-6072-41e6-96f1-2c79615619d8"
+      }
+    },
+    "demo.mp4": {
+      "sha256": "6b4225a6d48d02d484b2453d1eb386f4c3fd41ae19ea063a36e16d62783d7ca8",
+      "events": {
+        "3": "148eccbc-d2a9-4b17-9a61-8d104c78dff0",
+        "4": "fdd943b4-1119-45ba-af75-d25d61207f1f",
+        "5": "a5b98278-fe20-4972-9d18-384998c8fad8",
+        "6": "ae41ee9f-81f2-4c2b-a07e-d2a7aad9ec70",
+        "7": "5b71fa00-a9d9-4c11-82f4-26705a6de46f",
+        "8": "79e6935d-bb53-4c46-ae65-bd983ec91589",
+        "9": "134d1ef7-f869-4ad0-a6d1-49e1469a8dc5",
+        "10": "d1f08a1d-1cb4-4603-aeca-1905d7611c43",
+        "11": "f63d3a19-4791-4aa2-aa66-3ca1c76b6f3e",
+        "12": "10be1889-75b6-4206-bc44-9f6cdd44ee43",
+        "13": "8217019e-d090-4379-b8ca-0ead32e21576",
+        "14": "33c02a07-6072-41e6-96f1-2c79615619d8"
+      }
+    },
+    "demo.srt": {
+      "sha256": "75806c1714a6f553e3399ad13684cdaf60321bd03724b3fb4fbc51fafb644979",
+      "events": {
+        "3": "148eccbc-d2a9-4b17-9a61-8d104c78dff0",
+        "4": "fdd943b4-1119-45ba-af75-d25d61207f1f",
+        "5": "a5b98278-fe20-4972-9d18-384998c8fad8",
+        "6": "ae41ee9f-81f2-4c2b-a07e-d2a7aad9ec70",
+        "7": "5b71fa00-a9d9-4c11-82f4-26705a6de46f",
+        "8": "79e6935d-bb53-4c46-ae65-bd983ec91589",
+        "9": "134d1ef7-f869-4ad0-a6d1-49e1469a8dc5",
+        "10": "d1f08a1d-1cb4-4603-aeca-1905d7611c43",
+        "11": "f63d3a19-4791-4aa2-aa66-3ca1c76b6f3e",
+        "12": "10be1889-75b6-4206-bc44-9f6cdd44ee43",
+        "13": "8217019e-d090-4379-b8ca-0ead32e21576",
+        "14": "33c02a07-6072-41e6-96f1-2c79615619d8"
+      }
+    }
+  }
+}

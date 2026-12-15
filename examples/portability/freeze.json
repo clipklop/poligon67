@@ -1,0 +1,213 @@
+{
+  "series": "mvp-01",
+  "scope": "warehouse_only",
+  "source_sha": "5e0f53983aafb0458150476e0bd568f29ca69505",
+  "dirty": false,
+  "python": "3.14.10",
+  "system": "Darwin",
+  "machine": "arm64",
+  "core_version": "0.1.0",
+  "model": {
+    "ts": "2026-12-15T13:08:46.141398+00:00",
+    "version": "0.40.21",
+    "name": "inkling-2-mini:26b-a5b-nvfp4",
+    "digest": "d183b1321cb57f018c738d2a826d70f575656fbcb7cec67f333d15b0f6a3d178",
+    "size": 20188097680,
+    "details": {
+      "family": "inkling2_loop",
+      "parameter_size": "26.4B",
+      "quantization_level": "nvfp4",
+      "format": "safetensors"
+    },
+    "capabilities": [
+      "completion",
+      "vision",
+      "tools",
+      "thinking"
+    ],
+    "context": {
+      "inkling2_loop.context_length": 1048576
+    },
+    "remote_fields_set": {
+      "remote_host": false,
+      "remote_model": false
+    },
+    "initial": {
+      "loaded": false
+    }
+  },
+  "config": {
+    "P67_LLM_BASE_URL": "http://127.0.0.1:11434/v1",
+    "P67_LLM_MODEL": "inkling-2-mini:26b-a5b-nvfp4",
+    "P67_LLM_TOKEN_LIMIT_FIELD": "max_tokens",
+    "P67_LLM_MAX_COMPLETION_TOKENS": "2048",
+    "P67_LLM_RESPONSE_FORMAT": "json_schema",
+    "P67_LLM_TIMEOUT_SECONDS": "60",
+    "P67_LLM_MAX_ATTEMPTS": "2"
+  },
+  "temperature": null,
+  "warmup": false,
+  "seed_scope": "scenario_only",
+  "profiles": {
+    "warehouse": {
+      "scenario": "scenarios/warehouse-transfer-llm.json",
+      "sha256": "b72afedae355a7d77864e017a08473bfdd8e58cfb443f8b629b618ba99ef9401",
+      "version": "1.0.0",
+      "adapter_version": "0.1.0",
+      "budgets": {
+        "max_actions": 6,
+        "max_seconds": 60,
+        "max_model_calls": 8
+      },
+      "allowed_actions": [
+        "pickup",
+        "place",
+        "wait"
+      ],
+      "reset": "new_process_and_reset"
+    },
+    "gsa67": {
+      "scenario": "scenarios/gsa67-courier.json",
+      "sha256": "202c995626fcb9aeacf990300d5f997fd4b28320657f53f6e7f17a6cc19f1d53",
+      "version": "1.0.0",
+      "adapter_version": "0.1.0",
+      "budgets": {
+        "max_actions": 6,
+        "max_seconds": 300,
+        "max_model_calls": 8
+      },
+      "allowed_actions": [
+        "walk_hub",
+        "take_order",
+        "walk_drop",
+        "deliver"
+      ],
+      "reset": null
+    }
+  },
+  "slots": [
+    {
+      "slot": "warehouse-scripted-67",
+      "environment_id": "warehouse",
+      "controller_kind": "scripted",
+      "seed": 67,
+      "eligible": true
+    },
+    {
+      "slot": "warehouse-llm-67",
+      "environment_id": "warehouse",
+      "controller_kind": "llm",
+      "seed": 67,
+      "eligible": true
+    },
+    {
+      "slot": "warehouse-scripted-68",
+      "environment_id": "warehouse",
+      "controller_kind": "scripted",
+      "seed": 68,
+      "eligible": true
+    },
+    {
+      "slot": "warehouse-llm-68",
+      "environment_id": "warehouse",
+      "controller_kind": "llm",
+      "seed": 68,
+      "eligible": true
+    },
+    {
+      "slot": "warehouse-scripted-69",
+      "environment_id": "warehouse",
+      "controller_kind": "scripted",
+      "seed": 69,
+      "eligible": true
+    },
+    {
+      "slot": "warehouse-llm-69",
+      "environment_id": "warehouse",
+      "controller_kind": "llm",
+      "seed": 69,
+      "eligible": true
+    },
+    {
+      "slot": "gsa67-scripted-67",
+      "environment_id": "gsa67",
+      "controller_kind": "scripted",
+      "seed": 67,
+      "eligible": false
+    },
+    {
+      "slot": "gsa67-llm-67",
+      "environment_id": "gsa67",
+      "controller_kind": "llm",
+      "seed": 67,
+      "eligible": false
+    },
+    {
+      "slot": "gsa67-scripted-68",
+      "environment_id": "gsa67",
+      "controller_kind": "scripted",
+      "seed": 68,
+      "eligible": false
+    },
+    {
+      "slot": "gsa67-llm-68",
+      "environment_id": "gsa67",
+      "controller_kind": "llm",
+      "seed": 68,
+      "eligible": false
+    },
+    {
+      "slot": "gsa67-scripted-69",
+      "environment_id": "gsa67",
+      "controller_kind": "scripted",
+      "seed": 69,
+      "eligible": false
+    },
+    {
+      "slot": "gsa67-llm-69",
+      "environment_id": "gsa67",
+      "controller_kind": "llm",
+      "seed": 69,
+      "eligible": false
+    }
+  ],
+  "files_sha256": {
+    "console/app.js": "6d6aa750683ff906e4a19cfc6309db670deb63272dca76a4b46d2316b8e32e47",
+    "console/console.css": "b731d59145e8fa39265db09a318e533a980dcd0f6b3205a816ebedcc97a806ac",
+    "console/index.html": "140b7b643c00b21a650e3b12914082ef33cc9596ca3ae3eb47688f6c27d53f5d",
+    "console/sample.js": "d84b2e2b9b6ecfa1ed7c8b68ee826b3542416aa7b7558409fa215ce762006ae6",
+    "console/trace.js": "b1dce011359192352fda97f9fca9db500dffc08dc3ee4076473e9ed2a3418a73",
+    "contracts/action-result.schema.json": "109371aea140294c1d95427422c36d290e086a1524a08954f41bbb04742338c7",
+    "contracts/action.schema.json": "4dd6314802684126aa250d0594f97dc32de144791314b2709e46e1224ee9750f",
+    "contracts/adapter.md": "d12a565a176a45eaa1c3f90716dbc4fb73ae0cb58a7d10387a2343729d35ae92",
+    "contracts/event.schema.json": "edb94296e565645b5820eed90f0d5fd40f8732424848a874dd3d1e6f5254c919",
+    "contracts/observation.schema.json": "f16608a6b9f8bbe6af5a856157bd6157215a7df66b903ebf070767cba4fa5cef",
+    "contracts/report.schema.json": "fe8fa88611cd4d6020d9667ebc66177101d5a5cf499b4b9de0c54c682a16eab2",
+    "contracts/scenario.schema.json": "df3a56afc2a5dc79d6f2a2162a20bad93eac95c69dced3d1acbb6a475237be34",
+    "poligon67/__init__.py": "44017d5b82eaac901c8b6e15ecb093cca60f58bc1e474d64008d9c2c4f49fd4d",
+    "poligon67/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "poligon67/adapters/__init__.py": "e4214403b91348725ad7523d6298a5486a6e488c242390dfa4a202c2ecc99af0",
+    "poligon67/adapters/gsa67.py": "99106bce1dd0bf2ee13327310f2162fe91a5ad0aaf5be07b4f5b2bc7b43978dc",
+    "poligon67/adapters/studio.py": "9f32bb429b3af3b99c62dd18d53dfd532b81c5e77bb2483e6814f1c7abe73900",
+    "poligon67/adapters/warehouse.py": "82e9ecb25ceabdb929061ace7a4407b1f498a86d064ae82d8960441df489388f",
+    "poligon67/cli.py": "7e80c67765c642d44ccaf47397c93e8f546b42ff6ed3d0ae98122a99dd13c7e4",
+    "poligon67/controllers/__init__.py": "af793894ca4fdd09daa342639e875542baddb56d999b288c0a82163b3f39b428",
+    "poligon67/controllers/llm.py": "38afbbc8776962776635d6545b929bda151a1d283dbf407c11451f15949d570b",
+    "poligon67/controllers/scripted.py": "e4ce5db322841d4ed1ba7275044afbe81ae8f853da1086b5bf3e16f67c1f66b2",
+    "poligon67/core/__init__.py": "439e50bd90adc90a3a90bf9af60270edfb6e8315f94244999b0a4160c3f5ba68",
+    "poligon67/core/events.py": "59bbe048044c59598b39735a6322b26d0ef84d51654d95efa1400fac3f8b948c",
+    "poligon67/core/interfaces.py": "e6a716b8def099f288768510d168ed6328dffd2e830514704c92c13d6a2f0f96",
+    "poligon67/core/model_budget.py": "20130d92d2b00efd05598298c60b16f18b0a20b3ca1d7a6a27e62f409a84ea20",
+    "poligon67/core/runner.py": "c1c6fcd0eb53d5900f3e3c7ab4a9d81ad64dd805acc59bd5ad74ec3c4527577b",
+    "poligon67/providers/__init__.py": "b6787f6d850bc5ebaf913920c33137ab8cb3e202c7119d8aeeff63f231f656f8",
+    "poligon67/providers/openai_compatible.py": "121121acdd27c1156c2a47fce43803201d2142a4438ec23d3cfa32a78e685dab",
+    "poligon67/validation.py": "c8c0d99afa899d8bd1be1921a2a775c09e174da7dbd37a2a970b824103704516"
+  },
+  "studio": {
+    "manifest": "examples/gsa67/preflight.json",
+    "sha256": "a28e85f706c5207119ed59584b7e3fbb13ed905e546202dc833480af7eb23f75",
+    "game_source": "7f6593f80e5b9c98721d61bc9c7f0447a3e5bc76",
+    "game_build": null,
+    "blocker": "Только облачный Terminal67, нет одобренной изолированной сессии города и источника связанной выплаты"
+  }
+}

@@ -34,3 +34,24 @@ class WarehouseController:
             reason = f"Основная ячейка {primary} свободна, груз удерживается участником"
         return {"kind": "action", "name": "place", "arguments": {"parcel_id": target, "cell_id": destination},
                 "reason": reason, "plan": plan}
+
+
+class CourierController:
+    """Выбирает шаг только по публичному HUD и разрешениям текущей сессии."""
+
+    kind = "scripted"
+
+    def decide(self, goal: dict, observation: dict, capabilities: dict, history: list[dict]) -> dict:
+        data = observation["data"]
+        if data["destination"]:
+            name = "deliver" if data["at_drop"] else "walk_drop"
+        elif any(item["observation"]["data"]["destination"] for item in history):
+            return {"kind": "stop", "reason": "Заказ исчез из наблюдения", "plan": []}
+        else:
+            name = "take_order" if data["at_hub"] else "walk_hub"
+        if name not in capabilities["action_schemas"]:
+            return {"kind": "stop", "reason": "Требуемое действие недоступно", "plan": []}
+        reason = {"walk_hub": "До киоска нужно дойти", "take_order": "У киоска можно взять заказ",
+                  "walk_drop": "Виден адрес получателя", "deliver": "Игрок рядом с адресатом"}[name]
+        return {"kind": "action", "name": name, "arguments": {}, "reason": reason,
+                "plan": [{"id": name, "label": reason, "status": "active"}]}

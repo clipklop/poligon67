@@ -5,6 +5,10 @@ from typing import Protocol
 from .model_budget import ModelCallBudget
 
 
+class RunDeadlineExceeded(TimeoutError):
+    """Общий срок запуска истёк без неопределённого эффекта команды."""
+
+
 class EnvironmentAdapter(Protocol):
     def validate(self, scenario: dict) -> None: ...
     def capabilities(self) -> dict: ...

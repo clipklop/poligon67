@@ -5,15 +5,17 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import sys
 from uuid import uuid4
 
 from . import __version__
+from .adapters.city import LocalCity
 from .adapters.gsa67 import CourierAdapter, CourierEvaluator
 from .adapters.studio import preflight
 from .adapters.warehouse import WarehouseAdapter, WarehouseEvaluator
-from .controllers.scripted import WarehouseController
+from .controllers.scripted import CourierController, WarehouseController
 from .controllers.llm import LLMController
 from .core.events import ArtifactError
 from .core.runner import Runner
@@ -21,7 +23,7 @@ from .validation import ConfigurationError, validate_scenario
 
 
 ENVIRONMENTS = {"warehouse": (WarehouseAdapter, WarehouseEvaluator), "gsa67": (CourierAdapter, CourierEvaluator)}
-CONTROLLERS = {("warehouse", "scripted"): WarehouseController}
+CONTROLLERS = {("warehouse", "scripted"): WarehouseController, ("gsa67", "scripted"): CourierController}
 
 
 def _object_without_duplicate_keys(pairs: list[tuple]) -> dict:
@@ -50,8 +52,23 @@ def run_scenario(path: Path, output_dir: Path, *, controller_kind: str = "script
         raise ConfigurationError(f"Контроллер {controller_kind!r} не подключён для этой среды; подмена baseline не выполняется")
     adapter_factory, evaluator_factory = ENVIRONMENTS[environment_id]
     run_id = str(uuid4())
-    runner = Runner(adapter_factory(run_id), factory(), evaluator_factory(), run_id=run_id)
-    return runner.run(scenario, hashlib.sha256(raw).hexdigest(), Path(output_dir), seed)
+    session = None
+    if environment_id == "gsa67" and os.getenv("P67_CITY_FILE"):
+        session = LocalCity(Path(os.environ["P67_CITY_FILE"]))
+    adapter = adapter_factory(run_id, session) if session else adapter_factory(run_id)
+    try:
+        runner = Runner(adapter, factory(), evaluator_factory(), run_id=run_id)
+        return runner.run(scenario, hashlib.sha256(raw).hexdigest(), Path(output_dir), seed)
+    finally:
+        if session:
+            try:
+                session.close()
+            finally:
+                if session.audit and Path(output_dir).is_dir():
+                    with (Path(output_dir) / "studio.json").open("x", encoding="utf-8") as stream:
+                        json.dump(dict(run_id=run_id, stopped=not session.play, operations=session.audit),
+                                  stream, ensure_ascii=False, indent=2)
+                        stream.write("\n")
 
 
 def main(argv: list[str] | None = None) -> int:

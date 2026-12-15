@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "run_id": "b910aea8-8c03-4e33-b95f-fe88d609ca12",
+  "scenario_id": "gsa67-courier-v2",
+  "scenario_version": "2.0.0",
+  "scenario_sha256": "488ff19f9e2e50fd7bdc1bde4a8593ee30cfd6b32c947522cb51db5398093948",
+  "core_version": "0.1.0",
+  "environment_id": "gsa67",
+  "adapter_version": "0.2.0",
+  "controller_kind": "llm",
+  "provenance": "actual",
+  "seed": 67,
+  "outcome": "error",
+  "reason": "adapter_error",
+  "actions_attempted": 1,
+  "actions_succeeded": 0,
+  "duration_seconds": 30.96039824996842,
+  "model_calls": 1,
+  "tokens": 2656,
+  "cost": null,
+  "checks": [
+    {
+      "id": "order_received",
+      "passed": false,
+      "message": "Выдача заказа не подтверждена",
+      "evidence_refs": [
+        "state.json"
+      ]
+    },
+    {
+      "id": "delivered",
+      "passed": false,
+      "message": "Доставка того же заказа не подтверждена",
+      "evidence_refs": [
+        "state.json"
+      ]
+    },
+    {
+      "id": "reward_granted",
+      "passed": false,
+      "message": "Выплата по тарифу заказа не подтверждена",
+      "evidence_refs": [
+        "state.json"
+      ]
+    }
+  ],
+  "artifacts": {
+    "events": "events.jsonl",
+    "report": "report.json"
+  },
+  "limitations": [
+    "LLM использует явную конфигурацию provider; стоимость неизвестна без источника pricing.",
+    "Синхронный цикл обнаруживает deadline после возврата вызова и не прерывает зависший Python-код.",
+    "Внешний компонент завершился исключением TimeoutError; исход не подменён успехом."
+  ],
+  "controlled_perturbations": []
+}

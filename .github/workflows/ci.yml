@@ -15,6 +15,8 @@ jobs:
         python-version: ['3.11', '3.12']
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
@@ -24,5 +26,9 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Проверка сохранённых артефактов Ollama
         run: python examples/warehouse-ollama/verify.py -v
+      - name: Сверка серии mvp-01 и исходного commit
+        run: python examples/portability/verify.py -v
+      - name: Сверка двух сред, диагностики Studio и браузерной записи
+        run: python examples/portability/mvp-02/verify.py -v
       - name: Реальный складской прогон
         run: python -m poligon67 run --scenario scenarios/warehouse-transfer.json --controller scripted --output artifacts/ci-run --seed 67
