@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "scenario_id": "gsa67-courier-v1",
+  "scenario_version": "1.0.0",
+  "environment_id": "gsa67",
+  "actor_id": "agent-1",
+  "goal": {
+    "description": "Подойди пешком к киоску «Бухта Экспресс», возьми обычный заказ и доставь его по указанному адресу. Дождись награды.",
+    "parameters": {}
+  },
+  "setup": {},
+  "allowed_actions": ["walk_hub", "take_order", "walk_drop", "deliver"],
+  "budgets": {"max_actions": 6, "max_seconds": 300, "max_model_calls": 8},
+  "evaluation": {
+    "checks": [
+      {"id": "order_received", "kind": "courier_started", "parameters": {}},
+      {"id": "delivered", "kind": "courier_completed", "parameters": {}},
+      {"id": "reward_granted", "kind": "courier_reward", "parameters": {"coins": 100}}
+    ]
+  },
+  "perturbations": []
+}

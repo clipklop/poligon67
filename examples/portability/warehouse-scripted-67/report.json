@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "run_id": "597cf316-afb3-4508-a820-1fcb6858e4e8",
+  "scenario_id": "warehouse-transfer-llm-v1",
+  "scenario_version": "1.0.0",
+  "scenario_sha256": "b72afedae355a7d77864e017a08473bfdd8e58cfb443f8b629b618ba99ef9401",
+  "core_version": "0.1.0",
+  "environment_id": "warehouse",
+  "adapter_version": "0.1.0",
+  "controller_kind": "scripted",
+  "provenance": "actual",
+  "seed": 67,
+  "outcome": "success",
+  "reason": "goal_reached",
+  "actions_attempted": 2,
+  "actions_succeeded": 2,
+  "duration_seconds": 0.0010922080255113542,
+  "model_calls": 0,
+  "tokens": null,
+  "cost": null,
+  "checks": [
+    {
+      "id": "parcel_placed",
+      "passed": true,
+      "message": "Целевой груз размещён в допустимой ячейке",
+      "evidence_refs": [
+        "state.json"
+      ]
+    },
+    {
+      "id": "foreign_cargo_unchanged",
+      "passed": true,
+      "message": "Чужие грузы сохранены на своих местах",
+      "evidence_refs": [
+        "state.json"
+      ]
+    },
+    {
+      "id": "parcel_unique",
+      "passed": true,
+      "message": "Положение целевого груза единственно и согласовано",
+      "evidence_refs": [
+        "state.json"
+      ]
+    }
+  ],
+  "artifacts": {
+    "events": "events.jsonl",
+    "report": "report.json"
+  },
+  "limitations": [
+    "Использован scripted-контроллер; обращений к языковой модели нет.",
+    "Синхронный цикл обнаруживает deadline после возврата вызова и не прерывает зависший Python-код."
+  ],
+  "controlled_perturbations": [
+    "occupy-primary-after-pickup"
+  ]
+}

@@ -1,36 +1,38 @@
-# Состояние проекта
+# Состояние «Полигон 67»
 
 Дата: 15 декабря 2026 года, Москва.
 
-**P67-002A / [#11](https://github.com/clipklop/poligon67/issues/11).** Локальная Ollama и консоль прошли приёмку на складе. Открыт [черновик PR #12](https://github.com/clipklop/poligon67/pull/12). [Отчёт и команды](docs/experiments/OLLAMA_INKLING_LOCAL.md) · [шесть журналов, отчёты, состояния и манифест](examples/warehouse-ollama/README.md) · [пять снимков Chrome](docs/experiments/OLLAMA_INKLING_LOCAL.md#снимки-экрана).
+**Принято владельцем и включено в main:** PR [#12](https://github.com/clipklop/poligon67/pull/12) вместе с историей #8, #9 и #10. Merge commit `de9e13b6fd6a8ae5650568ead006715a8744af4f`. [Независимое ревью](https://github.com/clipklop/poligon67/pull/12#pullrequestreview-6350805242) не выявило блокирующих ошибок. Неблокирующее замечание к CI исправлено в `ddc087698dbc9310a12fe39d6b36b3e0de0ee257`.
+
+**Текущий результат.** В [серии mvp-02](docs/experiments/MVP_02.md) 12 из 12 запусков на складе и в GSA67 завершились успешно. На одном runtime `371425e` обе стратегии прошли по три испытания в каждой среде. LLM сделала 18 вызовов, Ollama сообщила о 54 033 токенах. Цена неизвестна. [Видео](examples/portability/mvp-02/demo/episodes.mp4) и [черновик заявки](docs/experiments/AI_HORIZONS.md) готовы. Ничего не подано.
 
 | Компонент | Состояние | Основание |
 |---|---|---|
-| Архитектура и визуальная концепция | Подготовлены | `docs/assets/architecture.svg`, исходный макет `design/` |
-| SDD-пакет | Подготовлен; новые задачи имеют spec-first commits | Спецификация, FR/AC, технический план, tasks и JSON Schema |
-| Spec Kit / Codex | Официальная интеграция 1.5.0, [PR #8](https://github.com/clipklop/poligon67/pull/8) готов по review | CLI, init и prerequisites проверены в CI и локально; конституция сохранена |
-| Общий runtime / складской адаптер | P67-001 принят и включён в main | 28 тестов; actual run, 2 действия, 3 проверки |
-| LLM-контроллер | AC-011 и LLM-AC-LIVE пройдены в интеграционной ветке | [#9](https://github.com/clipklop/poligon67/pull/9) и явное поле лимита в #11. Python 3.14.10, 56/56 тестов, 3/3 запуска Ollama |
-| Визуальная консоль | VC-AC-009 и AC-013 пройдены в интеграционной ветке | [#10](https://github.com/clipklop/poligon67/pull/10) и проверка actual/llm в #11. Node.js 26.13.1, 19/19 тестов. Chrome 158, 1440 и 390 px |
-| GSA67 / Roblox Studio | NOT RUN | Требуются локальный Studio MCP и согласованная тестовая сессия |
-| Переносимость двух сред | NOT RUN | Нужны два работающих адаптера с одной версией ядра |
+| Официальный Spec Kit | Принят, включён в main | CLI 1.5.0, официальная Codex integration, bootstrap/prerequisites и сохранность документов проверены |
+| Общий runtime / склад | P67-001 принят через #6 | Actual scripted run; независимый evaluator; исходные 28 тестов |
+| LLM controller / Ollama | P67-002 и P67-002A приняты | 56 runtime tests; 3/3 LLM runs, 6 model calls в серии |
+| Визуальная консоль | P67-004 принят | 19 Node tests; опубликованная приёмка Chrome и пять снимков |
+| GSA67 / Studio | AC-012 пройден локально | [Один Player в Memory, дневная и ночная выплата](docs/implementation/P67-003.md) |
+| Переносимость двух сред | AC-014 пройден в пределах двух сценариев | [Реестр 12 запусков](examples/portability/mvp-02/manifest.json) и [проверка хешей](examples/portability/mvp-02/verify.py) |
 
-Репозиторий: [clipklop/poligon67](https://github.com/clipklop/poligon67), приватный. Открытые PR не означают, что их файлы уже находятся в main. Статус относится к ветке `feat/p67-002-ollama-local`, включающей открытые PR #8, #9, #10.
+В отдельной [диагностике](examples/gsa67/bcc9ae2/tuning.json) две доставки и четыре ошибки перемещения. Эпизоды не заменялись. Ранее в [mvp-01](docs/experiments/PORTABILITY_MVP.md) доступ был только к складу. Результаты этой серии не смешаны с mvp-02. На новом срезе прошли 69 Python-тестов, 21 тест консоли и 4 проверки mvp-02. В браузере просмотрены журналы всех измеряемых запусков.
 
-## Подтверждённые результаты
+## Принятые результаты и проверки
 
-**M0 / P67-001.** [PR #6](https://github.com/clipklop/poligon67/pull/6) слит по одобрению владельца; main commit `c32ffee43ed6af36a9d740584887c1d4de5b1375`. Историческая локальная проверка: Python 3.12.16, 28 tests PASS. Исправлены два замечания независимого review: отправка действия после deadline и ссылка на несуществующее свидетельство. В main доступны [отчёт](docs/implementation/P67-001.md) и [actual scripted пример](examples/warehouse-baseline/README.md).
+[Отчёт Ollama](docs/experiments/OLLAMA_INKLING_LOCAL.md) и [исходные артефакты](examples/warehouse-ollama/README.md) сохраняют происхождение измерений. Локальная Ollama 0.40.21, `inkling-2-mini:26b-a5b-nvfp4`; runtime commit серии `15e8185`. Seeds 67, 68 и 69: LLM 3/3, scripted 3/3, по два действия и три проверки на запуск. Суммарно 6 вызовов / 16 432 provider-reported токена для LLM-серии; предварительная проба учитывается отдельно. Стоимость неизвестна.
 
-**Spec Kit / P67-007.** Версия 1.5.0 закреплена отдельно от runtime. Официальный init создал 28 файлов, в том числе 9 Codex skills. [CI текущего кода](https://github.com/clipklop/poligon67/actions/runs/49526358784) прошёл; независимое review не оставило блокирующих замечаний. После восстановления executor CLI, bootstrap и prerequisites повторно проверены локально. 13 защищённых документов не изменились; локальная копия восстановлена как явно обозначенный MCP snapshot, без фиктивного Git HEAD.
+Независимое ревью восстановило точные файлы HEAD `e4de835` через GitHub MCP и выполнило 56 runtime tests, 19 console tests и 2 artifact checks. Проверка сохранённых артефактов не является повторной генерацией на ПК. Визуальные снимки проверены; динамическая Chrome-приёмка документирована локальным исполнителем.
 
-**LLM / P67-002.** Code commit `9cbb0d56b6bb679d0dc70eefa9ebf058eb8c900e`: [CI](https://github.com/clipklop/poligon67/actions/runs/49526927013) — Python 3.11 и 3.12, по 53 tests PASS (28 M0 + 25 новых). Независимое review проверило budgets, deadline, actor-visible prompt, provider/Decision validation и исправление escaped secret echo.
+CI после исправления `ddc0876`: [Runtime checks](https://github.com/clipklop/poligon67/actions/runs/49538567349), [Console checks](https://github.com/clipklop/poligon67/actions/runs/49538566554), [Spec Kit setup](https://github.com/clipklop/poligon67/actions/runs/49538566671) — SUCCESS на проверенном HEAD. Runtime checks теперь вызывают существующий валидатор артефактов; изменения Ollama events.jsonl запускают Console checks.
 
-**Локальная приёмка / P67-002A.** На коммите `15e8185` Ollama 0.40.21 с `inkling-2-mini:26b-a5b-nvfp4` приняла Decision с json_schema и max_tokens. Для seeds 67, 68 и 69 у обоих контроллеров по 2 выполненных действия и 3 пройденные проверки на запуск. У LLM суммарно 6 вызовов в серии, отдельно 1 проба. Во всех трёх журналах модель сменила план с A на B, но меняла и идентификаторы подцелей. Результат ограничен одним сценарием склада.
+Во всех трёх LLM-журналах исходный план A пересмотрен на B после наблюдения занятого A. При seed 67 модель назвала подцель A failed без отправки place(A); это заявленный моделью статус, отдельно от результата действий. Три повтора одного сценария не доказывают качество модели или переносимость на Roblox.
 
-**Консоль / P67-004.** В [CI #10](https://github.com/clipklop/poligon67/actions/runs/49527787597) прошли 18 тестов. В #11 добавлен тест причинных связей в реальных LLM-журналах. В Chrome через Playwright MCP проверены импорт, ошибки, графы, хронология, клавиатура и обе темы. При повторном просмотре запросов к среде не было.
+[PR #13](https://github.com/clipklop/poligon67/pull/13) содержит P67-003. Зависимый [PR #14](https://github.com/clipklop/poligon67/pull/14) содержит P67-005. Обе ветки переданы на ревью.
 
-## Продолжение
+## Передача на ревью
 
-- Сверить [журналы и пять снимков](examples/warehouse-ollama/README.md) с отчётом по #11 при ревью. Повторный запуск Ollama не требуется.
-- Провести независимое ревью и согласовать порядок слияния зависимых PR. Автор свой PR не сливает.
-- P67-003 требует отдельного согласованного тестового места. Переносимость двух сред проверяется в P67-005.
+Ветка `feat/p67-003-city-local` продолжает PR #14 с указанным владельцем локальным городом bcc9ae2. Приёмка на рабочем месте завершена. Нужны независимое ревью и решение владельца о слиянии. Материалы конкурса требуют авторских данных и разрешённого доступа к демо. Опубликованная игра, переход между серверами и нагрузочные испытания в объём не входили.
+
+### Исправления по ревью #15
+
+[T023–T025](docs/implementation/P67-003.md#исправления-после-ревью-15) закрыты локально. Исправлены ожидание выплаты и классификация deadline. Оба фильтра Console CI включают `examples/gsa67/**/events.jsonl`. Прошли `python -m unittest discover -s tests -v` (76), `node --test tests-console/*.test.cjs` (21) и три валидатора сохранённых серий (2 + 4 + 4). Серия mvp-02 сохранена на исходном SHA измерений `60af178`. Для исправленной версии проверены управляемые сессии, Studio и Ollama повторно не запускались. Следующий шаг — повторное ревью #15.

@@ -6,6 +6,10 @@
 
 ![Проектируемая архитектура](docs/assets/architecture.svg)
 
+## Реальные прогоны
+
+[Склад и GSA67](docs/experiments/MVP_02.md) прошли 12 из 12 запусков с двумя стратегиями. [Видео, 40 с](examples/portability/mvp-02/demo/episodes.mp4) показывает два журнала в одной консоли. Чтобы проверить результат без запуска игры или модели, откройте console/index.html и выберите [журнал склада](examples/portability/mvp-02/warehouse-llm-69/events.jsonl) или [города](examples/portability/mvp-02/gsa67-llm-67/events.jsonl).
+
 ## С чего начать
 
 1. [Конституция проекта](.specify/memory/constitution.md) — обязательные принципы.
@@ -18,7 +22,7 @@
 
 Актуальные результаты и ограничения находятся в [STATUS.md](STATUS.md). Макет в `design/` содержит **синтетические события**. Его переключатель сред не означает, что эти среды подключены. Схема выше показывает целевую архитектуру.
 
-В этой ветке [LLM-контроллер #9](https://github.com/clipklop/poligon67/pull/9) и [консоль #10](https://github.com/clipklop/poligon67/pull/10) собраны вместе для [локальной приёмки #11](docs/experiments/OLLAMA_INKLING_LOCAL.md). В симуляторе склада Ollama и scripted прошли по три запуска. [Журналы и снимки состояния](examples/warehouse-ollama/README.md) доступны для проверки без модели. [Браузерная приёмка](docs/experiments/OLLAMA_INKLING_LOCAL.md#браузерная-приёмка) пройдена в Chrome при ширине 1440 и 390 px.
+На предыдущем этапе [LLM-контроллер #9](https://github.com/clipklop/poligon67/pull/9) и [консоль #10](https://github.com/clipklop/poligon67/pull/10) собраны вместе для [локальной приёмки #11](docs/experiments/OLLAMA_INKLING_LOCAL.md). В симуляторе склада Ollama и scripted прошли по три запуска. [Журналы и снимки состояния](examples/warehouse-ollama/README.md) доступны для проверки без модели. [Браузерная приёмка](docs/experiments/OLLAMA_INKLING_LOCAL.md#браузерная-приёмка) пройдена в Chrome при ширине 1440 и 390 px.
 
 ## Запуск первого среза
 

@@ -1,0 +1,589 @@
+{
+  "phase": "tuning",
+  "preflight": "edit.json",
+  "profile_probe": {
+    "controller": null,
+    "run_id": null,
+    "play": "stopped",
+    "mode": "Memory",
+    "players": 1,
+    "deliveries": 0,
+    "orders": 0,
+    "coins": 0,
+    "schema": 6,
+    "logpoint": "P67check Memory 0"
+  },
+  "attempts": [
+    {
+      "phase": "tuning",
+      "attempt": "tune01",
+      "environment_id": "gsa67",
+      "controller_kind": "scripted",
+      "seed": 67,
+      "source_sha": "78fb5426f6ccb0f51fc38352babb1cb4ff1fd37a",
+      "dirty": false,
+      "scenario_sha256": "488ff19f9e2e50fd7bdc1bde4a8593ee30cfd6b32c947522cb51db5398093948",
+      "budgets": {
+        "max_actions": 6,
+        "max_seconds": 300,
+        "max_model_calls": 8
+      },
+      "city_sha256": "32eb5823ae650e9ecb5f7e69d0ed733f8a212a9f38ca7cb0b53671b389437814",
+      "game_source": "bcc9ae25c851439a83f2a3d85210d9047005e2ac",
+      "studio": "0.750.0.7502041",
+      "mcp": "1.0.0",
+      "mcp_preflight_sha256": "4310412e09528d3f2a885622f3f505cedd3aa6295fee565809afb1a36a25bdc8",
+      "model": {
+        "ts": "2026-12-15T13:32:46.635355+00:00",
+        "version": "0.40.21",
+        "name": "inkling-2-mini:26b-a5b-nvfp4",
+        "digest": "d183b1321cb57f018c738d2a826d70f575656fbcb7cec67f333d15b0f6a3d178",
+        "size": 20188097680,
+        "details": {
+          "family": "inkling2_loop",
+          "parameter_size": "26.4B",
+          "quantization_level": "nvfp4",
+          "format": "safetensors"
+        },
+        "capabilities": [
+          "completion",
+          "vision",
+          "tools",
+          "thinking"
+        ],
+        "context": {
+          "inkling2_loop.context_length": 1048576
+        },
+        "remote_fields_set": {
+          "remote_host": false,
+          "remote_model": false
+        },
+        "initial": {
+          "loaded": false
+        }
+      },
+      "config": {
+        "P67_LLM_BASE_URL": "http://127.0.0.1:11434/v1",
+        "P67_LLM_MODEL": "inkling-2-mini:26b-a5b-nvfp4",
+        "P67_LLM_TOKEN_LIMIT_FIELD": "max_tokens",
+        "P67_LLM_MAX_COMPLETION_TOKENS": "2048",
+        "P67_LLM_RESPONSE_FORMAT": "json_schema",
+        "P67_LLM_TIMEOUT_SECONDS": "60",
+        "P67_LLM_MAX_ATTEMPTS": "2",
+        "P67_CITY_FILE": "artifacts/city-bcc9ae2/P67-City-bcc9ae2.rbxlx"
+      },
+      "command": "python -m poligon67 run --scenario scenarios/gsa67-courier-v2.json --controller scripted --seed 67 --output artifacts/city-runs/tune01",
+      "exit_code": 2,
+      "after": {
+        "loaded": false
+      },
+      "outcome": "error",
+      "reason": "adapter_error",
+      "run_id": "635c5871-1821-4491-98ee-8a36f5141bb1",
+      "tokens": null,
+      "actions_attempted": 3,
+      "actions_succeeded": 2,
+      "duration_seconds": 24.290624124987517,
+      "model_calls": 0,
+      "cost": null,
+      "limitations": [
+        "Использован scripted-контроллер; обращений к языковой модели нет.",
+        "Синхронный цикл обнаруживает deadline после возврата вызова и не прерывает зависший Python-код.",
+        "Внешний компонент завершился исключением OSError; исход не подменён успехом."
+      ],
+      "files": {
+        "state.json": "49b83506218f3f9529bd95108fa5ad7af93b3cf997a1ebd93b85c2410d763819",
+        "report.json": "5cbfb955fc5503c6edfdeda3f72a7256a74a1fd4b0f18b885aff57fe54ee8845",
+        "studio.json": "42ed91a77f143cd4b7e54854fa8fba96bf354a1f8aef2b767d7e2577ff0f0a08",
+        "events.jsonl": "8756a7492cba79b9f1975352afcd20fbe1597ea0a3ce97936821374e6d035226"
+      },
+      "checks": {
+        "order_received": true,
+        "delivered": false,
+        "reward_granted": false
+      },
+      "provenance": "actual"
+    },
+    {
+      "phase": "tuning",
+      "attempt": "tune02",
+      "environment_id": "gsa67",
+      "controller_kind": "scripted",
+      "seed": 67,
+      "source_sha": "06940743ea198f0c4bb950fc2fee284a18374296",
+      "dirty": false,
+      "scenario_sha256": "488ff19f9e2e50fd7bdc1bde4a8593ee30cfd6b32c947522cb51db5398093948",
+      "budgets": {
+        "max_actions": 6,
+        "max_seconds": 300,
+        "max_model_calls": 8
+      },
+      "city_sha256": "32eb5823ae650e9ecb5f7e69d0ed733f8a212a9f38ca7cb0b53671b389437814",
+      "game_source": "bcc9ae25c851439a83f2a3d85210d9047005e2ac",
+      "studio": "0.750.0.7502041",
+      "mcp": "1.0.0",
+      "mcp_preflight_sha256": "4310412e09528d3f2a885622f3f505cedd3aa6295fee565809afb1a36a25bdc8",
+      "model": {
+        "ts": "2026-12-15T13:33:32.334138+00:00",
+        "version": "0.40.21",
+        "name": "inkling-2-mini:26b-a5b-nvfp4",
+        "digest": "d183b1321cb57f018c738d2a826d70f575656fbcb7cec67f333d15b0f6a3d178",
+        "size": 20188097680,
+        "details": {
+          "family": "inkling2_loop",
+          "parameter_size": "26.4B",
+          "quantization_level": "nvfp4",
+          "format": "safetensors"
+        },
+        "capabilities": [
+          "completion",
+          "vision",
+          "tools",
+          "thinking"
+        ],
+        "context": {
+          "inkling2_loop.context_length": 1048576
+        },
+        "remote_fields_set": {
+          "remote_host": false,
+          "remote_model": false
+        },
+        "initial": {
+          "loaded": false
+        }
+      },
+      "config": {
+        "P67_LLM_BASE_URL": "http://127.0.0.1:11434/v1",
+        "P67_LLM_MODEL": "inkling-2-mini:26b-a5b-nvfp4",
+        "P67_LLM_TOKEN_LIMIT_FIELD": "max_tokens",
+        "P67_LLM_MAX_COMPLETION_TOKENS": "2048",
+        "P67_LLM_RESPONSE_FORMAT": "json_schema",
+        "P67_LLM_TIMEOUT_SECONDS": "60",
+        "P67_LLM_MAX_ATTEMPTS": "2",
+        "P67_CITY_FILE": "artifacts/city-bcc9ae2/P67-City-bcc9ae2.rbxlx"
+      },
+      "command": "python -m poligon67 run --scenario scenarios/gsa67-courier-v2.json --controller scripted --seed 67 --output artifacts/city-runs/tune02",
+      "exit_code": 2,
+      "after": {
+        "loaded": false
+      },
+      "outcome": "error",
+      "reason": "adapter_error",
+      "run_id": "01b6fd4d-5ae0-4892-b659-9f518bc0bcef",
+      "tokens": null,
+      "actions_attempted": 1,
+      "actions_succeeded": 0,
+      "duration_seconds": 14.931781375024002,
+      "model_calls": 0,
+      "cost": null,
+      "limitations": [
+        "Использован scripted-контроллер; обращений к языковой модели нет.",
+        "Синхронный цикл обнаруживает deadline после возврата вызова и не прерывает зависший Python-код.",
+        "Внешний компонент завершился исключением TimeoutError; исход не подменён успехом."
+      ],
+      "files": {
+        "state.json": "fb60804e9945084532369cb516a885c2bb939ce5f09725b17d4bab88ef0fdaf4",
+        "report.json": "1b76aaea53eab609bb198965737890b663ad134e24514b0884c46fdb90a8e94e",
+        "studio.json": "6ca57f313a99c2648660626f05ec6902fba82add882fa2115579097a782acf74",
+        "events.jsonl": "d9df61ccc4e0d0362762f98c7e045e3a5cf22f6ea41de6caf2838a268e775b38"
+      },
+      "checks": {
+        "order_received": false,
+        "delivered": false,
+        "reward_granted": false
+      },
+      "provenance": "actual"
+    },
+    {
+      "phase": "tuning",
+      "attempt": "tune03",
+      "environment_id": "gsa67",
+      "controller_kind": "scripted",
+      "seed": 67,
+      "source_sha": "8ec82521cacd8d134e9614443aeb901557b8d82f",
+      "dirty": false,
+      "scenario_sha256": "488ff19f9e2e50fd7bdc1bde4a8593ee30cfd6b32c947522cb51db5398093948",
+      "budgets": {
+        "max_actions": 6,
+        "max_seconds": 300,
+        "max_model_calls": 8
+      },
+      "city_sha256": "32eb5823ae650e9ecb5f7e69d0ed733f8a212a9f38ca7cb0b53671b389437814",
+      "game_source": "bcc9ae25c851439a83f2a3d85210d9047005e2ac",
+      "studio": "0.750.0.7502041",
+      "mcp": "1.0.0",
+      "mcp_preflight_sha256": "4310412e09528d3f2a885622f3f505cedd3aa6295fee565809afb1a36a25bdc8",
+      "model": {
+        "ts": "2026-12-15T13:34:35.310304+00:00",
+        "version": "0.40.21",
+        "name": "inkling-2-mini:26b-a5b-nvfp4",
+        "digest": "d183b1321cb57f018c738d2a826d70f575656fbcb7cec67f333d15b0f6a3d178",
+        "size": 20188097680,
+        "details": {
+          "family": "inkling2_loop",
+          "parameter_size": "26.4B",
+          "quantization_level": "nvfp4",
+          "format": "safetensors"
+        },
+        "capabilities": [
+          "completion",
+          "vision",
+          "tools",
+          "thinking"
+        ],
+        "context": {
+          "inkling2_loop.context_length": 1048576
+        },
+        "remote_fields_set": {
+          "remote_host": false,
+          "remote_model": false
+        },
+        "initial": {
+          "loaded": false
+        }
+      },
+      "config": {
+        "P67_LLM_BASE_URL": "http://127.0.0.1:11434/v1",
+        "P67_LLM_MODEL": "inkling-2-mini:26b-a5b-nvfp4",
+        "P67_LLM_TOKEN_LIMIT_FIELD": "max_tokens",
+        "P67_LLM_MAX_COMPLETION_TOKENS": "2048",
+        "P67_LLM_RESPONSE_FORMAT": "json_schema",
+        "P67_LLM_TIMEOUT_SECONDS": "60",
+        "P67_LLM_MAX_ATTEMPTS": "2",
+        "P67_CITY_FILE": "artifacts/city-bcc9ae2/P67-City-bcc9ae2.rbxlx"
+      },
+      "command": "python -m poligon67 run --scenario scenarios/gsa67-courier-v2.json --controller scripted --seed 67 --output artifacts/city-runs/tune03",
+      "exit_code": 2,
+      "after": {
+        "loaded": false
+      },
+      "outcome": "error",
+      "reason": "adapter_error",
+      "run_id": "8dea2e2d-bdc6-43a4-a3a2-09d2639d1e8e",
+      "tokens": null,
+      "actions_attempted": 1,
+      "actions_succeeded": 0,
+      "duration_seconds": 18.424453625048045,
+      "model_calls": 0,
+      "cost": null,
+      "limitations": [
+        "Использован scripted-контроллер; обращений к языковой модели нет.",
+        "Синхронный цикл обнаруживает deadline после возврата вызова и не прерывает зависший Python-код.",
+        "Внешний компонент завершился исключением TimeoutError; исход не подменён успехом."
+      ],
+      "files": {
+        "state.json": "157645baa20139a7c7a50eba675df6e32831b2a863570ba401a1e134356ac9d5",
+        "report.json": "c391482a2ed2555b1b0098dce450e9698780d6b9aa3c0065cd4923a0e7660fa9",
+        "studio.json": "491c8cadaffbafbaf039b1b70790ad6793a8f5e6b08a7bd97000670be8a033cd",
+        "events.jsonl": "fef64508852643923e8a5801f3e78fce0d4c38867b27dd24e3051a17ccfb2595"
+      },
+      "checks": {
+        "order_received": false,
+        "delivered": false,
+        "reward_granted": false
+      },
+      "provenance": "actual"
+    },
+    {
+      "phase": "tuning",
+      "attempt": "tune04",
+      "environment_id": "gsa67",
+      "controller_kind": "scripted",
+      "seed": 67,
+      "source_sha": "b4924d3c0cdc15696ce18a68aac5939e4e61123c",
+      "dirty": false,
+      "scenario_sha256": "488ff19f9e2e50fd7bdc1bde4a8593ee30cfd6b32c947522cb51db5398093948",
+      "budgets": {
+        "max_actions": 6,
+        "max_seconds": 300,
+        "max_model_calls": 8
+      },
+      "city_sha256": "32eb5823ae650e9ecb5f7e69d0ed733f8a212a9f38ca7cb0b53671b389437814",
+      "game_source": "bcc9ae25c851439a83f2a3d85210d9047005e2ac",
+      "studio": "0.750.0.7502041",
+      "mcp": "1.0.0",
+      "mcp_preflight_sha256": "4310412e09528d3f2a885622f3f505cedd3aa6295fee565809afb1a36a25bdc8",
+      "model": {
+        "ts": "2026-12-15T13:35:23.540091+00:00",
+        "version": "0.40.21",
+        "name": "inkling-2-mini:26b-a5b-nvfp4",
+        "digest": "d183b1321cb57f018c738d2a826d70f575656fbcb7cec67f333d15b0f6a3d178",
+        "size": 20188097680,
+        "details": {
+          "family": "inkling2_loop",
+          "parameter_size": "26.4B",
+          "quantization_level": "nvfp4",
+          "format": "safetensors"
+        },
+        "capabilities": [
+          "completion",
+          "vision",
+          "tools",
+          "thinking"
+        ],
+        "context": {
+          "inkling2_loop.context_length": 1048576
+        },
+        "remote_fields_set": {
+          "remote_host": false,
+          "remote_model": false
+        },
+        "initial": {
+          "loaded": false
+        }
+      },
+      "config": {
+        "P67_LLM_BASE_URL": "http://127.0.0.1:11434/v1",
+        "P67_LLM_MODEL": "inkling-2-mini:26b-a5b-nvfp4",
+        "P67_LLM_TOKEN_LIMIT_FIELD": "max_tokens",
+        "P67_LLM_MAX_COMPLETION_TOKENS": "2048",
+        "P67_LLM_RESPONSE_FORMAT": "json_schema",
+        "P67_LLM_TIMEOUT_SECONDS": "60",
+        "P67_LLM_MAX_ATTEMPTS": "2",
+        "P67_CITY_FILE": "artifacts/city-bcc9ae2/P67-City-bcc9ae2.rbxlx"
+      },
+      "command": "python -m poligon67 run --scenario scenarios/gsa67-courier-v2.json --controller scripted --seed 67 --output artifacts/city-runs/tune04",
+      "exit_code": 0,
+      "after": {
+        "loaded": false
+      },
+      "outcome": "success",
+      "reason": "goal_reached",
+      "run_id": "bcea6d7a-b3f4-4367-bc85-600cfa390d14",
+      "tokens": null,
+      "actions_attempted": 4,
+      "actions_succeeded": 4,
+      "duration_seconds": 24.14356883399887,
+      "model_calls": 0,
+      "cost": null,
+      "limitations": [
+        "Использован scripted-контроллер; обращений к языковой модели нет.",
+        "Синхронный цикл обнаруживает deadline после возврата вызова и не прерывает зависший Python-код."
+      ],
+      "files": {
+        "state.json": "96655a9c2ffc58380267e75b9498cab387ec4fe92b9da71ba02c248563ce6d15",
+        "report.json": "36b75d1e8de8829ca2203c6d6cffa9db6b40e9e2b4b97c99b84155fac1b1cdb3",
+        "studio.json": "d76828ecffd0632ef523949b2fa865f5f5e20bc47cba1323bf78150faeffb0e0",
+        "events.jsonl": "0c73caff240019fedf362734cf101be28d5e82930af8dff08be1268dd8ac7da3"
+      },
+      "checks": {
+        "order_received": true,
+        "delivered": true,
+        "reward_granted": true
+      },
+      "provenance": "actual"
+    },
+    {
+      "phase": "tuning",
+      "attempt": "tune05",
+      "environment_id": "gsa67",
+      "controller_kind": "llm",
+      "seed": 67,
+      "source_sha": "b4924d3c0cdc15696ce18a68aac5939e4e61123c",
+      "dirty": false,
+      "scenario_sha256": "488ff19f9e2e50fd7bdc1bde4a8593ee30cfd6b32c947522cb51db5398093948",
+      "budgets": {
+        "max_actions": 6,
+        "max_seconds": 300,
+        "max_model_calls": 8
+      },
+      "city_sha256": "32eb5823ae650e9ecb5f7e69d0ed733f8a212a9f38ca7cb0b53671b389437814",
+      "game_source": "bcc9ae25c851439a83f2a3d85210d9047005e2ac",
+      "studio": "0.750.0.7502041",
+      "mcp": "1.0.0",
+      "mcp_preflight_sha256": "4310412e09528d3f2a885622f3f505cedd3aa6295fee565809afb1a36a25bdc8",
+      "model": {
+        "ts": "2026-12-15T13:35:52.713633+00:00",
+        "version": "0.40.21",
+        "name": "inkling-2-mini:26b-a5b-nvfp4",
+        "digest": "d183b1321cb57f018c738d2a826d70f575656fbcb7cec67f333d15b0f6a3d178",
+        "size": 20188097680,
+        "details": {
+          "family": "inkling2_loop",
+          "parameter_size": "26.4B",
+          "quantization_level": "nvfp4",
+          "format": "safetensors"
+        },
+        "capabilities": [
+          "completion",
+          "vision",
+          "tools",
+          "thinking"
+        ],
+        "context": {
+          "inkling2_loop.context_length": 1048576
+        },
+        "remote_fields_set": {
+          "remote_host": false,
+          "remote_model": false
+        },
+        "initial": {
+          "loaded": false
+        }
+      },
+      "config": {
+        "P67_LLM_BASE_URL": "http://127.0.0.1:11434/v1",
+        "P67_LLM_MODEL": "inkling-2-mini:26b-a5b-nvfp4",
+        "P67_LLM_TOKEN_LIMIT_FIELD": "max_tokens",
+        "P67_LLM_MAX_COMPLETION_TOKENS": "2048",
+        "P67_LLM_RESPONSE_FORMAT": "json_schema",
+        "P67_LLM_TIMEOUT_SECONDS": "60",
+        "P67_LLM_MAX_ATTEMPTS": "2",
+        "P67_CITY_FILE": "artifacts/city-bcc9ae2/P67-City-bcc9ae2.rbxlx"
+      },
+      "command": "python -m poligon67 run --scenario scenarios/gsa67-courier-v2.json --controller llm --seed 67 --output artifacts/city-runs/tune05",
+      "exit_code": 2,
+      "after": {
+        "loaded": true,
+        "digest": "d183b1321cb57f018c738d2a826d70f575656fbcb7cec67f333d15b0f6a3d178",
+        "context_length": 65536,
+        "size_vram": 22976108276,
+        "ps": [
+          "d183b1321cb5",
+          "22",
+          "GB",
+          "100%",
+          "GPU",
+          "65536"
+        ]
+      },
+      "outcome": "error",
+      "reason": "adapter_error",
+      "run_id": "b910aea8-8c03-4e33-b95f-fe88d609ca12",
+      "tokens": 2656,
+      "actions_attempted": 1,
+      "actions_succeeded": 0,
+      "duration_seconds": 30.96039824996842,
+      "model_calls": 1,
+      "cost": null,
+      "limitations": [
+        "LLM использует явную конфигурацию provider; стоимость неизвестна без источника pricing.",
+        "Синхронный цикл обнаруживает deadline после возврата вызова и не прерывает зависший Python-код.",
+        "Внешний компонент завершился исключением TimeoutError; исход не подменён успехом."
+      ],
+      "files": {
+        "state.json": "4291d5a0616e578cafc70959762565ddf5d7da3077a581ad649b152c1feb304b",
+        "report.json": "53ce5ec8f26db5073c0de57eba9ee7744966773a434914e844697b2722696584",
+        "studio.json": "86933658cd2ef381eaff83110f2d3ef28807b43547cdad54c69dcada2810b004",
+        "events.jsonl": "7ad40ff35373b77103adb4e8dae589c1f58d83b2a68f4120d976fd15bfa3beb0"
+      },
+      "checks": {
+        "order_received": false,
+        "delivered": false,
+        "reward_granted": false
+      },
+      "provenance": "actual"
+    },
+    {
+      "phase": "tuning",
+      "attempt": "tune06",
+      "environment_id": "gsa67",
+      "controller_kind": "llm",
+      "seed": 67,
+      "source_sha": "ee22143d57f02e6840f6f37e0dd7e3de86d7ba1b",
+      "dirty": false,
+      "scenario_sha256": "488ff19f9e2e50fd7bdc1bde4a8593ee30cfd6b32c947522cb51db5398093948",
+      "budgets": {
+        "max_actions": 6,
+        "max_seconds": 300,
+        "max_model_calls": 8
+      },
+      "city_sha256": "32eb5823ae650e9ecb5f7e69d0ed733f8a212a9f38ca7cb0b53671b389437814",
+      "game_source": "bcc9ae25c851439a83f2a3d85210d9047005e2ac",
+      "studio": "0.750.0.7502041",
+      "mcp": "1.0.0",
+      "mcp_preflight_sha256": "4310412e09528d3f2a885622f3f505cedd3aa6295fee565809afb1a36a25bdc8",
+      "model": {
+        "ts": "2026-12-15T13:37:16.940703+00:00",
+        "version": "0.40.21",
+        "name": "inkling-2-mini:26b-a5b-nvfp4",
+        "digest": "d183b1321cb57f018c738d2a826d70f575656fbcb7cec67f333d15b0f6a3d178",
+        "size": 20188097680,
+        "details": {
+          "family": "inkling2_loop",
+          "parameter_size": "26.4B",
+          "quantization_level": "nvfp4",
+          "format": "safetensors"
+        },
+        "capabilities": [
+          "completion",
+          "vision",
+          "tools",
+          "thinking"
+        ],
+        "context": {
+          "inkling2_loop.context_length": 1048576
+        },
+        "remote_fields_set": {
+          "remote_host": false,
+          "remote_model": false
+        },
+        "initial": {
+          "loaded": true,
+          "digest": "d183b1321cb57f018c738d2a826d70f575656fbcb7cec67f333d15b0f6a3d178",
+          "context_length": 65536,
+          "size_vram": 22976108276,
+          "ps": [
+            "d183b1321cb5",
+            "22",
+            "GB",
+            "100%",
+            "GPU",
+            "65536"
+          ]
+        }
+      },
+      "config": {
+        "P67_LLM_BASE_URL": "http://127.0.0.1:11434/v1",
+        "P67_LLM_MODEL": "inkling-2-mini:26b-a5b-nvfp4",
+        "P67_LLM_TOKEN_LIMIT_FIELD": "max_tokens",
+        "P67_LLM_MAX_COMPLETION_TOKENS": "2048",
+        "P67_LLM_RESPONSE_FORMAT": "json_schema",
+        "P67_LLM_TIMEOUT_SECONDS": "60",
+        "P67_LLM_MAX_ATTEMPTS": "2",
+        "P67_CITY_FILE": "artifacts/city-bcc9ae2/P67-City-bcc9ae2.rbxlx"
+      },
+      "command": "python -m poligon67 run --scenario scenarios/gsa67-courier-v2.json --controller llm --seed 67 --output artifacts/city-runs/tune06",
+      "exit_code": 0,
+      "after": {
+        "loaded": true,
+        "digest": "d183b1321cb57f018c738d2a826d70f575656fbcb7cec67f333d15b0f6a3d178",
+        "context_length": 65536,
+        "size_vram": 23660172756,
+        "ps": [
+          "d183b1321cb5",
+          "23",
+          "GB",
+          "100%",
+          "GPU",
+          "65536"
+        ]
+      },
+      "outcome": "success",
+      "reason": "goal_reached",
+      "run_id": "052a89b1-9089-4ebd-8fa6-13305f1ef748",
+      "tokens": 12552,
+      "actions_attempted": 4,
+      "actions_succeeded": 3,
+      "duration_seconds": 61.4775946669979,
+      "model_calls": 4,
+      "cost": null,
+      "limitations": [
+        "LLM использует явную конфигурацию provider; стоимость неизвестна без источника pricing.",
+        "Синхронный цикл обнаруживает deadline после возврата вызова и не прерывает зависший Python-код."
+      ],
+      "files": {
+        "state.json": "385dcfa61c1a79d4e10b60c4fbe0e3f6894a6b598ff9e387cec1e353aa3cc4b8",
+        "report.json": "ef6c1786e6e619c7456d64ca66eee3d6f3d9e95a81cdb724a8e677552d799ef3",
+        "studio.json": "b7cd4c6fd6c64a6b5710899f9cb2e29c88b331eccc2c5c1717590f0a9334570b",
+        "events.jsonl": "5763460a5b339d0e6a2d3a68345b10563c069d5bf646c02465a297fdef2fcf7a"
+      },
+      "checks": {
+        "order_received": true,
+        "delivered": true,
+        "reward_granted": true
+      },
+      "provenance": "actual"
+    }
+  ]
+}

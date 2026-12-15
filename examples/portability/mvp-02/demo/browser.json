@@ -1,0 +1,102 @@
+{
+  "browser": "Chrome 159.0.8154.59",
+  "tool": "Playwright MCP",
+  "viewport": [
+    1440,
+    1040
+  ],
+  "imports": [
+    "warehouse-scripted-67",
+    "warehouse-llm-67",
+    "warehouse-scripted-68",
+    "warehouse-llm-68",
+    "warehouse-scripted-69",
+    "warehouse-llm-69",
+    "gsa67-scripted-67",
+    "gsa67-llm-67",
+    "gsa67-scripted-68",
+    "gsa67-llm-68",
+    "gsa67-scripted-69",
+    "gsa67-llm-69"
+  ],
+  "replay_requests": [],
+  "replay_speed": 2,
+  "auto_replay": "gsa67-llm-67",
+  "position": "22/22",
+  "capture": {
+    "fps": 5,
+    "frames": 200,
+    "width": 1440,
+    "height": 1160,
+    "duration_seconds": 40,
+    "encoder": "libx264"
+  },
+  "files": {
+    "warehouse-llm-69-event-7-48.png": "418af88ece61fb3dae70e524dc8d2079e8c92e25393c15b53079bb2238ae325d",
+    "warehouse-llm-69-event-14-87.png": "9882c55a53247b3db0f4898406b3a30eabab6526a37c44febfc194307ae01dc3",
+    "gsa67-llm-67-event-22-98.png": "b673e1b1a19ef07ac26a70240151e497a63d3f6bbcac0225bf010b1b59330b42",
+    "episodes.srt": "94acf759700c6a4210d42b63dcdf8171faa19fcce49ed410b6e1ddd1e7642b2e",
+    "episodes.mp4": "42c955ef1f5b288ea3379a6c5e952edd1aaa238072e215ae4d38a231aff5916a",
+    "warehouse-llm-69-event-14-98.png": "166e102fa49fc5e2d7a3385310cd22404aa0e1e75574e7768f01e304470ef89a",
+    "gsa67-llm-67-event-14-55.png": "f423c05bfe4c208db9703f8d1bd39f0b6799926579b69e320529883253dfa396",
+    "gsa67-llm-67-event-22-87.png": "dfa88e0a89d3acf103713d837ae0bcf1b2342d73f059de2907ca9976a7585a73"
+  },
+  "clips": [
+    {
+      "slot": "warehouse-llm-69",
+      "run_id": "5e803d66-de49-4e99-a1a5-e4c63f676ec0",
+      "from_second": 0,
+      "event_refs": {
+        "3": "7d6b253d-190f-456a-ba5d-cfffd8131319",
+        "4": "66f47272-1954-42a5-a6c2-ee3589154797",
+        "5": "8332fa5a-3773-4e4b-844c-6c0c50d0235b",
+        "6": "e488bf31-ee5e-41cd-8097-08e8a0be9ef2",
+        "7": "c5deab77-b235-40b8-a2a6-42fe8682fe50",
+        "8": "c5b232ee-78c8-4cda-a380-05c7bcd8afc2",
+        "9": "70fe9c41-e19c-4772-8646-8b1d9a519441",
+        "10": "9e3dcb1d-f0a7-4e70-9e6b-5f8e1144debc",
+        "11": "361d0464-adba-4d0e-9186-4fb0846b4706",
+        "12": "d9296b9b-25c5-4ab0-a59b-6229970b3fa3",
+        "13": "ea6cc4e2-650f-4228-b506-ad6cc4dc0546",
+        "14": "3dc0e8f3-d9a6-4fe6-876c-1c9d503e2878"
+      },
+      "screens": {
+        "warehouse-llm-69-event-7-48.png": 7,
+        "warehouse-llm-69-event-14-87.png": 14,
+        "warehouse-llm-69-event-14-98.png": 14
+      }
+    },
+    {
+      "slot": "gsa67-llm-67",
+      "run_id": "c2315d13-80ca-427b-bd41-16806de60ca9",
+      "from_second": 20,
+      "event_refs": {
+        "3": "16298b08-0c33-4b05-8088-1feeacef6f38",
+        "4": "1dc4564a-8b00-4dc7-951b-6556745168d7",
+        "5": "cfca557f-91d8-4402-9adf-b96530303c35",
+        "6": "f9cd61c2-7abd-4e15-b9c9-648418a65e82",
+        "7": "4d8aff88-d094-4879-b2b4-01e1bb26c801",
+        "8": "21b368ef-36c4-4a55-a83f-d487288f5f2c",
+        "9": "b385ee73-16af-4c14-91b0-04a4c2a07d91",
+        "10": "d22687b7-8f8c-4875-b515-f07d9f7e7f1a",
+        "11": "f6f0664d-1b0d-41a9-a1bb-8b9fc691aaa5",
+        "12": "861507e0-471e-47c1-91f0-54a7649fefee",
+        "13": "a6f118b3-4116-4ee8-a4ef-9429ac24bb7b",
+        "14": "5dbc5ce5-5eb6-44c2-a55a-331c724e342d",
+        "15": "2b782ec7-e27e-447b-b4c8-83fc527f3585",
+        "16": "5183d8a2-109a-4979-8525-ae411e3dc91f",
+        "17": "cc1ac1d3-2143-47f1-80de-5cc1d9d42c30",
+        "18": "973e725c-4911-4e88-8b4e-f2ff64a284a8",
+        "19": "957d0d74-0a48-4eb5-8290-ce5d4f583184",
+        "20": "adb2d6d4-5732-458b-bc39-0bffc7a51e06",
+        "21": "7619ad26-8e54-484c-8a5b-871b3cb71b7e",
+        "22": "15750801-bf10-40a7-b75c-4de6969fd092"
+      },
+      "screens": {
+        "gsa67-llm-67-event-22-98.png": 22,
+        "gsa67-llm-67-event-14-55.png": 14,
+        "gsa67-llm-67-event-22-87.png": 22
+      }
+    }
+  ]
+}
