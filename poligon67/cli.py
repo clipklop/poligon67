@@ -13,7 +13,7 @@ from . import __version__
 from .adapters.gsa67 import CourierAdapter, CourierEvaluator
 from .adapters.studio import preflight
 from .adapters.warehouse import WarehouseAdapter, WarehouseEvaluator
-from .controllers.scripted import WarehouseController
+from .controllers.scripted import CourierController, WarehouseController
 from .controllers.llm import LLMController
 from .core.events import ArtifactError
 from .core.runner import Runner
@@ -21,7 +21,7 @@ from .validation import ConfigurationError, validate_scenario
 
 
 ENVIRONMENTS = {"warehouse": (WarehouseAdapter, WarehouseEvaluator), "gsa67": (CourierAdapter, CourierEvaluator)}
-CONTROLLERS = {("warehouse", "scripted"): WarehouseController}
+CONTROLLERS = {("warehouse", "scripted"): WarehouseController, ("gsa67", "scripted"): CourierController}
 
 
 def _object_without_duplicate_keys(pairs: list[tuple]) -> dict:
