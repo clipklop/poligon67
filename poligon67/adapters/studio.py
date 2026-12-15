@@ -52,9 +52,9 @@ class _Stdio:
         os.set_blocking(process.stdout.fileno(), False)
         os.set_blocking(process.stdin.fileno(), False)
 
-    def request(self, method, params, *, notification=False):
+    def request(self, method, params, *, notification=False, timeout=5):
         self.sequence += 1
-        limit = min(time.monotonic() + 5, self.deadline)
+        limit = min(time.monotonic() + timeout, self.deadline)
         packet = dict(jsonrpc="2.0", method=method, params=params)
         if not notification:
             packet["id"] = self.sequence
@@ -117,8 +117,9 @@ def _discover(rpc, report):
         data = json.loads(rpc.read("execute_luau", entry["id"]))
         target.update({k: data[k] for k in ("version", "city", "lobby", "players", "revision", "cloud")})
         target["build_sha"] = data["sha"] if re.fullmatch("[a-f0-9]{40}", data["sha"]) else None
-        target["identity_matches"] = (entry.get("placeId") == data["place"] and
-                                      entry.get("universeId") == data["universe"])
+        default = 0 if entry.get("persistedToCloud") is False else None
+        target["identity_matches"] = (entry.get("placeId", default) == data["place"] and
+                                      entry.get("universeId", default) == data["universe"])
     if not any(w.get("city") and w["identity_matches"] and w["persisted_to_cloud"] is False
                and w["cloud"] is False for w in report["windows"]):
         report["blockers"].append("Нет локального Edit с серверным CourierService")
@@ -129,8 +130,8 @@ def preflight(path: Path) -> bool:
     report = dict(utc=datetime.now(timezone.utc).isoformat(), python=platform.python_version(),
                   transport="stdio", discovery="error", windows=[], play="not_run",
                   player=None, profile=None, reset=None, blockers=[
-                      "Нет подтверждения изоляции, reset и одного тестового Player",
-                      "Нет связанной серверной квитанции о награде"])
+                      "Edit не проверяет Memory, reset и тестового Player",
+                      "Edit не проверяет серверную квитанцию о награде"])
     with path.open("x", encoding="utf-8") as output:
         try:
             with subprocess.Popen([str(BINARY)], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
