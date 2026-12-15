@@ -1,5 +1,7 @@
 # Передача разработки агенту
 
+[T014 выполнена](implementation/P67-003.md). T015 частично, T016 и AC-012 NOT RUN. Продолжить P67-005 по PE-AC-006.
+
 ## Текущее поручение
 
 **Завершить весь оставшийся MVP: P67-003 / [issue #3](https://github.com/clipklop/poligon67/issues/3) → P67-005 / [issue #5](https://github.com/clipklop/poligon67/issues/5).** Это адаптер GSA67, реальная доставка, сопоставимые прогоны двух сред и демонстрационный пакет. Прочитай [единое поручение](codex/MVP_FINAL_ACCEPTANCE.md), [SDD 003](../specs/003-roblox-adapter/spec.md) и [SDD 005](../specs/005-portability-evidence/spec.md). Единая точка входа — [CODEX_CONTINUE.md](../CODEX_CONTINUE.md).

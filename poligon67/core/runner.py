@@ -105,6 +105,9 @@ class Runner:
             require_object(controller_metadata, "controller metadata")
         started = self.clock()
         budgets = scenario["budgets"]
+        bind_deadline = getattr(self.adapter, "bind_deadline", None)
+        if bind_deadline is not None:
+            bind_deadline(started + budgets["max_seconds"], self.clock)
         model_budget = ModelCallBudget(budgets["max_model_calls"], started + budgets["max_seconds"], self.clock)
         if controller_kind == "llm":
             self.controller.bind_model_budget(model_budget)

@@ -10,6 +10,8 @@ import sys
 from uuid import uuid4
 
 from . import __version__
+from .adapters.gsa67 import CourierAdapter, CourierEvaluator
+from .adapters.studio import preflight
 from .adapters.warehouse import WarehouseAdapter, WarehouseEvaluator
 from .controllers.scripted import WarehouseController
 from .controllers.llm import LLMController
@@ -18,7 +20,7 @@ from .core.runner import Runner
 from .validation import ConfigurationError, validate_scenario
 
 
-ENVIRONMENTS = {"warehouse": (WarehouseAdapter, WarehouseEvaluator)}
+ENVIRONMENTS = {"warehouse": (WarehouseAdapter, WarehouseEvaluator), "gsa67": (CourierAdapter, CourierEvaluator)}
 CONTROLLERS = {("warehouse", "scripted"): WarehouseController}
 
 
@@ -56,6 +58,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Полигон 67 — проверяемое выполнение интерактивного сценария")
     parser.add_argument("--version", action="version", version=f"Полигон 67 {__version__}")
     commands = parser.add_subparsers(dest="command", required=True)
+    studio = commands.add_parser("studio-preflight", help="Проверить StudioMCP в Edit без запуска игры")
+    studio.add_argument("--output", type=Path, required=True, help="Новый файл манифеста")
     run = commands.add_parser("run", help="Выполнить один сценарий в подключённой среде")
     run.add_argument("--scenario", type=Path, required=True, help="Файл сценария JSON v1.0")
     run.add_argument("--controller", default="scripted", help="Контроллер: scripted или llm (требует явную конфигурацию)")
@@ -63,6 +67,10 @@ def main(argv: list[str] | None = None) -> int:
     run.add_argument("--seed", type=int, default=None, help="Сохраняемый seed локального сценария")
     arguments = parser.parse_args(argv)
     try:
+        if arguments.command == "studio-preflight":
+            ok = preflight(arguments.output)
+            print(f"Studio discovery {'OK' if ok else 'ERROR'}. Play NOT RUN. {arguments.output}")
+            return 0 if ok else 2
         report = run_scenario(arguments.scenario, arguments.output,
                               controller_kind=arguments.controller, seed=arguments.seed)
     except (ConfigurationError, ArtifactError, OSError) as error:
