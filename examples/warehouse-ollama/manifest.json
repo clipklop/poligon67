@@ -1,0 +1,280 @@
+{
+  "issue": 11,
+  "source_commits": {
+    "main": "c32ffee43ed6af36a9d740584887c1d4de5b1375",
+    "pr_8": "b04476fb8a01b569fd455b5e7aa854731f0eac1c",
+    "pr_9": "8cb1425aa6f5db5117158b2da17322e5fe51b3ba",
+    "pr_10": "85e3c5ca593246fca893479f5d6db046ef5517ac",
+    "integration": "ae7fc5accb563226ac9060e7d0f1767e85647109",
+    "spec": "4e5d3de801b2ae5de0d08c986418ba86cdf70371",
+    "runtime": "15e8185fe3c56661573185d147dc1d4d3df301f0"
+  },
+  "system": {
+    "os": "macOS 26.5.1",
+    "arch": "arm64",
+    "chip": "Apple M5 Pro",
+    "memory_bytes": 51539607552,
+    "python": "3.14.10",
+    "node": "v26.13.1",
+    "specify_cli": "1.5.0"
+  },
+  "backend": {
+    "name": "ollama",
+    "base_url": "http://127.0.0.1:11434/v1",
+    "client_version": "0.40.21",
+    "server_version": "0.40.21",
+    "preflight_utc": "2026-12-15T11:48:07.334782+00:00",
+    "initially_loaded": false
+  },
+  "model": {
+    "name": "inkling-2-mini:26b-a5b-nvfp4",
+    "digest": "d183b1321cb57f018c738d2a826d70f575656fbcb7cec67f333d15b0f6a3d178",
+    "size": 20188097680,
+    "details": {
+      "family": "inkling2_loop",
+      "parameter_size": "26.4B",
+      "quantization_level": "nvfp4",
+      "format": "safetensors"
+    },
+    "capabilities": [
+      "completion",
+      "vision",
+      "tools",
+      "thinking"
+    ],
+    "context": {
+      "inkling2_loop.context_length": 1048576
+    },
+    "remote_fields_set": {
+      "remote_host": false,
+      "remote_model": false
+    }
+  },
+  "request": {
+    "provider": "openai_compatible",
+    "token_limit_field": "max_tokens",
+    "max_tokens": 2048,
+    "response_format": "json_schema",
+    "strict": true,
+    "stream": false,
+    "timeout_seconds": 60,
+    "max_attempts_per_decision": 2,
+    "sampling_seed": null,
+    "temperature": null,
+    "top_p": null
+  },
+  "scenario": {
+    "path": "scenarios/warehouse-transfer-llm.json",
+    "sha256": "b72afedae355a7d77864e017a08473bfdd8e58cfb443f8b629b618ba99ef9401",
+    "budgets": {
+      "max_actions": 6,
+      "max_seconds": 60,
+      "max_model_calls": 8
+    },
+    "seeds": [
+      67,
+      68,
+      69
+    ]
+  },
+  "probe": {
+    "file": "probe.json",
+    "included_in_runs": false
+  },
+  "runs": [
+    {
+      "directory": "llm-67",
+      "run_id": "1b568dd7-4d36-4fc7-babb-ac7e11f712dd",
+      "controller_kind": "llm",
+      "seed": 67,
+      "exit_code": 0,
+      "before_utc": "2026-12-15T11:50:48.710420+00:00",
+      "loaded_before": true,
+      "processor": "100% GPU",
+      "context_length": 65536,
+      "loaded_bytes_before": 22963338084,
+      "sha256": {
+        "events.jsonl": "1fabc724e0082dd9075a7d4d072cc9b1bb34dd7f5174186f8362cd3cd36dd161",
+        "report.json": "fe85de63479488eaa475ebabb23e14d17bc115e7cbb1ab418161b892234c0f49",
+        "state.json": "2ffaf4435d6a4334bfc089eda4ba85e0b33682367e82ba3d4dc5b9e34456bcd5"
+      }
+    },
+    {
+      "directory": "scripted-67",
+      "run_id": "9fcbf968-d3e5-4ace-b299-7b7b3882f547",
+      "controller_kind": "scripted",
+      "seed": 67,
+      "exit_code": 0,
+      "before_utc": "2026-12-15T11:51:07.774047+00:00",
+      "loaded_before": true,
+      "processor": "100% GPU",
+      "context_length": 65536,
+      "loaded_bytes_before": 23994708580,
+      "sha256": {
+        "events.jsonl": "cc70d4f250e9d6a060bd5ba5b700dfcd27d9a99c11886d459cd954a768a711ac",
+        "report.json": "eb450152f74c584d25f13bdb03c9bae08beb9118423825d4b10d98b6d0aedcf2",
+        "state.json": "b5e4b3cdffe50636bb560068bdeece9785e3e462ebb83da8f59be74bfce535b4"
+      }
+    },
+    {
+      "directory": "llm-68",
+      "run_id": "525d0da6-552b-4940-8934-0875b86b9906",
+      "controller_kind": "llm",
+      "seed": 68,
+      "exit_code": 0,
+      "before_utc": "2026-12-15T11:51:07.905629+00:00",
+      "loaded_before": true,
+      "processor": "100% GPU",
+      "context_length": 65536,
+      "loaded_bytes_before": 23994708580,
+      "sha256": {
+        "events.jsonl": "8f7137de1bec32a76167fba8a18daf589634f333eaad09f41d5dac989855798b",
+        "report.json": "bcced384cc76b3be978b763a5177d99f85278829133c99f9baeb7a166c828c74",
+        "state.json": "075f9640bc7ef3b44e0623ec699f992301c89a311d4b86b7b63ec3ebbf4302e7"
+      }
+    },
+    {
+      "directory": "scripted-68",
+      "run_id": "09ed4949-147e-4887-bc80-5b5ceaf61eb7",
+      "controller_kind": "scripted",
+      "seed": 68,
+      "exit_code": 0,
+      "before_utc": "2026-12-15T11:51:22.128004+00:00",
+      "loaded_before": true,
+      "processor": "100% GPU",
+      "context_length": 65536,
+      "loaded_bytes_before": 24830771556,
+      "sha256": {
+        "events.jsonl": "a17a1da85e5445ed5e6717217480ebd5e5d1edc360116c20220176d0e7f7a093",
+        "report.json": "c6f2fa239cee1eb4ddc3f32f62844249252fc209b941ff2445aa8ab65a95c662",
+        "state.json": "425e82b377864289126134a10055b56040ad41ff37d3dcd6f511b07259391c82"
+      }
+    },
+    {
+      "directory": "llm-69",
+      "run_id": "0e3d3397-5e21-40de-994a-08d8c8179085",
+      "controller_kind": "llm",
+      "seed": 69,
+      "exit_code": 0,
+      "before_utc": "2026-12-15T11:51:22.271977+00:00",
+      "loaded_before": true,
+      "processor": "100% GPU",
+      "context_length": 65536,
+      "loaded_bytes_before": 24830771556,
+      "sha256": {
+        "events.jsonl": "5f154523617bd079a96ae60cfd785a3309e02e9ce3b464e63d7d7c7e50e4c622",
+        "report.json": "dcdc2167d182e6891c89534fd41828191042b379fedc0fdf39a4f91da557dd8c",
+        "state.json": "ed2aae96ab8fca4aa35890b0dea0e5bd9265250b49ccd9e2fb8d6ed1770e4470"
+      }
+    },
+    {
+      "directory": "scripted-69",
+      "run_id": "12aa425d-d712-410a-8466-2f8043bdfe8a",
+      "controller_kind": "scripted",
+      "seed": 69,
+      "exit_code": 0,
+      "before_utc": "2026-12-15T11:51:33.658903+00:00",
+      "loaded_before": true,
+      "processor": "100% GPU",
+      "context_length": 65536,
+      "loaded_bytes_before": 25638038628,
+      "sha256": {
+        "events.jsonl": "edd404abe30b889e69a479ec8c5ff67cc5333ff26975a09d2afc4c4fed3ae3a2",
+        "report.json": "4ac87aa9c74ceca58e25270570820323aa8101c5b70d34673c178b47c39504e8",
+        "state.json": "8f55ea9d4176327011558745286bd5e84711c2ea083f715c743cc354fb6afb36"
+      }
+    }
+  ],
+  "controlled_http_tests": {
+    "model_inference": false,
+    "included_in_runs": false,
+    "timeout_seconds": 0.25,
+    "max_attempts": 2,
+    "results": [
+      {
+        "case": "malformed",
+        "requests": 2,
+        "exit": 2,
+        "diagnostic": "Контроллер остановлен: invalid_json.",
+        "outcome": "error",
+        "reason": "controller_error",
+        "actions_attempted": 0,
+        "duration_seconds": 0.0031782090081833303,
+        "tokens": null,
+        "cost": null
+      },
+      {
+        "case": "timeout",
+        "requests": 2,
+        "exit": 2,
+        "diagnostic": "Контроллер остановлен: network_error.",
+        "outcome": "error",
+        "reason": "controller_error",
+        "actions_attempted": 0,
+        "duration_seconds": 0.5075147080351599,
+        "tokens": null,
+        "cost": null
+      }
+    ]
+  },
+  "browser_acceptance": {
+    "browser": "Chrome",
+    "version": "158.0.8127.108",
+    "tool": "Playwright MCP",
+    "run_id": "1b568dd7-4d36-4fc7-babb-ac7e11f712dd",
+    "cursor_sequence": 14,
+    "replay_requests": 0,
+    "screenshots": [
+      {
+        "file": "screenshots/desktop-finish-14.png",
+        "viewport_px": [
+          1440,
+          1150
+        ],
+        "selected_sequence": 14,
+        "event_id": "b4b90cfa-65ce-4e35-af58-69f2c0da36c4",
+        "sha256": "1a04b8e3987a2f446f2dacbade1417a2c3f4c9519b00e14a109e6f73b0efb9f1"
+      },
+      {
+        "file": "screenshots/desktop-graph-08.png",
+        "viewport_px": [
+          1440,
+          1150
+        ],
+        "selected_sequence": 8,
+        "event_id": "746e0151-2d80-49b1-a9ec-08e793d137fa",
+        "sha256": "48fc922400e437184ba06a86e5f2fe2906cc283fe00a1eb8746c36e1dfc0dd71"
+      },
+      {
+        "file": "screenshots/desktop-plan-07.png",
+        "viewport_px": [
+          1440,
+          1150
+        ],
+        "selected_sequence": 7,
+        "event_id": "92ed78c7-9aee-45ce-8c2e-f58eb6c9aff9",
+        "sha256": "6e577214a9b5e9425df75abbd728431d04d623d900c84ab74b224b47d59e20c7"
+      },
+      {
+        "file": "screenshots/narrow-finish-14.png",
+        "viewport_px": [
+          390,
+          844
+        ],
+        "selected_sequence": 14,
+        "event_id": "b4b90cfa-65ce-4e35-af58-69f2c0da36c4",
+        "sha256": "4ac80e9944c23304434b4772aa65519a7d5b705bc167c381b6ce99e30b1d9b33"
+      },
+      {
+        "file": "screenshots/narrow-plan-07.png",
+        "viewport_px": [
+          390,
+          844
+        ],
+        "selected_sequence": 7,
+        "event_id": "92ed78c7-9aee-45ce-8c2e-f58eb6c9aff9",
+        "sha256": "3a13b0dd7dc10df504c6cfbd4816ff4b41b3785b290f2c065d56458c0480f339"
+      }
+    ]
+  }
+}

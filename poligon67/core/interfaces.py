@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from typing import Protocol
 
+from .model_budget import ModelCallBudget
+
 
 class EnvironmentAdapter(Protocol):
     def validate(self, scenario: dict) -> None: ...
@@ -21,3 +23,10 @@ class Controller(Protocol):
 class Evaluator(Protocol):
     def validate(self, scenario: dict) -> None: ...
     def evaluate(self, run_id: str, snapshot: dict, scenario: dict) -> dict: ...
+
+
+class BoundedController(Controller, Protocol):
+    """Controller with independently supplied per-run model budget."""
+    def prepare(self, capabilities: dict) -> None: ...
+    def bind_model_budget(self, budget: ModelCallBudget) -> None: ...
+    def describe(self) -> dict: ...
