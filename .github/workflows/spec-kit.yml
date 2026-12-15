@@ -1,0 +1,44 @@
+name: Spec Kit setup
+
+on:
+  push:
+    branches: ['feat/p67-007-spec-kit']
+    paths:
+      - 'tools/bootstrap_spec_kit.py'
+      - 'requirements-spec-kit.txt'
+      - '.github/workflows/spec-kit.yml'
+      - '.specify/**'
+      - '.agents/skills/**'
+      - '.codex/config.toml'
+  pull_request:
+    paths:
+      - 'tools/bootstrap_spec_kit.py'
+      - 'requirements-spec-kit.txt'
+      - '.github/workflows/spec-kit.yml'
+      - '.specify/**'
+      - '.agents/skills/**'
+      - '.codex/config.toml'
+
+permissions:
+  contents: read
+
+jobs:
+  initialize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Установить официальный закреплённый CLI
+        run: python -m pip install -r requirements-spec-kit.txt
+      - name: Создать интеграцию и проверить сохранность спецификаций
+        run: python tools/bootstrap_spec_kit.py --ignore-agent-tools
+      - name: Проверить контекст существующей спецификации
+        env:
+          SPECIFY_FEATURE_DIRECTORY: specs/001-agent-runtime
+          SPECIFY_FEATURE_NO_PERSIST: '1'
+        run: bash .specify/scripts/bash/check-prerequisites.sh --json --require-spec --require-tasks --include-tasks
