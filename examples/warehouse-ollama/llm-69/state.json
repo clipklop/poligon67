@@ -1,0 +1,20 @@
+{
+  "run_id": "0e3d3397-5e21-40de-994a-08d8c8179085",
+  "actor_id": "agent-1",
+  "revision": 2,
+  "parcel": {
+    "id": "parcel-1",
+    "location": "cell:B"
+  },
+  "holding": null,
+  "cells": {
+    "A": "foreign-cargo-1",
+    "B": "parcel-1"
+  },
+  "expected_foreign_cargo": {
+    "foreign-cargo-1": "A"
+  },
+  "applied_perturbations": [
+    "occupy-primary-after-pickup"
+  ]
+}

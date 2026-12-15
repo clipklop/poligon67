@@ -9,10 +9,10 @@
 Для просмотра через локальный HTTP-сервер из корня репозитория:
 
 ~~~sh
-python3 -m http.server 8765
+python3 -m http.server 8765 --bind 127.0.0.1 --directory console
 ~~~
 
-Откройте http://localhost:8765/console/. Открытие браузера и этот локальный путь ещё требуют фактической UI-проверки; в среде разработки executor был недоступен. Статус проверки описан в [отчёте P67-004](implementation/P67-004.md).
+Откройте http://127.0.0.1:8765/. Для реального запуска модели выберите [журнал Ollama](../examples/warehouse-ollama/llm-67/events.jsonl). Ход браузерной приёмки описан в [отчёте #11](experiments/OLLAMA_INKLING_LOCAL.md#браузерная-приёмка).
 
 ## Как читать запуск
 

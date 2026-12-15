@@ -27,6 +27,27 @@ test("actual fixture is identical to canonical M0 JSONL; no manufactured sample"
   assert.equal(trace.events.filter(event => event.type === "check.passed").length, 3);
 });
 
+test("actual Ollama plans link to the observed change, the executed command and checks", () => {
+  const root = path.join(__dirname, "../examples/warehouse-ollama");
+  for (const seed of [67, 68, 69]) {
+    const source = fs.readFileSync(path.join(root, "llm-" + seed, "events.jsonl"), "utf8");
+    const trace = API.parseTrace(source);
+    assert.equal(trace.provenance, "actual");
+    assert.equal(trace.controllerKind, "llm");
+    const revision = trace.events.findIndex(e => e.type === "plan.revised");
+    const last = trace.events.length - 1;
+    const context = API.inspectionContext(trace, revision, last);
+    assert.equal(context.observation.payload.observation.data.cells.A, "foreign-cargo-1");
+    assert.equal(context.command.payload.action.arguments.cell_id, "B");
+    assert.equal(context.result.payload.result.status, "succeeded");
+    assert.equal(context.checks.length, 3);
+    assert.equal(API.inspectionContext(trace, revision, revision).command, null);
+    assert.equal(API.stateAt(trace, last - 1).summary, null);
+    assert.equal(API.stateAt(trace, last).summary.model_calls, 2);
+    assert.equal(API.stateAt(trace, last).summary.cost, null);
+  }
+});
+
 test("reported plan status stays active even after successful execution", () => {
   const trace = API.parseTrace(sample.jsonl), state = API.stateAt(trace, 13);
   assert.equal(state.summary.outcome, "success");

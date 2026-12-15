@@ -1,0 +1,47 @@
+{
+  "timestamp_utc": "2026-12-15T11:50:22.127522+00:00",
+  "before": {
+    "loaded": false
+  },
+  "commit": "15e8185fe3c56661573185d147dc1d4d3df301f0",
+  "schema_sha256": "0ee5987a509004d63d701f59e23770e47b39d611d0df97fca666e0d48df9dea9",
+  "status": "valid",
+  "decision": {
+    "kind": "action",
+    "name": "pickup",
+    "arguments": {
+      "parcel_id": "parcel-1"
+    },
+    "reason": "parcel-1 находится в зоне приёмки (dock), ячейка A пуста, поэтому нужно взять груз и затем разместить его в A.",
+    "plan": [
+      {
+        "id": "pickup",
+        "label": "Взять parcel-1 из зоны приёмки",
+        "status": "active"
+      },
+      {
+        "id": "place-A",
+        "label": "Разместить parcel-1 в ячейке A",
+        "status": "planned"
+      }
+    ]
+  },
+  "duration_seconds": 17.965094417042565,
+  "model_calls": 1,
+  "tokens": 2520,
+  "cost": null,
+  "after": {
+    "loaded": true,
+    "digest": "d183b1321cb57f018c738d2a826d70f575656fbcb7cec67f333d15b0f6a3d178",
+    "context_length": 65536,
+    "size_vram": 22963338084,
+    "ps": [
+      "d183b1321cb5",
+      "22",
+      "GB",
+      "100%",
+      "GPU",
+      "65536"
+    ]
+  }
+}
