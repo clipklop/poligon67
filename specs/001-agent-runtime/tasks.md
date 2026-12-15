@@ -13,7 +13,7 @@
 - [x] T007 — generic runner с injected dependencies/clock, budget, terminal priority и исключениями. Зависит от T002,T005,T006. FR-001,010,012.
 - [x] T008 — JSONL envelope/payload, causal refs, RunReport, реальный hash/versions/counters, защита output от перезаписи. Зависит от T007. FR-013…017.
 - [x] T009 — meaningful unittest по AC-001…010, включая fake-neutral adapter для границы ядра; не ограничиваться snapshot-тестами текста. Зависит от T004…T008. FR-022.
-- [ ] T010 — выполнить quickstart, сохранить краткий validation report с командами/exit/status и ограничениями; открыть PR с evidence и связью FR/AC. Зависит от T009.
+- [x] T010 — выполнить quickstart, сохранить краткий validation report с командами/exit/status и ограничениями; открыть PR с evidence и связью FR/AC. Зависит от T009. [PR #6](https://github.com/clipklop/poligon67/pull/6), implementation commit `9782c81`; CI Python 3.11/3.12 PASS. Слияние отдельно.
 
 **DoD P67-001:** AC-001…010 проверены, тесты проходят, один actual warehouse run воспроизводим; scripted, synthetic и неподключённые интеграции названы честно. PR не сливается собственным автором без независимой проверки.
 
