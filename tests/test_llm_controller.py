@@ -178,6 +178,7 @@ class LLMControllerTests(RunFixtureMixin, unittest.TestCase):
         for replies in [
             [OSError(key), OSError(key)],
             [completion({"kind": "stop", "reason": key, "plan": []})],
+            [completion(content='{"decision":{"kind":"stop","reason":"\\u0074est-key-never-log","plan":[]}}')],
         ]:
             with self.subTest(replies=len(replies)):
                 policy, _ = controller(replies, api_key=key)
@@ -186,6 +187,18 @@ class LLMControllerTests(RunFixtureMixin, unittest.TestCase):
                 self.assertEqual(report["actions_attempted"], 0)
                 for file in output.iterdir():
                     self.assertNotIn(key, file.read_text())
+
+    def test_key_in_public_input_is_rejected_before_provider_request(self):
+        key = "test-key-never-log"
+        policy, transport = controller([], api_key=key)
+        value = scenario()
+        value["goal"]["description"] = "Example containing " + key
+        report, _, _, output = self.run_case(value, controller=policy)
+        self.assertEqual((report["outcome"], report["model_calls"]), ("error", 0))
+        self.assertIn("secret_in_request", " ".join(report["limitations"]))
+        self.assertEqual(transport.requests, [])
+        for file in output.iterdir():
+            self.assertNotIn(key, file.read_text())
 
     def test_zero_model_budget_forbids_transport(self):
         policy, transport = controller([])

@@ -81,6 +81,8 @@ class LLMController:
         if self.provider.config.api_key and self.provider.config.api_key in content:
             raise ProviderFailure("secret_in_response")
         wrapper = strict_json(content)
+        if self.provider.contains_secret(wrapper):
+            raise ProviderFailure("secret_in_response")
         try:
             require_keys(wrapper, {"decision"}, "response")
             decision = wrapper["decision"]
@@ -107,6 +109,8 @@ class LLMController:
         public_input = {"goal": goal, "observation": observation, "capabilities": capabilities,
                         "history": history[-MAX_HISTORY:], "history_window": MAX_HISTORY,
                         "decision_schema": self.schema}
+        if self.provider.contains_secret(public_input):
+            raise ProviderFailure("secret_in_request")
         try:
             user_content = json.dumps(public_input, ensure_ascii=False, allow_nan=False)
         except (ValueError, TypeError, RecursionError):

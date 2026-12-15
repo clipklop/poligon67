@@ -275,6 +275,22 @@ class OpenAICompatibleProvider:
         self.config = config
         self.transport = transport if transport is not None else StdlibTransport()
 
+    def contains_secret(self, value) -> bool:
+        """Check decoded JSON strings, including keys; escaping cannot hide a key."""
+        if not self.config.api_key:
+            return False
+        pending = [value]
+        while pending:
+            current = pending.pop()
+            if isinstance(current, str) and self.config.api_key in current:
+                return True
+            if isinstance(current, dict):
+                pending.extend(current.keys())
+                pending.extend(current.values())
+            elif isinstance(current, list):
+                pending.extend(current)
+        return False
+
     def describe(self) -> dict:
         model = self.config.model
         if self.config.api_key:
