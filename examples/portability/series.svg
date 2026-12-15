@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="418" viewBox="0 0 1040 418" role="img" aria-labelledby="title details">
+  <title id="title">Три запуска локальной модели на складе</title>
+  <desc id="details">Длительность запуска и сообщённое Ollama число токенов. Каждый запуск содержит два вызова и три пройденные проверки.</desc>
+  <rect width="1040" height="418" rx="18" fill="#f3f7f8"/>
+  <g font-family="Arial, sans-serif" fill="#153942">
+    <text x="40" y="46" font-size="26" font-weight="bold">Склад  /  Три запуска локальной модели</text>
+    <text x="40" y="78" font-size="17">inkling-2-mini:26b-a5b-nvfp4  ·  15 декабря 2026  ·  mvp-01</text>
+    <g font-size="16" font-weight="bold" fill="#41636b">
+      <text x="40" y="132">Seed</text>
+      <text x="132" y="132">Время запуска, с</text>
+      <text x="586" y="132">Токены по данным Ollama</text>
+    </g>
+    <text x="40" y="182" font-size="19" font-weight="bold">67</text>
+    <rect x="132" y="166" width="312" height="20" rx="4" fill="#dfe8eb"/>
+    <rect x="132" y="166" width="275.29" height="20" rx="4" fill="#087980"/>
+    <text x="462" y="182" font-size="19" font-weight="bold">22,06</text>
+    <rect x="586" y="166" width="312" height="20" rx="4" fill="#dfe8eb"/>
+    <rect x="586" y="166" width="285.69" height="20" rx="4" fill="#3859a0"/>
+    <text x="916" y="182" font-size="19" font-weight="bold">5 494</text>
+    <text x="40" y="237" font-size="19" font-weight="bold">68</text>
+    <rect x="132" y="221" width="312" height="20" rx="4" fill="#dfe8eb"/>
+    <rect x="132" y="221" width="223.09" height="20" rx="4" fill="#087980"/>
+    <text x="462" y="237" font-size="19" font-weight="bold">17,88</text>
+    <rect x="586" y="221" width="312" height="20" rx="4" fill="#dfe8eb"/>
+    <rect x="586" y="221" width="296.45" height="20" rx="4" fill="#3859a0"/>
+    <text x="916" y="237" font-size="19" font-weight="bold">5 701</text>
+    <text x="40" y="292" font-size="19" font-weight="bold">69</text>
+    <rect x="132" y="276" width="312" height="20" rx="4" fill="#dfe8eb"/>
+    <rect x="132" y="276" width="201.87" height="20" rx="4" fill="#087980"/>
+    <text x="462" y="292" font-size="19" font-weight="bold">16,18</text>
+    <rect x="586" y="276" width="312" height="20" rx="4" fill="#dfe8eb"/>
+    <rect x="586" y="276" width="289.12" height="20" rx="4" fill="#3859a0"/>
+    <text x="916" y="292" font-size="19" font-weight="bold">5 560</text>
+    <path d="M40 327H1000" stroke="#bed2d6"/>
+    <text x="40" y="359" font-size="17">Длина полосы отсчитывается от нуля. Пределы шкал составляют 25 с и 6 000 токенов.</text>
+    <text x="40" y="386" font-size="17">Перед первым запуском модель не была загружена. Время включает весь цикл испытания.</text>
+  </g>
+</svg>

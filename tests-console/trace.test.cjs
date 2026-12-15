@@ -251,3 +251,24 @@ test("classic browser bundle is local, uses matching DOM IDs and avoids executab
   assert.match(css, /prefers-reduced-motion/);
   // Static checks are not a browser interaction or accessibility conformance test.
 });
+
+test("mvp-01: every recorded trace preserves the observation, command and independent checks", () => {
+  const root = path.join(__dirname, "../examples/portability");
+  const {attempts} = JSON.parse(fs.readFileSync(path.join(root, "manifest.json"), "utf8"));
+  for (const row of attempts.filter(r => r.run_id)) {
+    const trace = API.parseTrace(fs.readFileSync(path.join(root, row.slot, "events.jsonl"), "utf8"));
+    assert.equal(trace.controllerKind, row.controller_kind);
+    assert.equal(trace.environmentId, row.environment_id);
+    assert.equal(trace.provenance, "actual");
+    const last = trace.events.length - 1;
+    const context = API.inspectionContext(trace, 6, last);
+    assert.equal(context.observation.payload.observation.data.cells.A, "foreign-cargo-1");
+    assert.equal(context.command.payload.action.arguments.cell_id, "B");
+    assert.equal(context.result.payload.result.status, "succeeded");
+    assert.equal(context.checks.length, 3);
+    const {summary} = API.stateAt(trace, last);
+    for (const field of ["outcome", "tokens", "model_calls", "cost"]) {
+      assert.equal(summary[field], row[field]);
+    }
+  }
+});
