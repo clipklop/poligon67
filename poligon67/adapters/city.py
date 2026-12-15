@@ -128,10 +128,17 @@ class LocalCity:
         self.audit.append(entry)
         result = self.rpc.request("tools/call", {"name": name, "arguments": dict(args, studio_id=self.sid)},
                                   timeout=timeout)
+        text = "\n".join(part["text"] for part in result["content"] if part["type"] == "text")
         if result.get("isError"):
+            entry["status"] = "error"
+            if name == "character_navigation":
+                reasons = ("path", "timeout", "timed out", "stuck", "blocked", "unreachable", "distance", "failed")
+                entry["signals"] = [s for s in reasons if s in text.lower()]
+                # Только чтение фактической позиции после отрицательного ответа, без повтора.
+                return ""
             raise OSError("StudioMCP " + name)
         entry["status"] = "returned"
-        return "\n".join(part["text"] for part in result["content"] if part["type"] == "text")
+        return text
 
     def _inspect(self, model, code):
         return json.loads(self._tool("execute_luau", datamodel_type=model, code=code))
