@@ -61,4 +61,4 @@ node --test tests-console/*.test.cjs
 
 Workflow **Console checks** запускает syntax check, тесты parser/replay, сравнение actual fixture и статические ограничения bundle. Эти проверки не заменяют браузерный UI gate.
 
-Для UI-приёмки остаются реальные действия в доступном Browser: открыть sample, импортировать actual/partial/invalid JSONL, выбрать планы и evidence, пройти просмотр до конца и назад, проверить клавиатуру, темы, узкий экран, отсутствие сетевых запросов и непрерывную видимость provenance/controller. Статус до такой проверки: **NOT RUN**.
+Приёмка VC-AC-009 пройдена в Chrome 158 через Playwright MCP. [Результаты и снимки](experiments/OLLAMA_INKLING_LOCAL.md#браузерная-приёмка) охватывают импорт, ошибки, инспектор, воспроизведение, клавиатуру, обе темы и окно шириной 390 px.

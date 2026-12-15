@@ -216,5 +216,65 @@
         "cost": null
       }
     ]
+  },
+  "browser_acceptance": {
+    "browser": "Chrome",
+    "version": "158.0.8127.108",
+    "tool": "Playwright MCP",
+    "run_id": "1b568dd7-4d36-4fc7-babb-ac7e11f712dd",
+    "cursor_sequence": 14,
+    "replay_requests": 0,
+    "screenshots": [
+      {
+        "file": "screenshots/desktop-finish-14.png",
+        "viewport_px": [
+          1440,
+          1150
+        ],
+        "selected_sequence": 14,
+        "event_id": "b4b90cfa-65ce-4e35-af58-69f2c0da36c4",
+        "sha256": "1a04b8e3987a2f446f2dacbade1417a2c3f4c9519b00e14a109e6f73b0efb9f1"
+      },
+      {
+        "file": "screenshots/desktop-graph-08.png",
+        "viewport_px": [
+          1440,
+          1150
+        ],
+        "selected_sequence": 8,
+        "event_id": "746e0151-2d80-49b1-a9ec-08e793d137fa",
+        "sha256": "48fc922400e437184ba06a86e5f2fe2906cc283fe00a1eb8746c36e1dfc0dd71"
+      },
+      {
+        "file": "screenshots/desktop-plan-07.png",
+        "viewport_px": [
+          1440,
+          1150
+        ],
+        "selected_sequence": 7,
+        "event_id": "92ed78c7-9aee-45ce-8c2e-f58eb6c9aff9",
+        "sha256": "6e577214a9b5e9425df75abbd728431d04d623d900c84ab74b224b47d59e20c7"
+      },
+      {
+        "file": "screenshots/narrow-finish-14.png",
+        "viewport_px": [
+          390,
+          844
+        ],
+        "selected_sequence": 14,
+        "event_id": "b4b90cfa-65ce-4e35-af58-69f2c0da36c4",
+        "sha256": "4ac80e9944c23304434b4772aa65519a7d5b705bc167c381b6ce99e30b1d9b33"
+      },
+      {
+        "file": "screenshots/narrow-plan-07.png",
+        "viewport_px": [
+          390,
+          844
+        ],
+        "selected_sequence": 7,
+        "event_id": "92ed78c7-9aee-45ce-8c2e-f58eb6c9aff9",
+        "sha256": "3a13b0dd7dc10df504c6cfbd4816ff4b41b3785b290f2c065d56458c0480f339"
+      }
+    ]
   }
 }

@@ -21,5 +21,5 @@ Evidence T002–T006: code 9cbb0d56b6bb679d0dc70eefa9ebf058eb8c900e, [Actions 49
 - [x] LOC-T003 — проверить выбор единственного поля лимита и отказ до запроса. LLM-FR-015 → LLM-AC-010.
 - [x] LOC-T004 — проверить настоящий Decision с json_schema отдельно от запусков. LLM-FR-004,008,016 → LLM-AC-LOCAL.
 - [x] LOC-T005 — собрать все исходы, JSONL, отчёты и снимки серии. LLM-FR-009,011,016 → LLM-AC-LIVE, LLM-AC-LOCAL, AC-011.
-- [ ] LOC-T006 — проверить actual/llm в браузере, сохранить снимки экрана. VC-T007 → VC-AC-009, AC-013. NOT RUN из-за отсутствия доступа к браузеру.
+- [x] LOC-T006 — проверить actual/llm в браузере, сохранить снимки экрана. VC-T007 → VC-AC-009, AC-013. Chrome 158, [пять снимков](../../docs/experiments/OLLAMA_INKLING_LOCAL.md#снимки-экрана).
 - [ ] LOC-T007 — опубликовать манифест, отчёт с ограничениями и зависимый draft PR. LLM-AC-LOCAL.

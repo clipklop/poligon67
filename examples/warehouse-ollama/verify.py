@@ -24,6 +24,18 @@ def digest(path):
 
 
 class LocalSeries(unittest.TestCase):
+    def test_screenshots(self):
+        browser = read(HERE / "manifest.json")["browser_acceptance"]
+        events = [json.loads(line) for line in (HERE / "llm-67/events.jsonl").read_bytes().splitlines()]
+        self.assertEqual(browser["run_id"], events[0]["run_id"])
+        self.assertEqual(browser["cursor_sequence"], events[-1]["sequence"])
+        self.assertEqual({shot["viewport_px"][0] for shot in browser["screenshots"]}, {390, 1440})
+        for shot in browser["screenshots"]:
+            with self.subTest(file=shot["file"]):
+                self.assertEqual(digest(HERE / shot["file"]), shot["sha256"])
+                event = events[shot["selected_sequence"] - 1]
+                self.assertEqual(event["event_id"], shot["event_id"])
+
     def test_artifacts(self):
         manifest = read(HERE / "manifest.json")
         schemas = {

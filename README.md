@@ -18,7 +18,7 @@
 
 Актуальные результаты и ограничения находятся в [STATUS.md](STATUS.md). Макет в `design/` содержит **синтетические события**. Его переключатель сред не означает, что эти среды подключены. Схема выше показывает целевую архитектуру.
 
-В этой ветке [LLM-контроллер #9](https://github.com/clipklop/poligon67/pull/9) и [консоль #10](https://github.com/clipklop/poligon67/pull/10) собраны вместе для [локальной приёмки #11](docs/experiments/OLLAMA_INKLING_LOCAL.md). В симуляторе склада Ollama и scripted прошли по три запуска. [Журналы и снимки состояния](examples/warehouse-ollama/README.md) доступны для проверки без модели. Приёмка в браузере остаётся открытой.
+В этой ветке [LLM-контроллер #9](https://github.com/clipklop/poligon67/pull/9) и [консоль #10](https://github.com/clipklop/poligon67/pull/10) собраны вместе для [локальной приёмки #11](docs/experiments/OLLAMA_INKLING_LOCAL.md). В симуляторе склада Ollama и scripted прошли по три запуска. [Журналы и снимки состояния](examples/warehouse-ollama/README.md) доступны для проверки без модели. [Браузерная приёмка](docs/experiments/OLLAMA_INKLING_LOCAL.md#браузерная-приёмка) пройдена в Chrome при ширине 1440 и 390 px.
 
 ## Запуск первого среза
 
