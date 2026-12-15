@@ -12,7 +12,7 @@
 
 ## 1. Собери актуальную рабочую копию
 
-Сначала прочитай `AGENTS.md`, `.specify/memory/constitution.md`, `STATUS.md`, спецификации 002/004 и implementation reports. Проверь чистоту рабочей копии; изменения пользователя сохраняй. Для интеграции используй отдельный worktree/ветку `feat/p67-002-ollama-local`.
+Сначала прочитай доступные в текущем checkout `AGENTS.md`, `.specify/memory/constitution.md` и `STATUS.md`. Проверь чистоту рабочей копии; изменения пользователя сохраняй. Получи актуальные PR refs; спецификации 002/004 и implementation reports читай из соответствующих refs либо после локальной интеграции — в текущем main этих feature documents ещё нет. Для интеграции используй отдельный worktree/ветку `feat/p67-002-ollama-local`.
 
 На момент передачи:
 - main содержит принятый M0, commit `c32ffee43ed6af36a9d740584887c1d4de5b1375`;
@@ -52,7 +52,14 @@ Spec Kit 1.5.0 устанавливается в среду разработчи
 
 Эта переменная **ещё не реализована в исходном PR #9**. Сначала добавь её и targeted tests: default не изменился, профиль Ollama отправляет max_tokens без второго поля, неизвестное значение отвергается до dispatch. При необходимости добавь выбранный field в optional controller metadata или experiment manifest, сохранив schema_version=1.0.
 
-После patch выполни существующий Python regression suite. Не переписывай runner, адаптер, scripted policy или конструктор решений ради одного HTTP-параметра.
+Используй Python 3.11+ и отдельное окружение проекта. Выбери фактически доступный launcher этой ОС (`python`, `python3` либо подходящий `py -3.x`); команды ниже используют `python` активированного окружения. Из корня подготовленной worktree установи проект и после patch выполни существующий regression suite:
+
+```bash
+python -m pip install -e ".[test]"
+python -m unittest discover -s tests -v
+```
+
+Не переписывай runner, адаптер, scripted policy или конструктор решений ради одного HTTP-параметра.
 
 ## 4. Настрой профиль и проверь схему
 
@@ -76,11 +83,7 @@ Probe/preload не является запуском сценария. Учит�
 Сначала используй `scenarios/warehouse-transfer-llm.json`: 6 действий, 60 секунд на запуск и 8 model calls. Output directory для каждой попытки новый. Пример команды после настройки окружения:
 
 ```bash
-python3 -m poligon67 run \
-  --scenario scenarios/warehouse-transfer-llm.json \
-  --controller llm \
-  --output artifacts/ollama/run-001 \
-  --seed 67
+python -m poligon67 run --scenario scenarios/warehouse-transfer-llm.json --controller llm --output artifacts/ollama/run-001 --seed 67
 ```
 
 Сохрани `events.jsonl`, `report.json`, `state.json` и фактический exit code. Проверь schemas, разрешённые действия, переходы среды и итог независимого evaluator. Все отрицательные проверки прежнего LLM suite должны сохраняться. Малформированный ответ, timeout или отказ модели не превращаются в success.
