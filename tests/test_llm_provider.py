@@ -65,6 +65,23 @@ class ProviderBoundaryTests(unittest.TestCase):
         return ProviderConfig(base_url="https://provider.invalid/v1", model="chosen-model",
                               api_key="unit-test-secret", **kwargs)
 
+    def test_loopback_keeps_default_token_limit_field(self):
+        config = ProviderConfig.from_env({
+            "P67_LLM_BASE_URL": "http://127.0.0.1:11434/v1", "P67_LLM_MODEL": "chosen-model",
+        })
+        body = json.loads(OpenAICompatibleProvider(config).encode_request([], {}))
+        self.assertEqual(body["max_completion_tokens"], 2048)
+        self.assertNotIn("max_tokens", body)
+
+    def test_ollama_profile_sends_only_max_tokens_with_configured_limit(self):
+        config = ProviderConfig.from_env({
+            "P67_LLM_BASE_URL": "http://127.0.0.1:11434/v1", "P67_LLM_MODEL": "chosen-model",
+            "P67_LLM_TOKEN_LIMIT_FIELD": "max_tokens", "P67_LLM_MAX_COMPLETION_TOKENS": "768",
+        })
+        body = json.loads(OpenAICompatibleProvider(config).encode_request([], {}))
+        self.assertEqual(body["max_tokens"], 768)
+        self.assertNotIn("max_completion_tokens", body)
+
     def test_explicit_config_enforces_tls_and_secret_free_error_messages(self):
         rejected = [
             {"base_url": "http://provider.invalid/v1"},

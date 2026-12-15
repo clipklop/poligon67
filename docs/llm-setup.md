@@ -18,7 +18,8 @@ CLI читает переменные окружения, но не загруж
 | P67_LLM_RESPONSE_FORMAT | json_schema по умолчанию; json_object — только явный выбор |
 | P67_LLM_TIMEOUT_SECONDS | 20 по умолчанию, больше 0 и не больше 60; дополнительно ограничен остатком run deadline |
 | P67_LLM_MAX_ATTEMPTS | 2 по умолчанию; 1..3, включая первую попытку на одно решение |
-| P67_LLM_MAX_COMPLETION_TOKENS | 2048 по умолчанию, 64..8192; transport передаёт max_completion_tokens |
+| P67_LLM_MAX_COMPLETION_TOKENS | Числовой предел генерации от 64 до 8192, по умолчанию 2048 |
+| P67_LLM_TOKEN_LIMIT_FIELD | Единственное поле лимита в HTTP-запросе. По умолчанию `max_completion_tokens`. Для [Ollama](https://docs.ollama.com/api/openai-compatibility) явно выберите `max_tokens`. Любое другое значение отклоняется до запуска. |
 
 Удалённый URL требует HTTPS. HTTP допустим только для явно настроенного localhost или loopback IP. Userinfo, query и fragment в URL запрещены. Redirects не выполняются; endpoint и ключ не попадают в trace metadata. OPENAI_API_KEY автоматически не подхватывается: выбор конфигурации должен быть явным.
 
@@ -53,7 +54,7 @@ python -m poligon67 run \
 
 ## Контракт сервера и адаптеров
 
-Transport использует POST /chat/completions, messages, model, stream=false, response_format и max_completion_tokens. Он ожидает ровно один choices item, message.content или refusal, finish_reason, и необязательный usage.total_tokens. Реальная совместимость конкретного локального или удалённого сервера должна проверяться отдельно.
+Transport использует POST /chat/completions, messages, model, stream=false, response_format и выбранное поле лимита токенов. Адрес сервера не меняет выбор поля. Transport ожидает ровно один элемент choices, message.content или refusal, finish_reason и необязательный usage.total_tokens. Совместимость конкретного сервера проверяется отдельно.
 
 В режиме json_schema отправляется strict JSON schema с корневым объектом decision. Если сервер или модель не поддерживает этот режим, ошибка сохраняется как ошибка. Для сервера с JSON mode можно явно выбрать json_object; локальная проверка Decision и аргументов при этом сохраняется. Автоматического downgrade нет.
 

@@ -244,6 +244,19 @@ class LLMControllerTests(RunFixtureMixin, unittest.TestCase):
         self.assertEqual(report["actions_attempted"], 0)
         self.assertEqual(adapter.observe("agent-1")["revision"], 0)
 
+    def test_invalid_token_limit_field_prevents_run_and_dispatch(self):
+        scenario = ROOT / "scenarios" / "warehouse-transfer-llm.json"
+        for field in ("", "model", "auto", "MAX_TOKENS"):
+            output = self.temp_path() / "run"
+            env = {"P67_LLM_BASE_URL": "http://127.0.0.1:11434/v1",
+                   "P67_LLM_MODEL": "chosen-model", "P67_LLM_TOKEN_LIMIT_FIELD": field}
+            with self.subTest(field=field), patch.dict(os.environ, env, clear=True), \
+                    patch.object(OpenAICompatibleProvider, "complete") as complete:
+                with self.assertRaisesRegex(ConfigurationError, "P67_LLM_TOKEN_LIMIT_FIELD"):
+                    run_scenario(scenario, output, controller_kind="llm")
+                complete.assert_not_called()
+                self.assertFalse(output.exists())
+
     def test_missing_configuration_fails_before_actual_events(self):
         output = self.temp_path() / "not-started"
         with patch.dict(os.environ, {}, clear=True):

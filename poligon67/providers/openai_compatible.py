@@ -71,6 +71,7 @@ class ProviderConfig:
     max_attempts: int = 2
     max_completion_tokens: int = 2048
     response_format: str = "json_schema"
+    token_limit_field: str = "max_completion_tokens"
 
     def __post_init__(self):
         try:
@@ -103,6 +104,8 @@ class ProviderConfig:
             raise ConfigurationError("P67_LLM_MAX_ATTEMPTS: допустимо 1..3, включая первую попытку")
         if type(self.max_completion_tokens) is not int or not 64 <= self.max_completion_tokens <= 8192:
             raise ConfigurationError("P67_LLM_MAX_COMPLETION_TOKENS: допустимо 64..8192")
+        if self.token_limit_field not in ("max_completion_tokens", "max_tokens"):
+            raise ConfigurationError("P67_LLM_TOKEN_LIMIT_FIELD: max_completion_tokens или max_tokens")
         if self.response_format not in ("json_schema", "json_object"):
             raise ConfigurationError("P67_LLM_RESPONSE_FORMAT: json_schema или json_object")
 
@@ -120,6 +123,7 @@ class ProviderConfig:
                 timeout_seconds=float(values.get("P67_LLM_TIMEOUT_SECONDS", "20")),
                 max_attempts=int(values.get("P67_LLM_MAX_ATTEMPTS", "2")),
                 max_completion_tokens=int(values.get("P67_LLM_MAX_COMPLETION_TOKENS", "2048")),
+                token_limit_field=values.get("P67_LLM_TOKEN_LIMIT_FIELD", "max_completion_tokens"),
                 response_format=values.get("P67_LLM_RESPONSE_FORMAT", "json_schema"),
             )
         except (ValueError, TypeError) as error:
@@ -305,7 +309,7 @@ class OpenAICompatibleProvider:
                 "name": "poligon67_decision", "strict": True, "schema": decision_schema,
             }
         request = {"model": self.config.model, "messages": messages,
-                   "max_completion_tokens": self.config.max_completion_tokens,
+                   self.config.token_limit_field: self.config.max_completion_tokens,
                    "response_format": response_format, "stream": False}
         try:
             body = json.dumps(request, ensure_ascii=False, allow_nan=False).encode("utf-8")
