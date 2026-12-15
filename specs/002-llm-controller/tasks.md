@@ -12,4 +12,4 @@
 
 При недоступном executor локальная проверка помечается NOT RUN; GitHub Actions используется как отдельное реальное свидетельство исполнения тестов.
 
-Evidence T002–T006: code b51ab948d2fd7adad3486558bff56d6f3f6611f8, [Actions 49526210804](https://github.com/clipklop/poligon67/actions/runs/49526210804). Python 3.11 и 3.12: по 52 tests OK; отдельный scripted CLI baseline: success, 2/2 actions. Настоящий model run этим не подтверждается.
+Evidence T002–T006: code 9cbb0d56b6bb679d0dc70eefa9ebf058eb8c900e, [Actions 49526927013](https://github.com/clipklop/poligon67/actions/runs/49526927013). Python 3.11 и 3.12: по 53 tests OK; отдельный scripted CLI baseline: success, 2/2 actions. Настоящий model run этим не подтверждается.
