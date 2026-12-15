@@ -1,18 +1,18 @@
 # Задачи — 001
 
-Все пункты ниже являются **планом**. Галочка означает проверенный результат в конкретном commit, а не начало работы или существование текста. Корректировки критериев сначала вносятся в spec/contract, затем в код. Номер GitHub issue может отличаться от стабильного идентификатора P67.
+Галочка означает проверенный результат реализации, а не начало работы или существование текста. Результаты M0 отражены в `docs/implementation/P67-001.md`; следующие этапы остаются планом. Корректировки критериев сначала вносятся в spec/contract, затем в код. Номер GitHub issue может отличаться от стабильного идентификатора P67.
 
 ## M0 — P67-001: первый полный запуск
 
-- [ ] T001 — создать минимальный Python 3.11+ пакет/CLI и доступный импорт; stdlib runtime, понятные ошибки конфигурации. FR-002,023.
-- [ ] T002 — реализовать типы/валидацию contracts и семантику allowed_actions/revision; не принимать NaN/Infinity, unknown fields или неверные аргументы. FR-003,005,007.
-- [ ] T003 — реализовать изолированный склад, pickup/place/wait, reset, snapshot и копии observation. FR-004,008,010.
-- [ ] T004 — реализовать idempotency до stale revision и однократное управляемое занятие A. Зависит от T003. FR-006,009.
-- [ ] T005 — отдельный warehouse evaluator: goal, legal fallback, conservation, protected cargo. Зависит от T003. FR-011,012.
-- [ ] T006 — warehouse_scripted controller, plan.created/revised и остановка при отсутствии допустимой цели. Зависит от T002–T004. FR-008,013,015.
-- [ ] T007 — generic runner с injected dependencies/clock, budget, terminal priority и исключениями. Зависит от T002,T005,T006. FR-001,010,012.
-- [ ] T008 — JSONL envelope/payload, causal refs, RunReport, реальный hash/versions/counters, защита output от перезаписи. Зависит от T007. FR-013…017.
-- [ ] T009 — meaningful unittest по AC-001…010, включая fake-neutral adapter для границы ядра; не ограничиваться snapshot-тестами текста. Зависит от T004…T008. FR-022.
+- [x] T001 — создать минимальный Python 3.11+ пакет/CLI и доступный импорт; stdlib runtime, понятные ошибки конфигурации. FR-002,023.
+- [x] T002 — реализовать типы/валидацию contracts и семантику allowed_actions/revision; не принимать NaN/Infinity, unknown fields или неверные аргументы. FR-003,005,007.
+- [x] T003 — реализовать изолированный склад, pickup/place/wait, reset, snapshot и копии observation. FR-004,008,010.
+- [x] T004 — реализовать idempotency до stale revision и однократное управляемое занятие A. Зависит от T003. FR-006,009.
+- [x] T005 — отдельный warehouse evaluator: goal, legal fallback, conservation, protected cargo. Зависит от T003. FR-011,012.
+- [x] T006 — warehouse_scripted controller, plan.created/revised и остановка при отсутствии допустимой цели. Зависит от T002–T004. FR-008,013,015.
+- [x] T007 — generic runner с injected dependencies/clock, budget, terminal priority и исключениями. Зависит от T002,T005,T006. FR-001,010,012.
+- [x] T008 — JSONL envelope/payload, causal refs, RunReport, реальный hash/versions/counters, защита output от перезаписи. Зависит от T007. FR-013…017.
+- [x] T009 — meaningful unittest по AC-001…010, включая fake-neutral adapter для границы ядра; не ограничиваться snapshot-тестами текста. Зависит от T004…T008. FR-022.
 - [ ] T010 — выполнить quickstart, сохранить краткий validation report с командами/exit/status и ограничениями; открыть PR с evidence и связью FR/AC. Зависит от T009.
 
 **DoD P67-001:** AC-001…010 проверены, тесты проходят, один actual warehouse run воспроизводим; scripted, synthetic и неподключённые интеграции названы честно. PR не сливается собственным автором без независимой проверки.
