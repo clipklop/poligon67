@@ -6,12 +6,14 @@ on:
       - "console/**"
       - "tests-console/**"
       - "examples/warehouse-baseline/events.jsonl"
+      - "examples/warehouse-ollama/**/events.jsonl"
       - ".github/workflows/console.yml"
   pull_request:
     paths:
       - "console/**"
       - "tests-console/**"
       - "examples/warehouse-baseline/events.jsonl"
+      - "examples/warehouse-ollama/**/events.jsonl"
       - ".github/workflows/console.yml"
   workflow_dispatch:
 
