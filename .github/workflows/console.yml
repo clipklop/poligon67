@@ -1,0 +1,36 @@
+name: Console checks
+
+on:
+  push:
+    paths:
+      - "console/**"
+      - "tests-console/**"
+      - "examples/warehouse-baseline/events.jsonl"
+      - ".github/workflows/console.yml"
+  pull_request:
+    paths:
+      - "console/**"
+      - "tests-console/**"
+      - "examples/warehouse-baseline/events.jsonl"
+      - ".github/workflows/console.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  console:
+    name: Parser, replay and static bundle
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Syntax check classic scripts
+        run: |
+          node --check console/trace.js
+          node --check console/sample.js
+          node --check console/app.js
+      - name: Test parser, model, fixture and static constraints
+        run: node --test tests-console/*.test.cjs
