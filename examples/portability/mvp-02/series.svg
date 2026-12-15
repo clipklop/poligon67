@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="452" viewBox="0 0 1040 452" role="img" aria-labelledby="title details">
+  <title id="title">Результаты mvp-02 по средам и контроллерам</title>
+  <desc id="details">По три попытки каждой стратегии. Каждый прямоугольник представляет один запуск. Время дано в секундах.</desc>
+  <rect width="1040" height="452" rx="18" fill="#f3f7f8"/>
+  <g font-family="Arial, sans-serif" fill="#153942">
+    <text x="38" y="46" font-size="26" font-weight="bold">Две среды  /  12 запусков на одном ядре</text>
+    <text x="38" y="78" font-size="16">Один блок соответствует одной попытке. Внутри указано время запуска в секундах.</text>
+<text x="38" y="128" font-size="17" font-weight="bold">Среда</text>
+<text x="205" y="128" font-size="17" font-weight="bold">Контроллер</text>
+<text x="435" y="128" font-size="17" font-weight="bold">67</text>
+<text x="585" y="128" font-size="17" font-weight="bold">68</text>
+<text x="735" y="128" font-size="17" font-weight="bold">69</text>
+<text x="867" y="128" font-size="17" font-weight="bold">Успехи</text>
+<text x="38" y="168" font-size="20">Склад</text><text x="205" y="168" font-size="19">scripted</text>
+<rect x="380" y="141" width="136" height="40" rx="7" fill="#067e78"/><text x="448" y="168" text-anchor="middle" fill="white" font-size="18">0,0011</text>
+<rect x="530" y="141" width="136" height="40" rx="7" fill="#067e78"/><text x="598" y="168" text-anchor="middle" fill="white" font-size="18">0,0012</text>
+<rect x="680" y="141" width="136" height="40" rx="7" fill="#067e78"/><text x="748" y="168" text-anchor="middle" fill="white" font-size="18">0,0014</text>
+<text x="880" y="168" font-size="21" font-weight="bold">3/3</text>
+<text x="38" y="226" font-size="20">Склад</text><text x="205" y="226" font-size="19">llm</text>
+<rect x="380" y="199" width="136" height="40" rx="7" fill="#067e78"/><text x="448" y="226" text-anchor="middle" fill="white" font-size="18">14,72</text>
+<rect x="530" y="199" width="136" height="40" rx="7" fill="#067e78"/><text x="598" y="226" text-anchor="middle" fill="white" font-size="18">14,80</text>
+<rect x="680" y="199" width="136" height="40" rx="7" fill="#067e78"/><text x="748" y="226" text-anchor="middle" fill="white" font-size="18">15,55</text>
+<text x="880" y="226" font-size="21" font-weight="bold">3/3</text>
+<text x="38" y="284" font-size="20">GSA67</text><text x="205" y="284" font-size="19">scripted</text>
+<rect x="380" y="257" width="136" height="40" rx="7" fill="#3459ae"/><text x="448" y="284" text-anchor="middle" fill="white" font-size="18">37,13</text>
+<rect x="530" y="257" width="136" height="40" rx="7" fill="#3459ae"/><text x="598" y="284" text-anchor="middle" fill="white" font-size="18">24,06</text>
+<rect x="680" y="257" width="136" height="40" rx="7" fill="#3459ae"/><text x="748" y="284" text-anchor="middle" fill="white" font-size="18">31,17</text>
+<text x="880" y="284" font-size="21" font-weight="bold">3/3</text>
+<text x="38" y="342" font-size="20">GSA67</text><text x="205" y="342" font-size="19">llm</text>
+<rect x="380" y="315" width="136" height="40" rx="7" fill="#3459ae"/><text x="448" y="342" text-anchor="middle" fill="white" font-size="18">62,86</text>
+<rect x="530" y="315" width="136" height="40" rx="7" fill="#3459ae"/><text x="598" y="342" text-anchor="middle" fill="white" font-size="18">58,98</text>
+<rect x="680" y="315" width="136" height="40" rx="7" fill="#3459ae"/><text x="748" y="342" text-anchor="middle" fill="white" font-size="18">54,08</text>
+<text x="880" y="342" font-size="21" font-weight="bold">3/3</text>
+    <path d="M38 375H1002" stroke="#bed2d6"/>
+    <text x="38" y="407" font-size="16">Бирюзовый и синий обозначают успех в своей среде, терракотовый — неуспех.</text>
+    <text x="38" y="431" font-size="16">Seeds 67–69 относятся к сценарию. Маршруты в городе случайны. Сравнение скорости сред некорректно.</text>
+  </g>
+</svg>

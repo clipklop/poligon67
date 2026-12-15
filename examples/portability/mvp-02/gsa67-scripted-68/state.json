@@ -1,0 +1,51 @@
+{
+  "run_id": "b0c985b6-05b0-41e3-8ad6-8912e6652697",
+  "player": "local",
+  "build_sha256": "32eb5823ae650e9ecb5f7e69d0ed733f8a212a9f38ca7cb0b53671b389437814",
+  "initial": {
+    "players": 1,
+    "deliveries": 0,
+    "orders": 0,
+    "pending": 0,
+    "mode": "Memory",
+    "schema": 6,
+    "coins": 0
+  },
+  "profile": {
+    "players": 1,
+    "deliveries": 1,
+    "orders": 0,
+    "pending": 0,
+    "mode": "Memory",
+    "schema": 6,
+    "coins": 100
+  },
+  "events": [
+    {
+      "event": "CourierStarted",
+      "player": "local",
+      "order": "d7e82975-7e7a-43b6-93bb-5bf92cec960e",
+      "generation": 1,
+      "drop": "drop_park",
+      "personal": false
+    },
+    {
+      "event": "CourierCompleted",
+      "player": "local",
+      "order": "d7e82975-7e7a-43b6-93bb-5bf92cec960e",
+      "generation": 1,
+      "drop": "drop_park",
+      "personal": false,
+      "reward": "1797342125/courier/d7e82975-7e7a-43b6-93bb-5bf92cec960e/local"
+    },
+    {
+      "event": "RewardGranted",
+      "player": "local",
+      "order": "d7e82975-7e7a-43b6-93bb-5bf92cec960e",
+      "source": "courier/d7e82975-7e7a-43b6-93bb-5bf92cec960e/local",
+      "amount": 100,
+      "night": false,
+      "reward": "1797342125/courier/d7e82975-7e7a-43b6-93bb-5bf92cec960e/local"
+    }
+  ]
+}

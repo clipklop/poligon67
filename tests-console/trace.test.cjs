@@ -272,3 +272,28 @@ test("mvp-01: every recorded trace preserves the observation, command and indepe
     }
   }
 });
+
+test("mvp-02: actual traces of both environments preserve terminal checks and rejected actions", () => {
+  const root = path.join(__dirname, "../examples/portability/mvp-02");
+  const rows = JSON.parse(fs.readFileSync(path.join(root, "manifest.json"), "utf8")).attempts;
+  assert.equal(rows.length, 12);
+  for (const row of rows) {
+    const trace = API.parseTrace(fs.readFileSync(path.join(root, row.attempt, "events.jsonl"), "utf8"));
+    assert.equal(trace.controllerKind, row.controller_kind);
+    assert.equal(trace.environmentId, row.environment_id);
+    assert.equal(trace.provenance, "actual");
+    const last = trace.events.length - 1;
+    const final = API.stateAt(trace, last);
+    assert.equal(final.summary.outcome, row.outcome);
+    assert.equal(final.summary.model_calls, row.model_calls);
+    assert.equal(final.summary.tokens, row.tokens);
+    assert.equal(final.summary.cost, row.cost);
+    assert.equal(final.checksPassed, Object.values(row.checks).filter(Boolean).length);
+  }
+  const rejected = fs.readFileSync(path.join(root, "../../gsa67/bcc9ae2/tune06/events.jsonl"), "utf8");
+  const trace = API.parseTrace(rejected);
+  const context = API.inspectionContext(trace, 16, 21);
+  assert.equal(context.result.payload.result.code, "stale_observation");
+  assert.equal(context.result.payload.result.admission, "rejected");
+  assert.equal(API.stateAt(trace, 21).summary.outcome, "success");
+});
