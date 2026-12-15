@@ -57,3 +57,7 @@
 - [Спецификация этапа](spec.md), [задачи](tasks.md), [задание локальному Codex](../../docs/codex/ROBLOX_LOCAL_ADAPTER.md).
 - [Контракт адаптера](../../contracts/adapter.md), [политика свидетельств](../../docs/evidence-policy.md), [roadmap](../../docs/roadmap.md).
 - [P67-003](https://github.com/clipklop/poligon67/issues/3) и последующий [P67-005](https://github.com/clipklop/poligon67/issues/5).
+
+## Решение после discovery
+
+Разделить stdio discovery, фиксированное отображение действий и допуск тестовой сессии. Публичный CLI preflight сохраняет только версии, признаки и хеши схем. Доступный Edit не даёт допуска к Play. Недостающий источник серверной квитанции оформить отдельным запросом владельцу игры. Проверить контракт с управляемой сессией в unit tests, без подстановки этого транспорта в CLI. Перед reset runner передаёт опциональному методу bind_deadline абсолютный предел и те же монотонные часы. Формат JSON v1 сохраняется.
