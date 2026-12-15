@@ -17,6 +17,9 @@ from ..validation import (
 )
 from .events import ArtifactError, EventSink, prepare_output, write_json
 from .interfaces import Controller, EnvironmentAdapter, Evaluator
+from .model_budget import (
+    ControllerFailure, ModelCallBudget, ModelBudgetExceeded, ModelDeadlineExceeded,
+)
 
 
 class _DeadlineExpired(Exception):
@@ -86,18 +89,29 @@ class Runner:
         capabilities = deepcopy(self.adapter.capabilities())
         _validate_capabilities(capabilities, scenario)
         controller_kind = self.controller.kind
-        if controller_kind != "scripted":
-            raise ConfigurationError("M0 поддерживает только scripted; LLM ещё не подключён")
+        if controller_kind not in ("scripted", "llm"):
+            raise ConfigurationError("Поддерживаются только controller.kind scripted и llm")
         capabilities["action_schemas"] = {
             name: schema for name, schema in capabilities["action_schemas"].items()
             if name in scenario["allowed_actions"]
         }
+        controller_metadata = {}
+        if controller_kind == "llm":
+            for method in ("prepare", "bind_model_budget", "describe"):
+                if not callable(getattr(self.controller, method, None)):
+                    raise ConfigurationError("LLM controller должен поддерживать bounded protocol")
+            self.controller.prepare(deepcopy(capabilities))
+            controller_metadata = deepcopy(self.controller.describe())
+            require_object(controller_metadata, "controller metadata")
+        started = self.clock()
+        budgets = scenario["budgets"]
+        model_budget = ModelCallBudget(budgets["max_model_calls"], started + budgets["max_seconds"], self.clock)
+        if controller_kind == "llm":
+            self.controller.bind_model_budget(model_budget)
         output = Path(output_dir)
         prepare_output(output)
         sink = EventSink(output / "events.jsonl", self.run_id, scenario["environment_id"], controller_kind)
         self._used = True
-        started = self.clock()
-        budgets = scenario["budgets"]
         actor_id = scenario["actor_id"]
         expired = False
         attempts, succeeded = 0, 0
@@ -110,7 +124,9 @@ class Runner:
         plan_event: str | None = None
         phase = "adapter_error"
         limitations = [
-            "Использован scripted-контроллер; обращений к языковой модели нет.",
+            ("Использован scripted-контроллер; обращений к языковой модели нет."
+             if controller_kind == "scripted" else
+             "LLM использует явную конфигурацию provider; стоимость неизвестна без источника pricing."),
             "Синхронный цикл обнаруживает deadline после возврата вызова и не прерывает зависший Python-код.",
         ]
 
@@ -159,6 +175,7 @@ class Runner:
                 "scenario_sha256": scenario_sha256, "core_version": __version__,
                 "adapter_version": capabilities["adapter_version"], "seed": seed,
                 "budgets": budgets, "controlled_perturbations": [p["id"] for p in scenario["perturbations"]],
+                **({"controller": controller_metadata} if controller_kind == "llm" else {}),
             })
             try:
                 initial = external(self.adapter.reset, deepcopy(scenario), seed)
@@ -233,13 +250,18 @@ class Runner:
                     history.append({"observation": deepcopy(observation), "action": deepcopy(request), "result": deepcopy(result)})
                     updated = external(self.adapter.observe, actor_id, final_inspection=True)
                     inspect_state(updated, result_event)
-            except _DeadlineExpired:
+            except (_DeadlineExpired, ModelDeadlineExceeded):
                 outcome, reason = "budget_exceeded", "time_budget"
+            except ModelBudgetExceeded:
+                outcome, reason = "budget_exceeded", "model_budget"
             except ArtifactError:
                 raise
             except Exception as error:
                 outcome, reason = "error", phase
-                limitations.append(f"Внешний компонент завершился исключением {type(error).__name__}; исход не подменён успехом.")
+                if isinstance(error, ControllerFailure):
+                    limitations.append(f"Контроллер остановлен: {error.safe_code}.")
+                else:
+                    limitations.append(f"Внешний компонент завершился исключением {type(error).__name__}; исход не подменён успехом.")
                 # Упавший act мог изменить среду. Окончательный снимок читается заново;
                 # старый снимок не выдаётся за состояние после неуспешного вызова.
                 try:
@@ -271,7 +293,7 @@ class Runner:
             summary = {
                 "outcome": outcome, "reason": reason, "actions_attempted": attempts,
                 "actions_succeeded": succeeded, "duration_seconds": duration,
-                "model_calls": 0, "tokens": None, "cost": None,
+                "model_calls": model_budget.calls, "tokens": model_budget.tokens, "cost": None,
             }
             sink.emit("run.finished", summary, parent=sink.last_id)
             report = {

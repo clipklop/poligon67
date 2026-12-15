@@ -12,6 +12,7 @@ from uuid import uuid4
 from . import __version__
 from .adapters.warehouse import WarehouseAdapter, WarehouseEvaluator
 from .controllers.scripted import WarehouseController
+from .controllers.llm import LLMController
 from .core.events import ArtifactError
 from .core.runner import Runner
 from .validation import ConfigurationError, validate_scenario
@@ -41,7 +42,8 @@ def run_scenario(path: Path, output_dir: Path, *, controller_kind: str = "script
     environment_id = scenario["environment_id"]
     if environment_id not in ENVIRONMENTS:
         raise ConfigurationError(f"Среда {environment_id!r} не подключена")
-    factory = CONTROLLERS.get((environment_id, controller_kind))
+    factory = (LLMController.from_env if controller_kind == "llm"
+               else CONTROLLERS.get((environment_id, controller_kind)))
     if factory is None:
         raise ConfigurationError(f"Контроллер {controller_kind!r} не подключён для этой среды; подмена baseline не выполняется")
     adapter_factory, evaluator_factory = ENVIRONMENTS[environment_id]
@@ -56,7 +58,7 @@ def main(argv: list[str] | None = None) -> int:
     commands = parser.add_subparsers(dest="command", required=True)
     run = commands.add_parser("run", help="Выполнить один сценарий в подключённой среде")
     run.add_argument("--scenario", type=Path, required=True, help="Файл сценария JSON v1.0")
-    run.add_argument("--controller", default="scripted", help="Контроллер (M0: scripted)")
+    run.add_argument("--controller", default="scripted", help="Контроллер: scripted или llm (требует явную конфигурацию)")
     run.add_argument("--output", type=Path, required=True, help="Новый или пустой каталог результата")
     run.add_argument("--seed", type=int, default=None, help="Сохраняемый seed локального сценария")
     arguments = parser.parse_args(argv)
