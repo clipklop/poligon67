@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import unittest
 
-from poligon67.adapters.city import decode_log
+from poligon67.adapters.city import decode_log, walk_code
 from poligon67.adapters.gsa67 import CourierEvaluator
 
 SCENARIO = json.loads((Path(__file__).parents[1] / "scenarios/gsa67-courier-v2.json").read_bytes())
@@ -21,6 +21,16 @@ p67 RewardGranted true abc {issued}/courier/abc {amount} {item}"""
         snapshot = dict(player="local", run_id="run", events=decode_log(log, "p67"),
                         profile=dict(mode="Memory", coins=amount, deliveries=1, orders=0, pending=0))
         return CourierEvaluator().evaluate("run", snapshot, SCENARIO)["goal_achieved"]
+
+    def test_route_is_closed(self):
+        for value in (0, 5, float("nan")):
+            with self.assertRaises(ValueError):
+                walk_code("drop_park", value)
+        with self.assertRaises(KeyError):
+            walk_code("arbitrary", 3)
+        code = walk_code("drop_park", 4)
+        self.assertIn("Vector3.new(0,0.2,-124)", code)
+        self.assertIn("humanoid:Move(dir.Unit,false)", code)
 
     def test_rate_boundaries_and_linkage(self):
         for t in (209, 330, 360):

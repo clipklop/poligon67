@@ -88,6 +88,56 @@ return h:JSONEncode({order=order.Verified and order.Line==117,grant=grant.Verifi
 """
 
 
+# Обычное управление Player по путевым точкам. Не меняет мир, скорость и сетевое владение.
+WALK = GUARD + """
+local p=game.Players.LocalPlayer
+assert(#players==1 and p==players[1])
+local character=p.Character
+local root=character.HumanoidRootPart
+local humanoid=character.Humanoid
+local target=Vector3.new(TARGET_X,0.2,TARGET_Z)
+local start=os.clock()
+local path=game:GetService("PathfindingService"):CreatePath({
+ AgentRadius=1.8,AgentHeight=5,AgentCanJump=false,WaypointSpacing=5})
+local function distance()
+ return (target-root.Position).Magnitude
+end
+local before=distance()
+local function finish(status)
+ humanoid:Move(Vector3.zero,false)
+ return h:JSONEncode({status=status,before=math.floor(before*10),after=math.floor(distance()*10)})
+end
+path:ComputeAsync(root.Position,target)
+if path.Status~=Enum.PathStatus.Success then return finish("no_path") end
+local points=path:GetWaypoints()
+local i=2
+local last=root.Position
+local tickAt=os.clock()
+while os.clock()-start<SEGMENT do
+ if p.Character~=character or humanoid.Health<=0 or humanoid.Sit or root.Anchored then return finish("inactive") end
+ if distance()<RADIUS then return finish("near") end
+ if i>#points then return finish("end") end
+ local dir=(points[i].Position-root.Position)*Vector3.new(1,0,1)
+ if dir.Magnitude<1.6 then i+=1
+ else
+  if (root.Position-last).Magnitude>1.5 then last=root.Position tickAt=os.clock() end
+  if os.clock()-tickAt>1.4 then return finish("blocked") end
+  humanoid:Move(dir.Unit,false)
+  game:GetService("RunService").PreSimulation:Wait()
+ end
+end
+return finish("segment")
+"""
+
+
+def walk_code(destination, seconds):
+    x, z = DROPS[destination] if destination else (-14, 22)
+    if not 0 < seconds <= 4:
+        raise ValueError("Недопустимая длительность участка")
+    return (WALK.replace("TARGET_X", str(x)).replace("TARGET_Z", str(z))
+            .replace("SEGMENT", str(seconds)).replace("RADIUS", "7" if destination else "3.5"))
+
+
 def decode_log(log, prefix):
     events = []
     for line in log.splitlines():
@@ -131,11 +181,6 @@ class LocalCity:
         text = "\n".join(part["text"] for part in result["content"] if part["type"] == "text")
         if result.get("isError"):
             entry["status"] = "error"
-            if name == "character_navigation":
-                reasons = ("path", "timeout", "timed out", "stuck", "blocked", "unreachable", "distance", "failed")
-                entry["signals"] = [s for s in reasons if s in text.lower()]
-                # Только чтение фактической позиции после отрицательного ответа, без повтора.
-                return ""
             raise OSError("StudioMCP " + name)
         entry["status"] = "returned"
         return text
@@ -203,6 +248,21 @@ class LocalCity:
         if (name, arguments) != player_input(action, dest):
             raise ConfigurationError("Запрещённый ввод")
         self.rpc.deadline = end
+        if name == "character_navigation":
+            stalls = 0
+            for _ in range(9):
+                remaining = end - time.monotonic()
+                if remaining < 1:
+                    raise TimeoutError("Не осталось времени на участок пути")
+                code = walk_code(dest, min(4, remaining - 0.75))
+                result = json.loads(self._tool("execute_luau", timeout=6, datamodel_type="Client", code=code))
+                self.audit.append(dict(walk=result))
+                if result["status"] in ("near", "end", "no_path", "inactive"):
+                    break
+                stalls = stalls + 1 if result["status"] == "blocked" else 0
+                if stalls == 2:
+                    break
+            return
         if action == "deliver" and self.glass:
             time.sleep(min(2.2, timeout))
             return
