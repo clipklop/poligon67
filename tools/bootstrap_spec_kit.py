@@ -7,7 +7,6 @@ import json
 from pathlib import Path
 import re
 import shutil
-import stat
 import subprocess
 import sys
 
@@ -20,8 +19,6 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Подключить официальный Spec Kit к Полигон 67")
     parser.add_argument("--ignore-agent-tools", action="store_true",
                         help="Для CI: создать интеграцию без установленного Codex")
-    parser.add_argument("--export", action="store_true",
-                        help="Вывести только созданные файлы интеграции для переноса из CI")
     args = parser.parse_args()
     executable = shutil.which("specify")
     if executable is None:
@@ -64,30 +61,6 @@ def main() -> int:
         "required_skills": list(SKILLS),
     }
     print("P67_INIT_OK:" + json.dumps(manifest, ensure_ascii=False))
-    if args.export:
-        files = []
-        for directory in (ROOT / ".specify", ROOT / ".agents" / "skills"):
-            files.extend(p for p in directory.rglob("*") if p.is_file())
-        codex_config = ROOT / ".codex" / "config.toml"
-        if codex_config.is_file():
-            files.append(codex_config)
-        total = 0
-        for path in sorted(set(files)):
-            if path in before or path.is_symlink() or "__pycache__" in path.parts:
-                continue
-            raw = path.read_bytes()
-            if len(raw) > 250_000:
-                raise SystemExit("Слишком большой файл интеграции: " + path.name)
-            total += len(raw)
-            if total > 5_000_000:
-                raise SystemExit("Превышен лимит экспорта интеграции")
-            record = {
-                "path": path.relative_to(ROOT).as_posix(),
-                "mode": "100755" if path.stat().st_mode & stat.S_IXUSR else "100644",
-                "content": raw.decode("utf-8"),
-                "sha256": hashlib.sha256(raw).hexdigest(),
-            }
-            print("P67_FILE:" + json.dumps(record, ensure_ascii=False))
     return 0
 
 

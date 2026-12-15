@@ -36,7 +36,7 @@ jobs:
       - name: Установить официальный закреплённый CLI
         run: python -m pip install -r requirements-spec-kit.txt
       - name: Создать интеграцию и проверить сохранность спецификаций
-        run: python tools/bootstrap_spec_kit.py --ignore-agent-tools --export
+        run: python tools/bootstrap_spec_kit.py --ignore-agent-tools
       - name: Проверить контекст существующей спецификации
         env:
           SPECIFY_FEATURE_DIRECTORY: specs/001-agent-runtime
