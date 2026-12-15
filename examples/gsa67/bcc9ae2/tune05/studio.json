@@ -1,0 +1,267 @@
+{
+  "run_id": "b910aea8-8c03-4e33-b95f-fe88d609ca12",
+  "stopped": true,
+  "operations": [
+    {
+      "tool": "execute_luau",
+      "model": "Edit",
+      "status": "returned"
+    },
+    {
+      "tool": "start_stop_play",
+      "model": null,
+      "status": "returned"
+    },
+    {
+      "tool": "get_studio_state",
+      "model": null,
+      "status": "returned"
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Server",
+      "status": "returned"
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Client",
+      "status": "returned"
+    },
+    {
+      "tool": "get_studio_state",
+      "model": null,
+      "status": "returned"
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Server",
+      "status": "returned"
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Client",
+      "status": "returned"
+    },
+    {
+      "reset": {
+        "players": 1,
+        "deliveries": 0,
+        "orders": 0,
+        "pending": 0,
+        "mode": "Memory",
+        "schema": 6,
+        "coins": 0
+      }
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Server",
+      "status": "returned"
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Client",
+      "status": "returned"
+    },
+    {
+      "hud": {
+        "at_hub": false,
+        "destination": null,
+        "at_drop": false
+      }
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Server",
+      "status": "returned"
+    },
+    {
+      "tool": "get_console_output",
+      "model": null,
+      "status": "returned"
+    },
+    {
+      "facts": [],
+      "profile": {
+        "players": 1,
+        "deliveries": 0,
+        "orders": 0,
+        "pending": 0,
+        "mode": "Memory",
+        "schema": 6,
+        "coins": 0
+      }
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Client",
+      "status": "returned"
+    },
+    {
+      "hud": {
+        "at_hub": false,
+        "destination": null,
+        "at_drop": false
+      }
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Client",
+      "status": "returned"
+    },
+    {
+      "walk": {
+        "status": "blocked",
+        "before": 1815,
+        "after": 1813,
+        "jumps": 2
+      }
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Client",
+      "status": "returned"
+    },
+    {
+      "walk": {
+        "status": "blocked",
+        "before": 1813,
+        "after": 1810,
+        "jumps": 2
+      }
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Client",
+      "status": "returned"
+    },
+    {
+      "hud": {
+        "at_hub": false,
+        "destination": null,
+        "at_drop": false
+      }
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Client",
+      "status": "returned"
+    },
+    {
+      "hud": {
+        "at_hub": false,
+        "destination": null,
+        "at_drop": false
+      }
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Client",
+      "status": "returned"
+    },
+    {
+      "hud": {
+        "at_hub": false,
+        "destination": null,
+        "at_drop": false
+      }
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Client",
+      "status": "returned"
+    },
+    {
+      "hud": {
+        "at_hub": false,
+        "destination": null,
+        "at_drop": false
+      }
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Client",
+      "status": "returned"
+    },
+    {
+      "hud": {
+        "at_hub": false,
+        "destination": null,
+        "at_drop": false
+      }
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Client",
+      "status": "returned"
+    },
+    {
+      "hud": {
+        "at_hub": false,
+        "destination": null,
+        "at_drop": false
+      }
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Client",
+      "status": "returned"
+    },
+    {
+      "hud": {
+        "at_hub": false,
+        "destination": null,
+        "at_drop": false
+      }
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Client",
+      "status": "returned"
+    },
+    {
+      "hud": {
+        "at_hub": false,
+        "destination": null,
+        "at_drop": false
+      }
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Server",
+      "status": "returned"
+    },
+    {
+      "tool": "get_console_output",
+      "model": null,
+      "status": "returned"
+    },
+    {
+      "facts": [],
+      "profile": {
+        "players": 1,
+        "deliveries": 0,
+        "orders": 0,
+        "pending": 0,
+        "mode": "Memory",
+        "schema": 6,
+        "coins": 0
+      }
+    },
+    {
+      "tool": "get_studio_state",
+      "model": null,
+      "status": "returned"
+    },
+    {
+      "tool": "start_stop_play",
+      "model": null,
+      "status": "returned"
+    },
+    {
+      "tool": "get_studio_state",
+      "model": null,
+      "status": "returned"
+    }
+  ]
+}

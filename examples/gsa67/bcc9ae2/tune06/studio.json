@@ -1,0 +1,411 @@
+{
+  "run_id": "052a89b1-9089-4ebd-8fa6-13305f1ef748",
+  "stopped": true,
+  "operations": [
+    {
+      "tool": "execute_luau",
+      "model": "Edit",
+      "status": "returned"
+    },
+    {
+      "tool": "start_stop_play",
+      "model": null,
+      "status": "returned"
+    },
+    {
+      "tool": "get_studio_state",
+      "model": null,
+      "status": "returned"
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Server",
+      "status": "returned"
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Client",
+      "status": "returned"
+    },
+    {
+      "tool": "get_studio_state",
+      "model": null,
+      "status": "returned"
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Server",
+      "status": "returned"
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Client",
+      "status": "returned"
+    },
+    {
+      "reset": {
+        "players": 1,
+        "deliveries": 0,
+        "orders": 0,
+        "pending": 0,
+        "mode": "Memory",
+        "schema": 6,
+        "coins": 0
+      }
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Server",
+      "status": "returned"
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Client",
+      "status": "returned"
+    },
+    {
+      "hud": {
+        "at_hub": false,
+        "destination": null,
+        "at_drop": false
+      }
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Server",
+      "status": "returned"
+    },
+    {
+      "tool": "get_console_output",
+      "model": null,
+      "status": "returned"
+    },
+    {
+      "facts": [],
+      "profile": {
+        "players": 1,
+        "deliveries": 0,
+        "orders": 0,
+        "pending": 0,
+        "mode": "Memory",
+        "schema": 6,
+        "coins": 0
+      }
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Client",
+      "status": "returned"
+    },
+    {
+      "hud": {
+        "at_hub": false,
+        "destination": null,
+        "at_drop": false
+      }
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Client",
+      "status": "returned"
+    },
+    {
+      "walk": {
+        "status": "segment",
+        "before": 1662,
+        "after": 1220,
+        "jumps": 1
+      }
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Client",
+      "status": "returned"
+    },
+    {
+      "walk": {
+        "status": "segment",
+        "before": 1219,
+        "after": 676,
+        "jumps": 1
+      }
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Client",
+      "status": "returned"
+    },
+    {
+      "walk": {
+        "status": "segment",
+        "before": 675,
+        "after": 76,
+        "jumps": 1
+      }
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Client",
+      "status": "returned"
+    },
+    {
+      "walk": {
+        "status": "near",
+        "before": 76,
+        "after": 34,
+        "jumps": 0
+      }
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Client",
+      "status": "returned"
+    },
+    {
+      "hud": {
+        "at_hub": true,
+        "destination": null,
+        "at_drop": false
+      }
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Server",
+      "status": "returned"
+    },
+    {
+      "tool": "get_console_output",
+      "model": null,
+      "status": "returned"
+    },
+    {
+      "facts": [],
+      "profile": {
+        "players": 1,
+        "deliveries": 0,
+        "orders": 0,
+        "pending": 0,
+        "mode": "Memory",
+        "schema": 6,
+        "coins": 0
+      }
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Client",
+      "status": "returned"
+    },
+    {
+      "hud": {
+        "at_hub": true,
+        "destination": null,
+        "at_drop": false
+      }
+    },
+    {
+      "tool": "user_keyboard_input",
+      "model": "Client",
+      "status": "returned"
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Client",
+      "status": "returned"
+    },
+    {
+      "hud": {
+        "at_hub": true,
+        "destination": "drop_plaza",
+        "at_drop": false
+      }
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Server",
+      "status": "returned"
+    },
+    {
+      "tool": "get_console_output",
+      "model": null,
+      "status": "returned"
+    },
+    {
+      "facts": [
+        {
+          "event": "CourierStarted",
+          "player": "local",
+          "order": "e9e5e85f-b852-4c62-8872-f909aed4561e",
+          "generation": 1,
+          "drop": "drop_plaza",
+          "personal": false
+        }
+      ],
+      "profile": {
+        "players": 1,
+        "deliveries": 0,
+        "orders": 1,
+        "pending": 0,
+        "mode": "Memory",
+        "schema": 6,
+        "coins": 0
+      }
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Client",
+      "status": "returned"
+    },
+    {
+      "hud": {
+        "at_hub": true,
+        "destination": "drop_plaza",
+        "at_drop": false
+      }
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Client",
+      "status": "returned"
+    },
+    {
+      "walk": {
+        "status": "segment",
+        "before": 836,
+        "after": 309,
+        "jumps": 3
+      }
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Client",
+      "status": "returned"
+    },
+    {
+      "walk": {
+        "status": "near",
+        "before": 308,
+        "after": 67,
+        "jumps": 0
+      }
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Client",
+      "status": "returned"
+    },
+    {
+      "hud": {
+        "at_hub": false,
+        "destination": "drop_plaza",
+        "at_drop": true
+      }
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Server",
+      "status": "returned"
+    },
+    {
+      "tool": "get_console_output",
+      "model": null,
+      "status": "returned"
+    },
+    {
+      "facts": [
+        {
+          "event": "CourierStarted",
+          "player": "local",
+          "order": "e9e5e85f-b852-4c62-8872-f909aed4561e",
+          "generation": 1,
+          "drop": "drop_plaza",
+          "personal": false
+        }
+      ],
+      "profile": {
+        "players": 1,
+        "deliveries": 0,
+        "orders": 1,
+        "pending": 0,
+        "mode": "Memory",
+        "schema": 6,
+        "coins": 0
+      }
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Client",
+      "status": "returned"
+    },
+    {
+      "hud": {
+        "at_hub": false,
+        "destination": null,
+        "at_drop": false
+      }
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Server",
+      "status": "returned"
+    },
+    {
+      "tool": "get_console_output",
+      "model": null,
+      "status": "returned"
+    },
+    {
+      "facts": [
+        {
+          "event": "CourierStarted",
+          "player": "local",
+          "order": "e9e5e85f-b852-4c62-8872-f909aed4561e",
+          "generation": 1,
+          "drop": "drop_plaza",
+          "personal": false
+        },
+        {
+          "event": "CourierCompleted",
+          "player": "local",
+          "order": "e9e5e85f-b852-4c62-8872-f909aed4561e",
+          "generation": 1,
+          "drop": "drop_plaza",
+          "personal": false,
+          "reward": "1797341890/courier/e9e5e85f-b852-4c62-8872-f909aed4561e/local"
+        },
+        {
+          "event": "RewardGranted",
+          "player": "local",
+          "order": "e9e5e85f-b852-4c62-8872-f909aed4561e",
+          "source": "courier/e9e5e85f-b852-4c62-8872-f909aed4561e/local",
+          "amount": 100,
+          "night": false,
+          "reward": "1797341890/courier/e9e5e85f-b852-4c62-8872-f909aed4561e/local"
+        }
+      ],
+      "profile": {
+        "players": 1,
+        "deliveries": 1,
+        "orders": 0,
+        "pending": 0,
+        "mode": "Memory",
+        "schema": 6,
+        "coins": 100
+      }
+    },
+    {
+      "tool": "get_studio_state",
+      "model": null,
+      "status": "returned"
+    },
+    {
+      "tool": "start_stop_play",
+      "model": null,
+      "status": "returned"
+    },
+    {
+      "tool": "get_studio_state",
+      "model": null,
+      "status": "returned"
+    }
+  ]
+}

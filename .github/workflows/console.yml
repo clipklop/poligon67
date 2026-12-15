@@ -8,6 +8,7 @@ on:
       - "examples/warehouse-baseline/events.jsonl"
       - "examples/warehouse-ollama/**/events.jsonl"
       - "examples/portability/**/events.jsonl"
+      - "examples/gsa67/**/events.jsonl"
       - ".github/workflows/console.yml"
   pull_request:
     paths:
@@ -16,6 +17,7 @@ on:
       - "examples/warehouse-baseline/events.jsonl"
       - "examples/warehouse-ollama/**/events.jsonl"
       - "examples/portability/**/events.jsonl"
+      - "examples/gsa67/**/events.jsonl"
       - ".github/workflows/console.yml"
   workflow_dispatch:
 
