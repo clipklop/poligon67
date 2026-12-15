@@ -4,7 +4,7 @@
 
 **Принято владельцем и включено в main:** PR [#12](https://github.com/clipklop/poligon67/pull/12) вместе с историей #8, #9 и #10. Merge commit `de9e13b6fd6a8ae5650568ead006715a8744af4f`. [Независимое ревью](https://github.com/clipklop/poligon67/pull/12#pullrequestreview-6350805242) не выявило блокирующих ошибок. Неблокирующее замечание к CI исправлено в `ddc087698dbc9310a12fe39d6b36b3e0de0ee257`.
 
-**Текущее поручение:** завершить [P67-003 / issue #3](https://github.com/clipklop/poligon67/issues/3) и [P67-005 / issue #5](https://github.com/clipklop/poligon67/issues/5), после T014. [Единое задание Codex](docs/codex/MVP_FINAL_ACCEPTANCE.md), [SDD 003](specs/003-roblox-adapter/spec.md), [SDD 005](specs/005-portability-evidence/spec.md). Python discovery выполнен. Play не запускался.
+**Текущий результат.** [Серия mvp-01](docs/experiments/PORTABILITY_MVP.md) на `5e0f539` дала 3/3 scripted и 3/3 llm на складе. Все шесть попыток GSA67 остались NOT RUN. [Видео](examples/portability/demo/demo.mp4) и [черновик заявки](docs/experiments/AI_HORIZONS.md) готовы. Ничего не подано.
 
 | Компонент | Состояние | Основание |
 |---|---|---|
@@ -13,7 +13,7 @@
 | LLM controller / Ollama | P67-002 и P67-002A приняты | 56 runtime tests; 3/3 LLM runs, 6 model calls в серии |
 | Визуальная консоль | P67-004 принят | 19 Node tests; опубликованная приёмка Chrome и пять снимков |
 | GSA67 / Studio | T014 выполнена, T015 частично, T016 NOT RUN | [Отчёт и блокер](docs/implementation/P67-003.md) • два облачных лобби, нет изолированного города и связанной квитанции |
-| Переносимость двух сред | NOT RUN | P67-005 / AC-014 после второго реального адаптера |
+| Переносимость двух сред | AC-014 NOT RUN | PE-AC-006 пройден для одной среды. [12 слотов](examples/portability/manifest.json), 6 начаты и завершены |
 
 ## Принятые результаты и проверки
 
@@ -27,4 +27,4 @@ CI после исправления `ddc0876`: [Runtime checks](https://github.
 
 ## Следующая поставка
 
-Выполнить доступную часть P67-005 по PE-AC-006. Для AC-012 нужны согласованный тестовый город и связанное доказательство выплаты. Правила возобновления приведены в отчёте P67-003.
+Доступная часть P67-005 проверена. Для AC-012 нужны согласованный тестовый город и связанное доказательство выплаты. Правила возобновления приведены в отчёте P67-003.
