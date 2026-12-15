@@ -98,14 +98,16 @@ local humanoid=character.Humanoid
 local target=Vector3.new(TARGET_X,0.2,TARGET_Z)
 local start=os.clock()
 local path=game:GetService("PathfindingService"):CreatePath({
- AgentRadius=1.8,AgentHeight=5,AgentCanJump=false,WaypointSpacing=5})
+ AgentRadius=2,AgentHeight=5,AgentCanJump=true,WaypointSpacing=4})
 local function distance()
  return (target-root.Position).Magnitude
 end
 local before=distance()
+local jumps=0
+local jumpedAt=-1
 local function finish(status)
  humanoid:Move(Vector3.zero,false)
- return h:JSONEncode({status=status,before=math.floor(before*10),after=math.floor(distance()*10)})
+ return h:JSONEncode({status=status,jumps=jumps,before=math.floor(before*10),after=math.floor(distance()*10)})
 end
 path:ComputeAsync(root.Position,target)
 if path.Status~=Enum.PathStatus.Success then return finish("no_path") end
@@ -121,7 +123,14 @@ while os.clock()-start<SEGMENT do
  if dir.Magnitude<1.6 then i+=1
  else
   if (root.Position-last).Magnitude>1.5 then last=root.Position tickAt=os.clock() end
-  if os.clock()-tickAt>1.4 then return finish("blocked") end
+  if os.clock()-tickAt>2 then return finish("blocked") end
+  if (os.clock()-tickAt>0.5 or points[i].Action==Enum.PathWaypointAction.Jump)
+      and os.clock()-jumpedAt>1 and humanoid:GetStateEnabled(Enum.HumanoidStateType.Jumping)
+      and humanoid.FloorMaterial~=Enum.Material.Air then
+   humanoid.Jump=true
+   jumpedAt=os.clock()
+   jumps+=1
+  end
   humanoid:Move(dir.Unit,false)
   game:GetService("RunService").PreSimulation:Wait()
  end
