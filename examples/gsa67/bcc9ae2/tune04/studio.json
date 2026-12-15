@@ -1,0 +1,446 @@
+{
+  "run_id": "bcea6d7a-b3f4-4367-bc85-600cfa390d14",
+  "stopped": true,
+  "operations": [
+    {
+      "tool": "execute_luau",
+      "model": "Edit",
+      "status": "returned"
+    },
+    {
+      "tool": "start_stop_play",
+      "model": null,
+      "status": "returned"
+    },
+    {
+      "tool": "get_studio_state",
+      "model": null,
+      "status": "returned"
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Server",
+      "status": "returned"
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Client",
+      "status": "returned"
+    },
+    {
+      "tool": "get_studio_state",
+      "model": null,
+      "status": "returned"
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Server",
+      "status": "returned"
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Client",
+      "status": "returned"
+    },
+    {
+      "reset": {
+        "players": 1,
+        "deliveries": 0,
+        "orders": 0,
+        "pending": 0,
+        "mode": "Memory",
+        "schema": 6,
+        "coins": 0
+      }
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Server",
+      "status": "returned"
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Client",
+      "status": "returned"
+    },
+    {
+      "hud": {
+        "at_hub": false,
+        "destination": null,
+        "at_drop": false
+      }
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Server",
+      "status": "returned"
+    },
+    {
+      "tool": "get_console_output",
+      "model": null,
+      "status": "returned"
+    },
+    {
+      "facts": [],
+      "profile": {
+        "players": 1,
+        "deliveries": 0,
+        "orders": 0,
+        "pending": 0,
+        "mode": "Memory",
+        "schema": 6,
+        "coins": 0
+      }
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Client",
+      "status": "returned"
+    },
+    {
+      "hud": {
+        "at_hub": false,
+        "destination": null,
+        "at_drop": false
+      }
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Client",
+      "status": "returned"
+    },
+    {
+      "walk": {
+        "status": "segment",
+        "before": 393,
+        "after": 70,
+        "jumps": 2
+      }
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Client",
+      "status": "returned"
+    },
+    {
+      "walk": {
+        "status": "near",
+        "before": 69,
+        "after": 34,
+        "jumps": 0
+      }
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Client",
+      "status": "returned"
+    },
+    {
+      "hud": {
+        "at_hub": true,
+        "destination": null,
+        "at_drop": false
+      }
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Server",
+      "status": "returned"
+    },
+    {
+      "tool": "get_console_output",
+      "model": null,
+      "status": "returned"
+    },
+    {
+      "facts": [],
+      "profile": {
+        "players": 1,
+        "deliveries": 0,
+        "orders": 0,
+        "pending": 0,
+        "mode": "Memory",
+        "schema": 6,
+        "coins": 0
+      }
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Client",
+      "status": "returned"
+    },
+    {
+      "hud": {
+        "at_hub": true,
+        "destination": null,
+        "at_drop": false
+      }
+    },
+    {
+      "tool": "user_keyboard_input",
+      "model": "Client",
+      "status": "returned"
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Client",
+      "status": "returned"
+    },
+    {
+      "hud": {
+        "at_hub": true,
+        "destination": "drop_plaza",
+        "at_drop": false
+      }
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Server",
+      "status": "returned"
+    },
+    {
+      "tool": "get_console_output",
+      "model": null,
+      "status": "returned"
+    },
+    {
+      "facts": [
+        {
+          "event": "CourierStarted",
+          "player": "local",
+          "order": "761ec884-68a8-4cf3-a067-021e7533215b",
+          "generation": 1,
+          "drop": "drop_plaza",
+          "personal": false
+        }
+      ],
+      "profile": {
+        "players": 1,
+        "deliveries": 0,
+        "orders": 1,
+        "pending": 0,
+        "mode": "Memory",
+        "schema": 6,
+        "coins": 0
+      }
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Client",
+      "status": "returned"
+    },
+    {
+      "hud": {
+        "at_hub": true,
+        "destination": "drop_plaza",
+        "at_drop": false
+      }
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Client",
+      "status": "returned"
+    },
+    {
+      "walk": {
+        "status": "segment",
+        "before": 803,
+        "after": 392,
+        "jumps": 3
+      }
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Client",
+      "status": "returned"
+    },
+    {
+      "walk": {
+        "status": "near",
+        "before": 388,
+        "after": 69,
+        "jumps": 0
+      }
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Client",
+      "status": "returned"
+    },
+    {
+      "hud": {
+        "at_hub": false,
+        "destination": "drop_plaza",
+        "at_drop": true
+      }
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Server",
+      "status": "returned"
+    },
+    {
+      "tool": "get_console_output",
+      "model": null,
+      "status": "returned"
+    },
+    {
+      "facts": [
+        {
+          "event": "CourierStarted",
+          "player": "local",
+          "order": "761ec884-68a8-4cf3-a067-021e7533215b",
+          "generation": 1,
+          "drop": "drop_plaza",
+          "personal": false
+        }
+      ],
+      "profile": {
+        "players": 1,
+        "deliveries": 0,
+        "orders": 1,
+        "pending": 0,
+        "mode": "Memory",
+        "schema": 6,
+        "coins": 0
+      }
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Client",
+      "status": "returned"
+    },
+    {
+      "hud": {
+        "at_hub": false,
+        "destination": "drop_plaza",
+        "at_drop": true
+      }
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Client",
+      "status": "returned"
+    },
+    {
+      "hud": {
+        "at_hub": false,
+        "destination": null,
+        "at_drop": false
+      }
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Server",
+      "status": "returned"
+    },
+    {
+      "tool": "get_console_output",
+      "model": null,
+      "status": "returned"
+    },
+    {
+      "facts": [
+        {
+          "event": "CourierStarted",
+          "player": "local",
+          "order": "761ec884-68a8-4cf3-a067-021e7533215b",
+          "generation": 1,
+          "drop": "drop_plaza",
+          "personal": false
+        },
+        {
+          "event": "CourierCompleted",
+          "player": "local",
+          "order": "761ec884-68a8-4cf3-a067-021e7533215b",
+          "generation": 1,
+          "drop": "drop_plaza",
+          "personal": false,
+          "reward": "1797341747/courier/761ec884-68a8-4cf3-a067-021e7533215b/local"
+        },
+        {
+          "event": "RewardGranted",
+          "player": "local",
+          "order": "761ec884-68a8-4cf3-a067-021e7533215b",
+          "source": "courier/761ec884-68a8-4cf3-a067-021e7533215b/local",
+          "amount": 100,
+          "night": false,
+          "reward": "1797341747/courier/761ec884-68a8-4cf3-a067-021e7533215b/local"
+        }
+      ],
+      "profile": {
+        "players": 1,
+        "deliveries": 1,
+        "orders": 0,
+        "pending": 0,
+        "mode": "Memory",
+        "schema": 6,
+        "coins": 100
+      }
+    },
+    {
+      "tool": "execute_luau",
+      "model": "Server",
+      "status": "returned"
+    },
+    {
+      "tool": "get_console_output",
+      "model": null,
+      "status": "returned"
+    },
+    {
+      "facts": [
+        {
+          "event": "CourierStarted",
+          "player": "local",
+          "order": "761ec884-68a8-4cf3-a067-021e7533215b",
+          "generation": 1,
+          "drop": "drop_plaza",
+          "personal": false
+        },
+        {
+          "event": "CourierCompleted",
+          "player": "local",
+          "order": "761ec884-68a8-4cf3-a067-021e7533215b",
+          "generation": 1,
+          "drop": "drop_plaza",
+          "personal": false,
+          "reward": "1797341747/courier/761ec884-68a8-4cf3-a067-021e7533215b/local"
+        },
+        {
+          "event": "RewardGranted",
+          "player": "local",
+          "order": "761ec884-68a8-4cf3-a067-021e7533215b",
+          "source": "courier/761ec884-68a8-4cf3-a067-021e7533215b/local",
+          "amount": 100,
+          "night": false,
+          "reward": "1797341747/courier/761ec884-68a8-4cf3-a067-021e7533215b/local"
+        }
+      ],
+      "profile": {
+        "players": 1,
+        "deliveries": 1,
+        "orders": 0,
+        "pending": 0,
+        "mode": "Memory",
+        "schema": 6,
+        "coins": 100
+      }
+    },
+    {
+      "tool": "get_studio_state",
+      "model": null,
+      "status": "returned"
+    },
+    {
+      "tool": "start_stop_play",
+      "model": null,
+      "status": "returned"
+    },
+    {
+      "tool": "get_studio_state",
+      "model": null,
+      "status": "returned"
+    }
+  ]
+}

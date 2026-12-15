@@ -1,0 +1,33 @@
+{
+  "run_id": "635c5871-1821-4491-98ee-8a36f5141bb1",
+  "player": "local",
+  "build_sha256": "32eb5823ae650e9ecb5f7e69d0ed733f8a212a9f38ca7cb0b53671b389437814",
+  "initial": {
+    "players": 1,
+    "deliveries": 0,
+    "orders": 0,
+    "pending": 0,
+    "mode": "Memory",
+    "schema": 6,
+    "coins": 0
+  },
+  "profile": {
+    "players": 1,
+    "deliveries": 0,
+    "orders": 1,
+    "pending": 0,
+    "mode": "Memory",
+    "schema": 6,
+    "coins": 0
+  },
+  "events": [
+    {
+      "event": "CourierStarted",
+      "player": "local",
+      "order": "408feace-8f7b-4fde-8020-fd1170db1b30",
+      "generation": 1,
+      "drop": "drop_pier",
+      "personal": false
+    }
+  ]
+}
