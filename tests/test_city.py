@@ -30,7 +30,8 @@ p67 RewardGranted true abc {issued}/courier/abc {amount} {item}"""
             walk_code("arbitrary", 3)
         code = walk_code("drop_park", 4)
         self.assertIn("Vector3.new(0,0.2,-124)", code)
-        self.assertIn("humanoid:Move(dir.Unit,false)", code)
+        self.assertIn("humanoid:Move(direction,false)", code)
+        self.assertIn("UnbindFromRenderStep(binding)", code)
 
     def test_rate_boundaries_and_linkage(self):
         for t in (209, 330, 360):

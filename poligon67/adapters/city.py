@@ -97,6 +97,10 @@ local root=character.HumanoidRootPart
 local humanoid=character.Humanoid
 local target=Vector3.new(TARGET_X,0.2,TARGET_Z)
 local start=os.clock()
+local service=game:GetService("RunService")
+local binding="P67Walk"..h:GenerateGUID(false)
+local direction=Vector3.zero
+local bound=false
 local path=game:GetService("PathfindingService"):CreatePath({
  AgentRadius=2,AgentHeight=5,AgentCanJump=true,WaypointSpacing=4})
 local function distance()
@@ -106,6 +110,7 @@ local before=distance()
 local jumps=0
 local jumpedAt=-1
 local function finish(status)
+ if bound then service:UnbindFromRenderStep(binding) bound=false end
  humanoid:Move(Vector3.zero,false)
  return h:JSONEncode({status=status,jumps=jumps,before=math.floor(before*10),after=math.floor(distance()*10)})
 end
@@ -113,6 +118,15 @@ path:ComputeAsync(root.Position,target)
 if path.Status~=Enum.PathStatus.Success then return finish("no_path") end
 local points=path:GetWaypoints()
 local i=2
+bound=true
+service:BindToRenderStep(binding,Enum.RenderPriority.Input.Value+1,function()
+ if os.clock()-start>=SEGMENT or p.Character~=character then
+  service:UnbindFromRenderStep(binding)
+  bound=false
+  return
+ end
+ humanoid:Move(direction,false)
+end)
 local last=root.Position
 local tickAt=os.clock()
 while os.clock()-start<SEGMENT do
@@ -131,8 +145,14 @@ while os.clock()-start<SEGMENT do
    jumpedAt=os.clock()
    jumps+=1
   end
-  humanoid:Move(dir.Unit,false)
-  game:GetService("RunService").PreSimulation:Wait()
+  direction=dir.Unit
+  if os.clock()-tickAt>1.3 then
+   direction=Vector3.new(-direction.Z,0,direction.X)
+   local untilTime=math.min(start+SEGMENT,os.clock()+0.45)
+   repeat task.wait() until os.clock()>=untilTime
+   return finish("blocked")
+  end
+  task.wait()
  end
 end
 return finish("segment")

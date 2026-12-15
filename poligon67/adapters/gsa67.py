@@ -140,7 +140,13 @@ class CourierAdapter:
             return result("invalid_action")
         if action["arguments"]:
             return result("invalid_arguments")
-        if action["expected_revision"] != self.revision or self._read() != self.data:
+        if action["expected_revision"] != self.revision:
+            return result("stale_observation")
+        current = self._read()
+        if current != self.data:
+            # Например, стекло вручено самой средой за время генерации решения.
+            self.data = current
+            self.revision += 1
             return result("stale_observation")
         dest = self.data["destination"]
         if not {"walk_hub": not dest and not self.data["at_hub"],

@@ -75,6 +75,8 @@ class CourierTest(unittest.TestCase):
         self.assertEqual(self.adapter.act("wrong", self.a)["code"], "unknown_actor")
         self.session.data["at_hub"] = True
         self.assertEqual(self.act()["code"], "stale_observation")
+        self.assertTrue(self.adapter.observe("agent-1")["data"]["at_hub"])
+        self.assertEqual(self.adapter.observe("agent-1")["revision"], 1)
         self.assertEqual(self.session.sent, 0)
 
     def test_duplicate_isolation_and_privacy(self):
