@@ -19,7 +19,11 @@ Python 3.11+, стандартная библиотека runtime. Внешня�
 
 ## HTTP и формат ответа
 
-Endpoint строится из явно заданного base URL и /chat/completions. По умолчанию используется response_format=json_schema с strict wrapper {"decision": ...}; для совместимого сервера допустим явный json_object режим. Автоматического понижения формата нет. Model ID обязателен. Число output tokens ограничено max_completion_tokens.
+Endpoint строится из явно заданного base URL и /chat/completions. По умолчанию используется response_format=json_schema с strict wrapper {"decision": ...}; для совместимого сервера допустим явный json_object режим. Автоматического понижения формата нет. Model ID обязателен.
+
+Для #11 ProviderConfig проверяет P67_LLM_TOKEN_LIMIT_FIELD до создания запуска. encode_request использует выбранное имя как единственный ключ с числом max_completion_tokens. По умолчанию имя остаётся max_completion_tokens, для [Ollama](https://docs.ollama.com/api/openai-compatibility) явно задаём max_tokens. Поле записываем в манифест эксперимента. Контракты v1.0, runner, Decision и политики не меняются.
+
+Порядок [локальной приёмки](../../docs/codex/OLLAMA_LOCAL_ACCEPTANCE.md) — проверить loopback, tags/show/ps и отсутствие remote_host/remote_model, затем вызвать штатный контроллер с реальным наблюдением без отправки команды адаптеру. Для основной серии использовать warehouse-transfer-llm.json и отдельный каталог на попытку. Сопоставить события с отчётом и снимком, проверить JSON Schema и независимую оценку. В браузере открыть сохранённую трассу и проверить VC-AC-009.
 
 HTTP transport использует проверяемый TLS и не следует redirects. Ключ находится только в Authorization. Ввод/вывод ограничены размером; timeout ограничен остатком run budget и request timeout. Header/body reads перепроверяют deadline. Ошибки ответа возвращают безопасные коды без server-provided текста.
 

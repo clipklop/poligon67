@@ -13,3 +13,13 @@
 При недоступном executor локальная проверка помечается NOT RUN; GitHub Actions используется как отдельное реальное свидетельство исполнения тестов.
 
 Evidence T002–T006: code 9cbb0d56b6bb679d0dc70eefa9ebf058eb8c900e, [Actions 49526927013](https://github.com/clipklop/poligon67/actions/runs/49526927013). Python 3.11 и 3.12: по 53 tests OK; отдельный scripted CLI baseline: success, 2/2 actions. Настоящий model run этим не подтверждается.
+
+## P67-002A · [#11](https://github.com/clipklop/poligon67/issues/11)
+
+- [x] LOC-T001 — интегрировать открытые #8, #9, #10 в отдельной ветке. Коммит `ae7fc5a`.
+- [x] LOC-T002 — проверить loopback и локальные веса (LLM-FR-016). Ollama 0.40.21, `inkling-2-mini:26b-a5b-nvfp4`, digest `d183b1321cb5…`, remote-поля отсутствуют.
+- [ ] LOC-T003 — проверить выбор единственного поля лимита и отказ до запроса. LLM-FR-015 → LLM-AC-010.
+- [ ] LOC-T004 — проверить настоящий Decision с json_schema отдельно от запусков. LLM-FR-004,008,016 → LLM-AC-LOCAL.
+- [ ] LOC-T005 — собрать все исходы, JSONL, отчёты и снимки серии. LLM-FR-009,011,016 → LLM-AC-LIVE, LLM-AC-LOCAL, AC-011.
+- [ ] LOC-T006 — проверить actual/llm в браузере, сохранить снимки экрана. VC-T007 → VC-AC-009, AC-013.
+- [ ] LOC-T007 — опубликовать манифест, отчёт с ограничениями и зависимый draft PR. LLM-AC-LOCAL.
