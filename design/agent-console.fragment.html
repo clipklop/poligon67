@@ -1,0 +1,696 @@
+<div id="p67-agent-console">
+  <style>
+    #p67-agent-console {
+      --p67-bg: light-dark(#f5f8fa, #111a20);
+      --p67-surface: light-dark(#ffffff, #19252c);
+      --p67-well: light-dark(#f8fafb, #142027);
+      --p67-text: light-dark(#21323c, #e8f0f3);
+      --p67-muted: light-dark(#63747e, #a4b5bf);
+      --p67-line: light-dark(#dde6ea, #33454e);
+      --p67-dot: light-dark(#dbe4e9, #2c3c45);
+      --p67-accent: light-dark(#166779, #93d8e5);
+      --p67-accent-fill: light-dark(#e8f4f6, #223e49);
+      --p67-positive: light-dark(#30734e, #9bd5ad);
+      --p67-positive-fill: light-dark(#edf6f0, #263d30);
+      --p67-warning: light-dark(#aa4b29, #f8b18f);
+      --p67-warning-fill: light-dark(#fff0e8, #493025);
+      --p67-selected: light-dark(#20333e, #e4eef3);
+      --p67-selected-text: light-dark(#ffffff, #1a2b35);
+      --p67-shadow: light-dark(#1634440a, #00000014);
+      color: var(--p67-text);
+      font: 400 14px/1.45 ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      width: 100%;
+      min-width: 0;
+      background: transparent;
+    }
+    #p67-agent-console * { box-sizing: border-box; }
+    #p67-agent-console [hidden] { display: none !important; }
+    #p67-agent-console h1, #p67-agent-console h2, #p67-agent-console h3,
+    #p67-agent-console p, #p67-agent-console dl, #p67-agent-console dd { margin: 0; }
+    #p67-agent-console button, #p67-agent-console select, #p67-agent-console input { font: inherit; }
+    #p67-agent-console button { color: inherit; }
+    #p67-agent-console button:disabled { opacity: .46; cursor: default; }
+    #p67-agent-console .p67-shell {
+      background: var(--p67-bg);
+      border: 1px solid var(--p67-line);
+      border-radius: 14px;
+      overflow: clip;
+    }
+    #p67-agent-console .p67-header { background: var(--p67-surface); padding: 22px 24px 0; }
+    #p67-agent-console .p67-brandline { display: flex; align-items: center; gap: 12px; padding-right: 90px; }
+    #p67-agent-console .p67-brand {
+      width: 39px; height: 39px; flex: 0 0 39px; border-radius: 10px;
+      background: var(--p67-selected); color: var(--p67-selected-text);
+      display: grid; place-items: center; font-weight: 500; font-size: 17px;
+      letter-spacing: -.06em;
+    }
+    #p67-agent-console h1 { font-size: 20px; font-weight: 500; letter-spacing: -.035em; }
+    #p67-agent-console .p67-subtitle { color: var(--p67-muted); font-size: 12px; margin-top: 1px; }
+    #p67-agent-console .p67-demo {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 7px; color: var(--p67-muted);
+      margin-top: 15px; font-size: 12px;
+    }
+    #p67-agent-console .p67-demo strong { color: var(--p67-warning); font-weight: 500; }
+    #p67-agent-console .p67-demo-dot { width: 6px; height: 6px; background: var(--p67-warning); border-radius: 50%; }
+    #p67-agent-console .p67-chrome { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-top: 20px; }
+    #p67-agent-console .p67-tabs { display: flex; gap: 22px; align-self: stretch; }
+    #p67-agent-console .p67-tab {
+      border: 0; background: none; border-bottom: 2px solid transparent;
+      padding: 9px 0 13px; font-weight: 500; color: var(--p67-muted);
+    }
+    #p67-agent-console .p67-tab[aria-pressed="true"] { border-color: var(--p67-accent); color: var(--p67-text); }
+    #p67-agent-console .p67-env-label { display: grid; gap: 3px; margin-bottom: 10px; min-width: 0; }
+    #p67-agent-console .p67-env-label > span { font-size: 11px; color: var(--p67-muted); }
+    #p67-agent-console .p67-env-select {
+      color: var(--p67-text); background: var(--p67-well); border: 1px solid var(--p67-line);
+      border-radius: 7px; padding: 7px 30px 7px 10px; max-width: 100%; min-width: 0; width: 225px;
+    }
+    #p67-agent-console .p67-main { border-top: 1px solid var(--p67-line); }
+    #p67-agent-console .p67-runbar { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 12px; padding: 20px 24px 16px; }
+    #p67-agent-console .p67-eyebrow { color: var(--p67-muted); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+    #p67-agent-console h2 { font-size: 16px; font-weight: 500; letter-spacing: -.015em; }
+    #p67-agent-console .p67-goal { margin-top: 4px; max-width: 590px; }
+    #p67-agent-console .p67-adapter-state {
+      color: var(--p67-muted); display: inline-flex; gap: 5px; align-items: center;
+      font-size: 11px; border: 1px dashed var(--p67-line); border-radius: 6px; padding: 5px 8px;
+    }
+    #p67-agent-console .p67-layout { display: grid; grid-template-columns: minmax(0, 1fr) 292px; border-top: 1px solid var(--p67-line); }
+    #p67-agent-console .p67-graph-panel { min-width: 0; }
+    #p67-agent-console .p67-panel-heading { padding: 16px 18px 0; display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+    #p67-agent-console .p67-panel-heading h3 { font-size: 13px; font-weight: 500; }
+    #p67-agent-console .p67-count { color: var(--p67-muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+    #p67-agent-console .p67-graph {
+      position: relative; margin: 10px 0 0; padding: 22px 20px;
+      background-image: radial-gradient(var(--p67-dot) .7px, transparent .7px);
+      background-size: 14px 14px;
+    }
+    #p67-agent-console .p67-wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    #p67-agent-console .p67-node-grid { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, 80px); gap: 32px 18px; }
+    #p67-agent-console .p67-node {
+      position: relative; z-index: 1; background: var(--p67-surface); border: 1px solid var(--p67-line);
+      border-radius: 9px; padding: 10px 7px; display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 3px; min-width: 0; text-align: center;
+      box-shadow: 0 3px 8px var(--p67-shadow);
+    }
+    #p67-agent-console .p67-node-name { font-weight: 500; font-size: 13px; }
+    #p67-agent-console .p67-node-state { font-size: 11px; color: var(--p67-muted); }
+    #p67-agent-console .p67-node[data-state="done"] { background: var(--p67-positive-fill); }
+    #p67-agent-console .p67-node[data-state="done"] .p67-node-state { color: var(--p67-positive); }
+    #p67-agent-console .p67-node[data-state="warning"] { background: var(--p67-warning-fill); }
+    #p67-agent-console .p67-node[data-state="warning"] .p67-node-state { color: var(--p67-warning); }
+    #p67-agent-console .p67-node[data-state="active"] { background: var(--p67-accent-fill); }
+    #p67-agent-console .p67-node[data-state="active"] .p67-node-state { color: var(--p67-accent); }
+    #p67-agent-console .p67-node[aria-pressed="true"] { border-color: var(--p67-selected); box-shadow: 0 0 0 1px var(--p67-selected); }
+    #p67-agent-console .p67-node-current {
+      position: absolute; right: 7px; top: 7px; width: 5px; height: 5px;
+      border-radius: 50%; background: var(--p67-accent); display: none;
+    }
+    #p67-agent-console .p67-node[data-current="true"] .p67-node-current { display: block; }
+    #p67-agent-console .p67-node[data-node="goal"] { grid-column: 1; grid-row: 1; }
+    #p67-agent-console .p67-node[data-node="context"] { grid-column: 2; grid-row: 1; }
+    #p67-agent-console .p67-node[data-node="plan"] { grid-column: 3; grid-row: 1; }
+    #p67-agent-console .p67-node[data-node="act"] { grid-column: 3; grid-row: 2; }
+    #p67-agent-console .p67-node[data-node="check"] { grid-column: 2; grid-row: 3; }
+    #p67-agent-console .p67-node[data-node="replan"] { grid-column: 3; grid-row: 3; }
+    #p67-agent-console .p67-node[data-node="verify"] { grid-column: 1; grid-row: 3; }
+    #p67-agent-console .p67-node[data-node="report"] { grid-column: 1; grid-row: 2; }
+    #p67-agent-console .p67-loop-label {
+      grid-column: 2; grid-row: 2; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; font-size: 11px; color: var(--p67-muted); text-align: center; gap: 3px;
+    }
+    #p67-agent-console .p67-loop-label strong { color: var(--p67-warning); font-weight: 500; }
+    #p67-agent-console .p67-legend { padding: 1px 18px 15px; display: flex; flex-wrap: wrap; gap: 12px; color: var(--p67-muted); font-size: 11px; }
+    #p67-agent-console .p67-legend span { display: inline-flex; align-items: center; gap: 5px; }
+    #p67-agent-console .p67-swatch { display: inline-block; width: 7px; height: 7px; background: var(--p67-line); border-radius: 50%; }
+    #p67-agent-console .p67-swatch.ok { background: var(--p67-positive); }
+    #p67-agent-console .p67-swatch.warn { background: var(--p67-warning); }
+    #p67-agent-console .p67-inspector { background: var(--p67-surface); border-left: 1px solid var(--p67-line); padding: 18px; min-width: 0; }
+    #p67-agent-console .p67-inspector-head { display: flex; justify-content: space-between; align-items: start; gap: 8px; }
+    #p67-agent-console .p67-inspector-head h3 { font-size: 14px; font-weight: 500; }
+    #p67-agent-console .p67-inspector-demo { color: var(--p67-muted); font-size: 11px; letter-spacing: .08em; }
+    #p67-agent-console .p67-event-type { display: block; color: var(--p67-muted); font: 400 11px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; overflow-wrap: anywhere; margin-top: 6px; }
+    #p67-agent-console .p67-detail-row { margin-top: 15px; }
+    #p67-agent-console .p67-detail-row dt { font-size: 11px; color: var(--p67-muted); margin-bottom: 4px; }
+    #p67-agent-console .p67-detail-row dd { font-size: 13px; overflow-wrap: anywhere; }
+    #p67-agent-console .p67-evidence {
+      margin-top: 17px; padding-top: 12px; border-top: 1px solid var(--p67-line);
+      display: flex; flex-wrap: wrap; align-items: center; gap: 5px; color: var(--p67-muted); font-size: 11px;
+    }
+    #p67-agent-console .p67-evidence strong { font-weight: 500; color: var(--p67-accent); overflow-wrap: anywhere; }
+    #p67-agent-console .p67-playback { padding: 17px 24px 20px; border-top: 1px solid var(--p67-line); background: var(--p67-surface); }
+    #p67-agent-console .p67-playback-top { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+    #p67-agent-console .p67-playback-caption { color: var(--p67-muted); font-size: 11px; }
+    #p67-agent-console .p67-playback-caption strong { color: var(--p67-text); font-weight: 500; display: block; font-size: 13px; margin-bottom: 1px; }
+    #p67-agent-console .p67-controls { display: flex; gap: 6px; }
+    #p67-agent-console .p67-control {
+      border: 1px solid var(--p67-line); border-radius: 7px; background: var(--p67-surface);
+      padding: 7px 11px; min-height: 34px; font-size: 12px;
+    }
+    #p67-agent-console .p67-control.primary { background: var(--p67-selected); color: var(--p67-selected-text); border-color: var(--p67-selected); min-width: 100px; }
+    #p67-agent-console .p67-range-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; margin-top: 15px; }
+    #p67-agent-console .p67-range { width: 100%; min-width: 0; accent-color: var(--p67-accent); margin: 0; }
+    #p67-agent-console .p67-step-count { font-size: 11px; color: var(--p67-muted); font-variant-numeric: tabular-nums; }
+    #p67-agent-console .p67-current-caption { font-size: 12px; margin-top: 8px; overflow-wrap: anywhere; }
+    #p67-agent-console .p67-port-body { padding: 21px 24px 24px; }
+    #p67-agent-console .p67-port-intro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    #p67-agent-console .p67-port-intro > span { font-size: 11px; color: var(--p67-muted); }
+    #p67-agent-console .p67-port-graph { position: relative; margin-top: 20px; padding: 4px 27px; }
+    #p67-agent-console .p67-core, #p67-agent-console .p67-contract, #p67-agent-console .p67-journal {
+      position: relative; z-index: 1; width: min(440px, 100%); margin-left: auto; margin-right: auto;
+      padding: 15px; text-align: center; border: 1px solid var(--p67-line); background: var(--p67-surface); border-radius: 9px;
+    }
+    #p67-agent-console .p67-core { background: var(--p67-accent-fill); }
+    #p67-agent-console .p67-core h3, #p67-agent-console .p67-contract h3, #p67-agent-console .p67-journal h3 { font-size: 14px; font-weight: 500; }
+    #p67-agent-console .p67-core span, #p67-agent-console .p67-contract span, #p67-agent-console .p67-journal span { display: block; font-size: 11px; margin-top: 4px; color: var(--p67-muted); }
+    #p67-agent-console .p67-contract { margin-top: 25px; padding-top: 11px; padding-bottom: 11px; }
+    #p67-agent-console .p67-contract span { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; overflow-wrap: anywhere; }
+    #p67-agent-console .p67-adapters { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 32px; }
+    #p67-agent-console .p67-adapter {
+      z-index: 1; min-width: 0; text-align: left; background: var(--p67-surface); border: 1px solid var(--p67-line);
+      border-radius: 9px; padding: 14px 12px; display: grid; gap: 5px;
+    }
+    #p67-agent-console .p67-adapter[aria-pressed="true"] { border-color: var(--p67-accent); background: var(--p67-accent-fill); }
+    #p67-agent-console .p67-adapter strong { font-size: 13px; font-weight: 500; }
+    #p67-agent-console .p67-adapter small { font-size: 11px; color: var(--p67-muted); }
+    #p67-agent-console .p67-adapter .p67-planned { margin-top: 3px; font-size: 11px; color: var(--p67-warning); }
+    #p67-agent-console .p67-journal { margin-top: 32px; padding-top: 11px; padding-bottom: 11px; }
+    #p67-agent-console .p67-contract-details { border-top: 1px solid var(--p67-line); margin-top: 23px; padding-top: 17px; }
+    #p67-agent-console .p67-contract-title { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    #p67-agent-console .p67-contract-title h3 { font-size: 13px; font-weight: 500; }
+    #p67-agent-console .p67-contract-title > span { font-size: 11px; color: var(--p67-muted); }
+    #p67-agent-console .p67-mapping { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 14px; }
+    #p67-agent-console .p67-mapping dt { font: 400 11px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; color: var(--p67-accent); margin-bottom: 5px; }
+    #p67-agent-console .p67-mapping dd { font-size: 12px; overflow-wrap: anywhere; }
+    #p67-agent-console .p67-port-footer { display: flex; flex-wrap: wrap; gap: 8px 18px; border-top: 1px solid var(--p67-line); margin-top: 18px; padding-top: 13px; color: var(--p67-muted); font-size: 11px; }
+    #p67-agent-console .p67-port-footer strong { color: var(--p67-text); font-weight: 500; }
+    #p67-agent-console .p67-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    @media (max-width: 790px) {
+      #p67-agent-console .p67-layout { grid-template-columns: minmax(0, 1fr); }
+      #p67-agent-console .p67-inspector { border-left: 0; border-top: 1px solid var(--p67-line); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 22px; }
+      #p67-agent-console .p67-inspector-head, #p67-agent-console .p67-event-type, #p67-agent-console .p67-evidence { grid-column: 1 / -1; }
+      #p67-agent-console .p67-node-grid { grid-template-rows: repeat(3, 76px); gap: 28px 30px; }
+    }
+    @media (max-width: 530px) {
+      #p67-agent-console .p67-header { padding: 18px 15px 0; }
+      #p67-agent-console .p67-brandline { padding-right: 55px; }
+      #p67-agent-console h1 { font-size: 19px; }
+      #p67-agent-console .p67-subtitle { font-size: 11px; }
+      #p67-agent-console .p67-demo { gap: 6px; font-size: 11px; line-height: 1.5; }
+      #p67-agent-console .p67-chrome { flex-direction: column-reverse; align-items: stretch; gap: 8px; margin-top: 16px; }
+      #p67-agent-console .p67-env-label { margin-bottom: 0; }
+      #p67-agent-console .p67-env-select { width: 100%; font-size: 16px; padding-top: 8px; padding-bottom: 8px; }
+      #p67-agent-console .p67-tabs { gap: 21px; }
+      #p67-agent-console .p67-tab { font-size: 13px; padding-bottom: 11px; min-height: 44px; }
+      #p67-agent-console .p67-runbar { padding: 17px 15px 14px; gap: 9px; }
+      #p67-agent-console .p67-goal { font-size: 15px; }
+      #p67-agent-console .p67-panel-heading { padding: 14px 12px 0; }
+      #p67-agent-console .p67-graph { padding: 19px 12px; }
+      #p67-agent-console .p67-node-grid { grid-template-rows: repeat(3, 76px); gap: 27px 12px; }
+      #p67-agent-console .p67-node-name { font-size: 12px; }
+      #p67-agent-console .p67-node-state { font-size: 11px; }
+      #p67-agent-console .p67-node { padding: 7px 3px; gap: 4px; }
+      #p67-agent-console .p67-loop-label { font-size: 11px; }
+      #p67-agent-console .p67-legend { padding-left: 12px; padding-right: 12px; gap: 9px; }
+      #p67-agent-console .p67-inspector { padding: 16px 15px; gap: 0 15px; }
+      #p67-agent-console .p67-detail-row dd { font-size: 12px; }
+      #p67-agent-console .p67-playback { padding: 15px; }
+      #p67-agent-console .p67-playback-top { align-items: stretch; }
+      #p67-agent-console .p67-controls { width: 100%; margin-top: 2px; }
+      #p67-agent-console .p67-control { min-height: 44px; padding: 8px 12px; }
+      #p67-agent-console .p67-control.primary { flex: 1; }
+      #p67-agent-console .p67-port-body { padding: 18px 15px; }
+      #p67-agent-console .p67-port-graph { padding: 4px 23px; }
+      #p67-agent-console .p67-adapters { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+      #p67-agent-console .p67-adapter { padding: 12px; }
+      #p67-agent-console .p67-adapter strong { font-size: 13px; }
+      #p67-agent-console .p67-mapping { grid-template-columns: minmax(0, 1fr); gap: 13px; }
+    }
+    @media (max-width: 355px) {
+      #p67-agent-console .p67-inspector { grid-template-columns: minmax(0, 1fr); }
+      #p67-agent-console .p67-node-state { font-size: 11px; }
+      #p67-agent-console .p67-node-grid { column-gap: 9px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #p67-agent-console * { transition: none !important; animation: none !important; }
+    }
+  </style>
+  <div class="p67-shell">
+    <header class="p67-header">
+      <div class="p67-brandline">
+        <div class="p67-brand" aria-hidden="true">67</div>
+        <div>
+          <h1>Полигон 67</h1>
+          <p class="p67-subtitle">Наблюдаемое выполнение агента</p>
+        </div>
+      </div>
+      <div class="p67-demo">
+        <span class="p67-demo-dot" aria-hidden="true"></span>
+        <strong>Макет</strong><span>•</span><span>демонстрационные события</span>
+      </div>
+      <div class="p67-chrome">
+        <nav class="p67-tabs" aria-label="Экраны агента">
+          <button type="button" class="p67-tab cursor-interaction" data-view="run" aria-pressed="true" aria-controls="p67-run">Разбор запуска</button>
+          <button type="button" class="p67-tab cursor-interaction" data-view="port" aria-pressed="false" aria-controls="p67-port">Переносимость</button>
+        </nav>
+        <label class="p67-env-label" for="p67-environment">
+          <span>Демонстрационная среда</span>
+          <select id="p67-environment" class="p67-env-select">
+            <option value="gsa">GSA67 · доставка</option>
+            <option value="warehouse">Складской тренажёр</option>
+            <option value="operator">Тренажёр оператора</option>
+          </select>
+        </label>
+      </div>
+    </header>
+    <main class="p67-main">
+      <section id="p67-run" aria-label="Разбор демонстрационного запуска">
+        <div class="p67-runbar">
+          <div>
+            <p class="p67-eyebrow">Сценарий · исполнитель 01</p>
+            <h2 class="p67-goal" id="p67-goal">Доставить посылку и проверить награду</h2>
+          </div>
+          <span class="p67-adapter-state">Адаптер: запланирован</span>
+        </div>
+        <div class="p67-layout">
+          <div class="p67-graph-panel">
+            <div class="p67-panel-heading">
+              <h3>Граф выполнения</h3>
+              <span class="p67-count">10 демонстрационных событий</span>
+            </div>
+            <div class="p67-graph" id="p67-run-graph">
+              <svg class="p67-wires" id="p67-run-wires" aria-hidden="true"></svg>
+              <div class="p67-node-grid">
+                <button type="button" class="p67-node cursor-interaction" data-node="goal" aria-pressed="false"><span class="p67-node-current" aria-hidden="true"></span><span class="p67-node-name">Цель</span><span class="p67-node-state">получена</span></button>
+                <button type="button" class="p67-node cursor-interaction" data-node="context" aria-pressed="false"><span class="p67-node-current" aria-hidden="true"></span><span class="p67-node-name">Контекст</span><span class="p67-node-state">получен</span></button>
+                <button type="button" class="p67-node cursor-interaction" data-node="plan" aria-pressed="false"><span class="p67-node-current" aria-hidden="true"></span><span class="p67-node-name">План</span><span class="p67-node-state">выбран</span></button>
+                <button type="button" class="p67-node cursor-interaction" data-node="act" aria-pressed="false"><span class="p67-node-current" aria-hidden="true"></span><span class="p67-node-name">Действие</span><span class="p67-node-state">отправлено</span></button>
+                <button type="button" class="p67-node cursor-interaction" data-node="check" aria-pressed="true"><span class="p67-node-current" aria-hidden="true"></span><span class="p67-node-name">Ответ</span><span class="p67-node-state">отказ</span></button>
+                <button type="button" class="p67-node cursor-interaction" data-node="replan" aria-pressed="false"><span class="p67-node-current" aria-hidden="true"></span><span class="p67-node-name">Новый план</span><span class="p67-node-state">ожидание</span></button>
+                <button type="button" class="p67-node cursor-interaction" data-node="verify" aria-pressed="false"><span class="p67-node-current" aria-hidden="true"></span><span class="p67-node-name">Проверка</span><span class="p67-node-state">ожидание</span></button>
+                <button type="button" class="p67-node cursor-interaction" data-node="report" aria-pressed="false"><span class="p67-node-current" aria-hidden="true"></span><span class="p67-node-name">Отчёт</span><span class="p67-node-state">ожидание</span></button>
+                <div class="p67-loop-label" aria-hidden="true"><strong>Отказ →</strong><span>пересмотр<br>действия</span></div>
+              </div>
+            </div>
+            <div class="p67-legend" aria-label="Состояния графа">
+              <span><i class="p67-swatch ok" aria-hidden="true"></i>пройдено</span>
+              <span><i class="p67-swatch warn" aria-hidden="true"></i>отказ</span>
+              <span><i class="p67-swatch" aria-hidden="true"></i>ожидание</span>
+            </div>
+          </div>
+          <aside class="p67-inspector" aria-label="Детали выбранного узла">
+            <div class="p67-inspector-head">
+              <h3 id="p67-detail-title">Ответ · отказ</h3><span class="p67-inspector-demo">ДЕМО</span>
+            </div>
+            <code class="p67-event-type" id="p67-event-type">action.failed · событие 05</code>
+            <dl class="p67-detail-row"><dt>Наблюдение</dt><dd id="p67-observation">Проход перекрыт; контроллер движения вернул отказ.</dd></dl>
+            <dl class="p67-detail-row"><dt>Действие</dt><dd id="p67-action">Остановить движение и сохранить результат.</dd></dl>
+            <dl class="p67-detail-row"><dt>Основание по событию</dt><dd id="p67-basis">Переход дальше невозможен до выбора другого пути.</dd></dl>
+            <dl class="p67-detail-row"><dt>Результат</dt><dd id="p67-result">Доставка ещё не завершена.</dd></dl>
+            <div class="p67-evidence"><span>Свидетельство:</span><strong id="p67-evidence">демо / route_blocked</strong></div>
+          </aside>
+        </div>
+        <div class="p67-playback">
+          <div class="p67-playback-top">
+            <div class="p67-playback-caption"><strong>Воспроизведение событий</strong>Просмотр трассы · без запуска среды</div>
+            <div class="p67-controls" aria-label="Управление воспроизведением">
+              <button type="button" class="p67-control cursor-interaction" id="p67-prev" aria-label="Предыдущее событие">Назад</button>
+              <button type="button" class="p67-control primary cursor-interaction" id="p67-play">Продолжить</button>
+              <button type="button" class="p67-control cursor-interaction" id="p67-next" aria-label="Следующее событие">Далее</button>
+            </div>
+          </div>
+          <div class="p67-range-row">
+            <label class="p67-sr" for="p67-position">Позиция в демонстрационной трассе</label>
+            <input id="p67-position" class="p67-range" type="range" min="0" max="9" value="4" step="1">
+            <span class="p67-step-count" id="p67-step-count">05 / 10</span>
+          </div>
+          <p class="p67-current-caption" id="p67-current-caption">05 · Контроллер вернул отказ</p>
+        </div>
+      </section>
+      <section id="p67-port" aria-label="Архитектура переносимости" hidden>
+        <div class="p67-port-body">
+          <div class="p67-port-intro"><h2>Одно ядро · разные среды</h2><span>Проектная схема</span></div>
+          <div class="p67-port-graph" id="p67-port-graph">
+            <svg class="p67-wires" id="p67-port-wires" aria-hidden="true"></svg>
+            <div class="p67-core" id="p67-core"><h3>Общее ядро агента</h3><span>Цель · план · память · ограничения</span></div>
+            <div class="p67-contract" id="p67-contract"><h3>Контракт среды</h3><span>reset · observe · act · evaluate · capabilities</span></div>
+            <div class="p67-adapters">
+              <button type="button" class="p67-adapter cursor-interaction" data-adapter="gsa" aria-pressed="true"><strong>GSA67</strong><small>Roblox Studio MCP</small><span class="p67-planned">Адаптер запланирован</span></button>
+              <button type="button" class="p67-adapter cursor-interaction" data-adapter="warehouse" aria-pressed="false"><strong>Складской тренажёр</strong><small>API симулятора</small><span class="p67-planned">Адаптер запланирован</span></button>
+              <button type="button" class="p67-adapter cursor-interaction" data-adapter="operator" aria-pressed="false"><strong>Тренажёр оператора</strong><small>UI / API учебного стенда</small><span class="p67-planned">Адаптер запланирован</span></button>
+            </div>
+            <div class="p67-journal" id="p67-journal"><h3>Общий журнал событий</h3><span>Граф выполнения · проверки · воспроизведение</span></div>
+          </div>
+          <div class="p67-contract-details">
+            <div class="p67-contract-title"><h3 id="p67-mapping-title">Отображение контракта · GSA67</h3><span>Пример спецификации адаптера</span></div>
+            <div class="p67-mapping">
+              <dl><dt>observe()</dt><dd id="p67-map-observe">Положение игрока, известные объекты и активная доставка.</dd></dl>
+              <dl><dt>act(intent)</dt><dd id="p67-map-act">Переместиться, взаимодействовать, подождать.</dd></dl>
+              <dl><dt>evaluate()</dt><dd id="p67-map-evaluate">Посылка доставлена; награда подтверждена ровно один раз.</dd></dl>
+            </div>
+          </div>
+          <div class="p67-port-footer">
+            <span><strong>Новая среда</strong> → адаптер</span>
+            <span><strong>Новая задача</strong> → пакет сценария</span>
+            <span><strong>Параллельные прогоны</strong> → изолированные сессии</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div id="p67-announcement" class="p67-sr" aria-live="polite"></div>
+  <script>
+    (function () {
+      "use strict";
+      const root = document.getElementById("p67-agent-console");
+      if (!root || root.dataset.ready === "true") return;
+      root.dataset.ready = "true";
+      const $ = function (selector) { return root.querySelector(selector); };
+      const $$ = function (selector) { return Array.from(root.querySelectorAll(selector)); };
+      const names = { goal: "Цель", context: "Контекст", plan: "План", act: "Действие", check: "Ответ", replan: "Новый план", verify: "Проверка", report: "Отчёт" };
+      const purposes = {
+        goal: "Получить цель и критерий завершения.",
+        context: "Собрать разрешённые наблюдения из среды.",
+        plan: "Выбрать действие из возможностей адаптера.",
+        act: "Передать намерение исполнителю и дождаться ответа.",
+        check: "Прочитать ответ среды, включая отказ.",
+        replan: "Выбрать другой допустимый шаг по полученному результату.",
+        verify: "Проверить критерий завершения независимым правилом.",
+        report: "Сохранить события и итог проверки."
+      };
+      const ev = function (node, type, title, observation, action, basis, result, evidence, status) {
+        return { node: node, type: type, title: title, observation: observation, action: action, basis: basis, result: result, evidence: evidence, status: status || "done" };
+      };
+      const environments = {
+        gsa: {
+          name: "GSA67", goal: "Доставить посылку и проверить награду",
+          mapping: [
+            "Положение игрока, известные объекты и активная доставка.",
+            "Переместиться, взаимодействовать, подождать.",
+            "Посылка доставлена; награда подтверждена ровно один раз."
+          ],
+          events: [
+            ev("goal", "run.started", "Получена цель доставки", "Тестовый игрок находится у точки курьера.", "Принять цель и критерий завершения.", "Сценарий требует доставки и проверки награды.", "Начата демонстрационная попытка.", "scenario / courier"),
+            ev("context", "observation.received", "Получен доступный контекст", "Адресат известен; на схеме видны два прохода.", "Прочитать цель заказа и доступные маршруты.", "Используется информация, доступная игроку.", "Подготовлен контекст для выбора действия.", "observation / 02"),
+            ev("plan", "plan.created", "Выбран первый маршрут", "Восточный проход ведёт к адресату.", "Выбрать перемещение через восточный проход.", "В наблюдении проход ещё не отмечен как закрытый.", "Сформирован следующий шаг.", "plan / east-route"),
+            ev("act", "action.started", "Начато перемещение", "Персонаж готов к движению.", "Передать команду движения контроллеру.", "Выбрано допустимое действие адаптера.", "Контроллер выполняет перемещение.", "action / 04", "active"),
+            ev("check", "action.failed", "Контроллер вернул отказ", "Проход перекрыт; продвижение остановлено.", "Остановить движение и сохранить результат.", "Контроллер вернул route_blocked.", "Доставка ещё не завершена.", "route_blocked / 05", "warning"),
+            ev("replan", "plan.revised", "Выбран другой проход", "Северный проход остаётся доступным.", "Выбрать обход и отметить закрытый маршрут в памяти.", "Предыдущее действие завершилось отказом.", "Сформирован альтернативный шаг.", "plan / north-route"),
+            ev("act", "action.finished", "Обход выполнен", "Персонаж достиг адресата.", "Передать посылку через игровое взаимодействие.", "Адресат находится в допустимой зоне взаимодействия.", "Действие доставки выполнено.", "action / 07"),
+            ev("check", "observation.received", "Получено сообщение о доставке", "Интерфейс сообщает о завершении задания.", "Передать результат независимой проверке.", "Сообщение интерфейса — промежуточный сигнал.", "Ожидается подтверждение правилом.", "delivery.message / 08"),
+            ev("verify", "check.passed", "Результат подтверждён правилом", "В демонстрационной записи есть события доставки и награды.", "Проверить завершение и единственность выплаты.", "Оценка опирается на события среды.", "Критерий выполнен в этой демо-трассе.", "delivery.complete + reward.once"),
+            ev("report", "run.finished", "Собран протокол попытки", "Все события связаны с одной попыткой.", "Сохранить последовательность и итог проверки.", "Трасса нужна для разбора и сравнения.", "Демонстрационная запись завершена.", "report / demo-gsa-01")
+          ]
+        },
+        warehouse: {
+          name: "Складской тренажёр", goal: "Переместить груз с соблюдением ограничений",
+          mapping: [
+            "Положение погрузчика, груз, проходы и закрытые зоны.",
+            "Переместиться, взять груз, разгрузить, подождать.",
+            "Груз на целевой площадке; запрещённые зоны не пересечены."
+          ],
+          events: [
+            ev("goal", "run.started", "Получена задача перемещения", "Учебный груз находится на погрузочной площадке.", "Принять цель и ограничения маршрута.", "Сценарий требует доставки без входа в закрытые зоны.", "Начата демонстрационная попытка.", "scenario / warehouse"),
+            ev("context", "observation.received", "Получена схема проходов", "Доступны центральный проход и боковой объезд.", "Прочитать положение груза и целевой площадки.", "Адаптер сообщает только наблюдаемое состояние.", "Подготовлен контекст перемещения.", "observation / 02"),
+            ev("plan", "plan.created", "Выбран центральный проход", "Центральный проход обозначен доступным.", "Взять груз и выбрать центральный маршрут.", "Маршрут соответствует текущему наблюдению.", "Сформирован следующий шаг.", "plan / central-aisle"),
+            ev("act", "action.started", "Начато перемещение груза", "Груз закреплён на учебном погрузчике.", "Передать команду движения в симулятор.", "Условия для начала действия выполнены.", "Симулятор выполняет перемещение.", "action / 04", "active"),
+            ev("check", "action.failed", "Проход закрыт по сценарию", "В учебной зоне появился сигнал закрытия прохода.", "Остановиться перед закрытой зоной.", "Симулятор вернул zone_closed.", "Доставка груза ещё не завершена.", "zone_closed / 05", "warning"),
+            ev("replan", "plan.revised", "Выбран боковой объезд", "Боковой маршрут остаётся разрешённым.", "Построить следующий шаг через боковой проход.", "Прямой маршрут недоступен по правилам среды.", "Ограничение учтено в новом плане.", "plan / side-aisle"),
+            ev("act", "action.finished", "Груз перемещён в обход", "Погрузчик находится у целевой площадки.", "Выполнить разгрузку.", "Место назначения достигнуто.", "Груз размещён на площадке.", "action / 07"),
+            ev("check", "observation.received", "Получен результат разгрузки", "Симулятор сообщает о размещении груза.", "Запросить проверку состояния и маршрута.", "Успех требует соблюдения всех ограничений.", "Ожидается результат проверки.", "cargo.placed / 08"),
+            ev("verify", "check.passed", "Ограничения проверены", "Демо-события содержат позицию груза и пройденные зоны.", "Проверить цель и отсутствие пересечения закрытых зон.", "Критерий задан пакетом сценария.", "Правило выполнено в этой демо-трассе.", "cargo.at_target + zones.allowed"),
+            ev("report", "run.finished", "Собран протокол тренировки", "Записаны отказ, обход и проверка.", "Сохранить последовательность событий.", "Один формат журнала используется для разных сред.", "Демонстрационная запись завершена.", "report / demo-warehouse-01")
+          ]
+        },
+        operator: {
+          name: "Тренажёр оператора", goal: "Завершить учебную заявку по регламенту",
+          mapping: [
+            "Состояние учебной заявки, поля, вложения и ответы формы.",
+            "Открыть, заполнить, запросить учебный документ, отправить.",
+            "Заявка принята; обязательные условия регламента выполнены."
+          ],
+          events: [
+            ev("goal", "run.started", "Получена учебная заявка", "В тренажёре открыта карточка обращения.", "Принять цель обработки по регламенту.", "Сценарий задаёт критерии корректного завершения.", "Начата демонстрационная попытка.", "scenario / operator"),
+            ev("context", "observation.received", "Прочитано состояние карточки", "Основные поля заполнены; доступна отправка на проверку.", "Получить поля и доступные действия.", "Агент использует только интерфейс учебного стенда.", "Контекст карточки передан в ядро.", "observation / 02"),
+            ev("plan", "plan.created", "Выбрана отправка на проверку", "Форма позволяет отправить заявку.", "Выбрать отправку текущей карточки.", "Проверка среды уточнит соблюдение требований.", "Сформирован следующий шаг.", "plan / submit-request"),
+            ev("act", "action.started", "Заявка отправлена в тренажёре", "Карточка готова к проверке.", "Выполнить учебное действие «Отправить».", "Действие предусмотрено контрактом адаптера.", "Стенд проверяет данные.", "action / 04", "active"),
+            ev("check", "action.failed", "Не хватает обязательного документа", "Форма сообщает об отсутствии учебного акта.", "Сохранить отказ и перечень требований.", "Стенд вернул missing_document.", "Учебная заявка ещё не принята.", "missing_document / 05", "warning"),
+            ev("replan", "plan.revised", "Добавлен шаг уточнения", "В стенде доступен запрос учебного документа.", "Выбрать уточнение и повторную отправку.", "Отказ указывает на конкретное невыполненное условие.", "План дополнен требуемым действием.", "plan / request-document"),
+            ev("act", "action.finished", "Требование выполнено в стенде", "Учебный документ получен из сценария.", "Прикрепить документ и повторить отправку.", "Появилось необходимое вложение.", "Повторная отправка выполнена.", "action / 07"),
+            ev("check", "observation.received", "Получен ответ о принятии", "Форма показывает статус «Принята».", "Передать итог независимой проверке.", "Нужно проверить и статус, и условия регламента.", "Ожидается подтверждение правила.", "request.accepted / 08"),
+            ev("verify", "check.passed", "Регламент проверен", "В демо-записи заполнены поля, приложен акт и изменён статус.", "Проверить все обязательные условия.", "Критерии определены учебным сценарием.", "Правило выполнено в этой демо-трассе.", "request.valid + document.present"),
+            ev("report", "run.finished", "Собран протокол обработки", "Зафиксированы отказ, уточнение и завершение.", "Сохранить учебную последовательность.", "Формат событий общий с игровыми средами.", "Демонстрационная запись завершена.", "report / demo-operator-01")
+          ]
+        }
+      };
+      let environment = "gsa";
+      let position = 4;
+      let selectedNode = "check";
+      let view = "run";
+      let timer = null;
+      let drawing = false;
+      const edges = [
+        ["goal", "context", "right", "left"],
+        ["context", "plan", "right", "left"],
+        ["plan", "act", "bottom", "top"],
+        ["act", "check", "bottom", "top"],
+        ["check", "replan", "right", "left"],
+        ["replan", "act", "top", "bottom"],
+        ["check", "verify", "left", "right"],
+        ["verify", "report", "top", "bottom"]
+      ];
+      const svgNS = "http://www.w3.org/2000/svg";
+      function put(selector, value) { $(selector).textContent = value; }
+      function trace() { return environments[environment].events; }
+      function padded(number) { return String(number).padStart(2, "0"); }
+      function stopPlayback() {
+        if (timer !== null) { window.clearInterval(timer); timer = null; }
+        $("#p67-play").textContent = position === trace().length - 1 ? "Сначала" : (position === 0 ? "Проиграть" : "Продолжить");
+      }
+      function lastEvent(node) {
+        let found = null;
+        for (let i = 0; i <= position; i += 1) if (trace()[i].node === node) found = { event: trace()[i], index: i };
+        return found;
+      }
+      function renderInspector() {
+        const found = lastEvent(selectedNode);
+        if (!found) {
+          put("#p67-detail-title", names[selectedNode] + " · ожидание");
+          put("#p67-event-type", "Этап ещё не наступил");
+          put("#p67-observation", "Событие этого этапа пока отсутствует.");
+          put("#p67-action", purposes[selectedNode]);
+          put("#p67-basis", "Будет заполнено после соответствующего события.");
+          put("#p67-result", "Результат ещё не получен.");
+          put("#p67-evidence", "нет события");
+          return;
+        }
+        const item = found.event;
+        put("#p67-detail-title", names[selectedNode] + (item.status === "warning" ? " · отказ" : ""));
+        put("#p67-event-type", item.type + " · событие " + padded(found.index + 1));
+        put("#p67-observation", item.observation);
+        put("#p67-action", item.action);
+        put("#p67-basis", item.basis);
+        put("#p67-result", item.result);
+        put("#p67-evidence", "демо / " + item.evidence);
+      }
+      function renderRun(announce) {
+        const items = trace();
+        const current = items[position];
+        put("#p67-goal", environments[environment].goal);
+        $$(".p67-node").forEach(function (button) {
+          const node = button.dataset.node;
+          const found = lastEvent(node);
+          let state = found ? found.event.status : "pending";
+          if (found && found.index < position && state === "active") state = "done";
+          button.dataset.state = state;
+          button.dataset.current = String(current.node === node);
+          button.setAttribute("aria-pressed", String(node === selectedNode));
+          button.setAttribute("aria-label", names[node] + ": " + (state === "pending" ? "ещё не выполнено" : (state === "warning" ? "получен отказ" : "есть событие")) + ". Показать подробности.");
+          button.querySelector(".p67-node-state").textContent = state === "pending" ? "ожидание" : (state === "warning" ? "отказ" : (state === "active" ? "выполняется" : "есть событие"));
+        });
+        $("#p67-position").value = String(position);
+        $("#p67-position").setAttribute("aria-valuetext", "Событие " + (position + 1) + " из " + items.length + ": " + current.title);
+        $("#p67-prev").disabled = position === 0;
+        $("#p67-next").disabled = position === items.length - 1;
+        put("#p67-step-count", padded(position + 1) + " / " + padded(items.length));
+        put("#p67-current-caption", padded(position + 1) + " · " + current.title);
+        if (timer === null) $("#p67-play").textContent = position === items.length - 1 ? "Сначала" : (position === 0 ? "Проиграть" : "Продолжить");
+        renderInspector();
+        scheduleDrawing();
+        if (announce) put("#p67-announcement", "Демонстрация. Событие " + (position + 1) + ": " + current.title);
+      }
+      function setPosition(next, announce) {
+        position = Math.max(0, Math.min(trace().length - 1, next));
+        selectedNode = trace()[position].node;
+        renderRun(announce);
+      }
+      function renderMapping() {
+        const data = environments[environment];
+        put("#p67-mapping-title", "Отображение контракта · " + data.name);
+        put("#p67-map-observe", data.mapping[0]);
+        put("#p67-map-act", data.mapping[1]);
+        put("#p67-map-evaluate", data.mapping[2]);
+        $$(".p67-adapter").forEach(function (button) { button.setAttribute("aria-pressed", String(button.dataset.adapter === environment)); });
+      }
+      function changeEnvironment(next) {
+        stopPlayback();
+        environment = next;
+        $("#p67-environment").value = next;
+        selectedNode = trace()[position].node;
+        renderRun(false);
+        renderMapping();
+        put("#p67-announcement", "Выбрана демонстрационная среда: " + environments[environment].name);
+        scheduleDrawing();
+      }
+      function switchView(next) {
+        stopPlayback();
+        view = next;
+        $("#p67-run").hidden = view !== "run";
+        $("#p67-port").hidden = view !== "port";
+        $$("[data-view]").forEach(function (button) { button.setAttribute("aria-pressed", String(button.dataset.view === view)); });
+        scheduleDrawing();
+      }
+      function svgElement(tag, attributes) {
+        const el = document.createElementNS(svgNS, tag);
+        Object.keys(attributes || {}).forEach(function (key) { el.setAttribute(key, attributes[key]); });
+        return el;
+      }
+      function prepareSvg(svg, area, prefix) {
+        const width = area.clientWidth;
+        const height = area.clientHeight;
+        if (!width || !height) return false;
+        svg.setAttribute("viewBox", "0 0 " + width + " " + height);
+        svg.replaceChildren();
+        const defs = svgElement("defs");
+        ["neutral", "done", "warning", "active"].forEach(function (kind) {
+          const marker = svgElement("marker", { id: prefix + "-" + kind, markerWidth: "6", markerHeight: "6", refX: "5", refY: "3", orient: "auto", markerUnits: "userSpaceOnUse" });
+          marker.appendChild(svgElement("path", { d: "M0,0 L6,3 L0,6 Z", fill: wireColor(kind) }));
+          defs.appendChild(marker);
+        });
+        svg.appendChild(defs);
+        return true;
+      }
+      function wireColor(kind) {
+        return kind === "warning" ? "var(--p67-warning)" : (kind === "active" ? "var(--p67-accent)" : (kind === "done" ? "var(--p67-positive)" : "var(--p67-line)"));
+      }
+      function point(button, side, area) {
+        const rect = button.getBoundingClientRect();
+        const box = area.getBoundingClientRect();
+        const p = { x: rect.left - box.left + rect.width / 2, y: rect.top - box.top + rect.height / 2 };
+        if (side === "top") p.y = rect.top - box.top;
+        if (side === "bottom") p.y = rect.bottom - box.top;
+        if (side === "left") p.x = rect.left - box.left;
+        if (side === "right") p.x = rect.right - box.left;
+        return p;
+      }
+      function curve(from, to, startSide, endSide) {
+        const dist = Math.max(12, Math.min(42, Math.hypot(to.x - from.x, to.y - from.y) * .45));
+        const a = { x: from.x, y: from.y };
+        const b = { x: to.x, y: to.y };
+        if (startSide === "left") a.x -= dist;
+        if (startSide === "right") a.x += dist;
+        if (startSide === "top") a.y -= dist;
+        if (startSide === "bottom") a.y += dist;
+        if (endSide === "left") b.x -= dist;
+        if (endSide === "right") b.x += dist;
+        if (endSide === "top") b.y -= dist;
+        if (endSide === "bottom") b.y += dist;
+        return "M" + from.x + "," + from.y + " C" + a.x + "," + a.y + " " + b.x + "," + b.y + " " + to.x + "," + to.y;
+      }
+      function addPath(svg, d, state, prefix) {
+        svg.appendChild(svgElement("path", {
+          d: d, fill: "none", stroke: wireColor(state), "stroke-width": state === "neutral" ? "1.25" : "1.8",
+          "marker-end": "url(#" + prefix + "-" + state + ")", "stroke-linecap": "round", "stroke-linejoin": "round"
+        }));
+      }
+      function drawRun() {
+        if (view !== "run") return;
+        const area = $("#p67-run-graph");
+        const svg = $("#p67-run-wires");
+        if (!prepareSvg(svg, area, "p67-run-arrow")) return;
+        const travelled = {};
+        for (let i = 1; i <= position; i += 1) {
+          const prior = trace()[i - 1];
+          const item = trace()[i];
+          const kind = item.status === "warning" || item.node === "replan" ? "warning" : "done";
+          travelled[prior.node + "|" + item.node] = kind;
+        }
+        edges.forEach(function (edge) {
+          const from = point($('.p67-node[data-node="' + edge[0] + '"]'), edge[2], area);
+          const to = point($('.p67-node[data-node="' + edge[1] + '"]'), edge[3], area);
+          addPath(svg, curve(from, to, edge[2], edge[3]), travelled[edge[0] + "|" + edge[1]] || "neutral", "p67-run-arrow");
+        });
+      }
+      function drawPort() {
+        if (view !== "port") return;
+        const area = $("#p67-port-graph");
+        const svg = $("#p67-port-wires");
+        if (!prepareSvg(svg, area, "p67-port-arrow")) return;
+        addPath(svg, curve(point($("#p67-core"), "bottom", area), point($("#p67-contract"), "top", area), "bottom", "top"), "active", "p67-port-arrow");
+        const narrow = root.clientWidth <= 530;
+        $$(".p67-adapter").forEach(function (button) {
+          const selected = button.dataset.adapter === environment;
+          let from = point($("#p67-contract"), narrow ? "left" : "bottom", area);
+          let to = point(button, narrow ? "left" : "top", area);
+          let d;
+          if (narrow) {
+            const x = 10;
+            d = "M" + from.x + "," + from.y + " H" + x + " V" + to.y + " H" + to.x;
+          } else {
+            const mid = (from.y + to.y) / 2;
+            d = "M" + from.x + "," + from.y + " V" + mid + " H" + to.x + " V" + to.y;
+          }
+          addPath(svg, d, selected ? "active" : "neutral", "p67-port-arrow");
+          from = point(button, narrow ? "right" : "bottom", area);
+          to = point($("#p67-journal"), narrow ? "right" : "top", area);
+          if (narrow) {
+            const x = area.clientWidth - 10;
+            d = "M" + from.x + "," + from.y + " H" + x + " V" + to.y + " H" + to.x;
+          } else {
+            const mid = (from.y + to.y) / 2;
+            d = "M" + from.x + "," + from.y + " V" + mid + " H" + to.x + " V" + to.y;
+          }
+          addPath(svg, d, selected ? "active" : "neutral", "p67-port-arrow");
+        });
+      }
+      function scheduleDrawing() {
+        if (drawing) return;
+        drawing = true;
+        window.requestAnimationFrame(function () { drawing = false; drawRun(); drawPort(); });
+      }
+      $$(".p67-node").forEach(function (button) {
+        button.addEventListener("click", function () { selectedNode = button.dataset.node; renderRun(false); });
+      });
+      $$("[data-view]").forEach(function (button) {
+        button.addEventListener("click", function () { switchView(button.dataset.view); });
+      });
+      $$(".p67-adapter").forEach(function (button) {
+        button.addEventListener("click", function () { changeEnvironment(button.dataset.adapter); });
+      });
+      $("#p67-environment").addEventListener("change", function (event) { changeEnvironment(event.target.value); });
+      $("#p67-position").addEventListener("input", function (event) { stopPlayback(); setPosition(Number(event.target.value), true); });
+      $("#p67-prev").addEventListener("click", function () { stopPlayback(); setPosition(position - 1, true); });
+      $("#p67-next").addEventListener("click", function () { stopPlayback(); setPosition(position + 1, true); });
+      $("#p67-play").addEventListener("click", function () {
+        if (timer !== null) { stopPlayback(); return; }
+        if (position === trace().length - 1) setPosition(0, true);
+        $("#p67-play").textContent = "Пауза";
+        timer = window.setInterval(function () {
+          if (!root.isConnected) { stopPlayback(); return; }
+          setPosition(position + 1, true);
+          if (position === trace().length - 1) stopPlayback();
+        }, 1550);
+      });
+      document.addEventListener("visibilitychange", function () { if (document.hidden) stopPlayback(); });
+      if (typeof ResizeObserver !== "undefined") {
+        const observer = new ResizeObserver(scheduleDrawing);
+        observer.observe(root);
+        observer.observe($("#p67-run-graph"));
+        observer.observe($("#p67-port-graph"));
+      } else {
+        window.addEventListener("resize", scheduleDrawing);
+      }
+      renderRun(false);
+      renderMapping();
+    }());
+  </script>
+</div>

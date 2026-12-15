@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Event envelope v1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "run_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "actor_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "event_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "parent_event_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uuid"
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "type": {
+      "enum": [
+        "run.started",
+        "observation.received",
+        "plan.created",
+        "action.started",
+        "action.finished",
+        "action.failed",
+        "plan.revised",
+        "memory.updated",
+        "check.passed",
+        "check.failed",
+        "run.finished"
+      ]
+    },
+    "provenance": {
+      "enum": [
+        "actual",
+        "synthetic"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "environment_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "controller_kind": {
+          "enum": [
+            "scripted",
+            "llm"
+          ]
+        }
+      },
+      "required": [
+        "environment_id",
+        "controller_kind"
+      ]
+    },
+    "payload": {
+      "type": "object"
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schema_version",
+    "run_id",
+    "actor_id",
+    "event_id",
+    "parent_event_id",
+    "sequence",
+    "timestamp",
+    "type",
+    "provenance",
+    "source",
+    "payload",
+    "evidence_refs"
+  ]
+}

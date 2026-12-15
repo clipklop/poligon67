@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+<title id="title">Полигон 67 — одно ядро для разных интерактивных сред</title>
+<desc id="desc">Проектируемая архитектура, адаптеры требуют реализации. Пакет сценария задаёт цель, условия и критерии. Общее ядро объединяет планировщик, исполнение, проверки и память. Журнал событий связан с визуальной консолью. Через общий контракт reset, observe, act, evaluate и capabilities подключаются запланированные адаптеры Roblox, складского тренажёра и тренажёра оператора. Переносимость должна быть доказана двумя реально подключёнными средами.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#81969F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="0" y="0" width="1600" height="1000" rx="0" fill="#F7F9FA"/>
+<text x="60" y="49" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#116F65" letter-spacing="0.9">ПОЛИГОН 67</text>
+<text x="260" y="49" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#596D76" letter-spacing="0.55">АРХИТЕКТУРА ПЛАТФОРМЫ</text>
+<text x="60" y="105" font-family="DejaVu Sans, sans-serif" font-size="38" font-weight="600" text-anchor="start" fill="#172D36" letter-spacing="0">Одно ядро для разных интерактивных сред</text>
+<circle cx="68" cy="142" r="5" fill="#116F65"/>
+<text x="86" y="149" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#596D76" letter-spacing="0">Проектируемая архитектура • адаптеры требуют реализации</text>
+<line x1="60" y1="177" x2="1540" y2="177" stroke="#C9D5DA" stroke-width="1.2" stroke-linecap="round"/>
+<rect x="60" y="222" width="280" height="260" rx="12" fill="#FFFFFF" stroke="#C9D5DA" stroke-width="1.3"/>
+<text x="84" y="252" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="600" text-anchor="start" fill="#596D76" letter-spacing="0.7">ПАКЕТ СЦЕНАРИЯ</text>
+<text x="84" y="288" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="600" text-anchor="start" fill="#172D36" letter-spacing="0">Что проверяем</text>
+<text x="84" y="327" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#172D36" letter-spacing="0">Цель</text>
+<text x="84" y="352" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#596D76" letter-spacing="0">ожидаемый результат</text>
+<text x="84" y="379" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#172D36" letter-spacing="0">Условия</text>
+<text x="84" y="404" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#596D76" letter-spacing="0">состояние и ограничения</text>
+<text x="84" y="431" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#172D36" letter-spacing="0">Критерии</text>
+<text x="84" y="456" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#596D76" letter-spacing="0">предметные проверки</text>
+<line x1="340" y1="350" x2="390" y2="350" stroke="#81969F" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="390" y="222" width="790" height="260" rx="12" fill="#E5F3EF" stroke="#94BFB5" stroke-width="1.5"/>
+<text x="414" y="260" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="600" text-anchor="start" fill="#116F65" letter-spacing="0">Общее ядро платформы</text>
+<text x="1156" y="259" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" text-anchor="end" fill="#596D76" letter-spacing="0">сохраняется при смене среды</text>
+<rect x="414" y="286" width="356" height="66" rx="8" fill="#FFFFFF" stroke="#94BFB5" stroke-width="1.1"/>
+<text x="432" y="313" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="600" text-anchor="start" fill="#172D36" letter-spacing="0">Планировщик</text>
+<text x="432" y="337" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#596D76" letter-spacing="0">подцели и выбор действия</text>
+<rect x="800" y="286" width="356" height="66" rx="8" fill="#FFFFFF" stroke="#94BFB5" stroke-width="1.1"/>
+<text x="818" y="313" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="600" text-anchor="start" fill="#172D36" letter-spacing="0">Память</text>
+<text x="818" y="337" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#596D76" letter-spacing="0">опыт и ограничения</text>
+<rect x="414" y="391" width="356" height="66" rx="8" fill="#FFFFFF" stroke="#94BFB5" stroke-width="1.1"/>
+<text x="432" y="418" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="600" text-anchor="start" fill="#172D36" letter-spacing="0">Исполнение</text>
+<text x="432" y="442" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#596D76" letter-spacing="0">разрешённые действия</text>
+<rect x="800" y="391" width="356" height="66" rx="8" fill="#FFFFFF" stroke="#94BFB5" stroke-width="1.1"/>
+<text x="818" y="418" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="600" text-anchor="start" fill="#172D36" letter-spacing="0">Проверки</text>
+<text x="818" y="442" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#596D76" letter-spacing="0">независимая оценка фактов</text>
+<line x1="592" y1="352" x2="592" y2="391" stroke="#81969F" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arrow)"/>
+<line x1="770" y1="424" x2="800" y2="424" stroke="#81969F" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arrow)"/>
+<line x1="978" y1="391" x2="978" y2="352" stroke="#81969F" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arrow)"/>
+<line x1="800" y1="319" x2="770" y2="319" stroke="#81969F" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arrow)"/>
+<line x1="1180" y1="284" x2="1230" y2="284" stroke="#81969F" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="1230" y="222" width="310" height="126" rx="12" fill="#FFFFFF" stroke="#C9D5DA" stroke-width="1.3"/>
+<text x="1254" y="259" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="600" text-anchor="start" fill="#172D36" letter-spacing="0">Журнал событий</text>
+<text x="1254" y="292" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#596D76" letter-spacing="0">Шаги, статусы, доказательства</text>
+<text x="1254" y="320" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#596D76" letter-spacing="0">наблюдение → действие → итог</text>
+<line x1="1385" y1="348" x2="1385" y2="393" stroke="#81969F" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="1230" y="393" width="310" height="89" rx="12" fill="#FFFFFF" stroke="#C9D5DA" stroke-width="1.3"/>
+<text x="1254" y="427" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="600" text-anchor="start" fill="#172D36" letter-spacing="0">Визуальная консоль</text>
+<text x="1254" y="458" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#596D76" letter-spacing="0">Графы • трассы • отчёт</text>
+<line x1="785" y1="482" x2="785" y2="552" stroke="#81969F" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<text x="808" y="525" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#596D76" letter-spacing="0">запрос / результат</text>
+<rect x="60" y="552" width="1480" height="77" rx="10" fill="#FFFFFF" stroke="#C9D5DA" stroke-width="1.3"/>
+<text x="84" y="585" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="600" text-anchor="start" fill="#172D36" letter-spacing="0">Общий контракт адаптера</text>
+<text x="84" y="610" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#596D76" letter-spacing="0">Действия и проверки зависят от среды</text>
+<text x="1514" y="599" font-family="DejaVu Sans Mono, monospace" font-size="23" font-weight="400" text-anchor="end" fill="#116F65" letter-spacing="0">reset · observe · act · evaluate · capabilities</text>
+<line x1="785" y1="629" x2="785" y2="651" stroke="#81969F" stroke-width="1.7" stroke-linecap="round"/>
+<line x1="290" y1="651" x2="1310" y2="651" stroke="#81969F" stroke-width="1.7" stroke-linecap="round"/>
+<line x1="290" y1="651" x2="290" y2="678" stroke="#81969F" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arrow)"/>
+<line x1="800" y1="651" x2="800" y2="678" stroke="#81969F" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arrow)"/>
+<line x1="1310" y1="651" x2="1310" y2="678" stroke="#81969F" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="60" y="678" width="460" height="71" rx="9" fill="#E5F3EF" stroke="#94BFB5" stroke-width="1.2"/>
+<text x="80" y="704" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="600" text-anchor="start" fill="#116F65" letter-spacing="0.25">АДАПТЕР ROBLOX · ПЛАН</text>
+<text x="80" y="733" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172D36" letter-spacing="0">Roblox Studio / MCP</text>
+<line x1="290" y1="749" x2="290" y2="783" stroke="#81969F" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="60" y="783" width="460" height="112" rx="10" fill="#FFFFFF" stroke="#C9D5DA" stroke-width="1.3"/>
+<text x="84" y="818" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="600" text-anchor="start" fill="#172D36" letter-spacing="0">GSA67</text>
+<text x="84" y="850" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#596D76" letter-spacing="0">Курьерская доставка</text>
+<text x="84" y="878" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="600" text-anchor="start" fill="#116F65" letter-spacing="0">Первый стенд</text>
+<rect x="570" y="678" width="460" height="71" rx="9" fill="#E5F3EF" stroke="#94BFB5" stroke-width="1.2"/>
+<text x="590" y="704" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="600" text-anchor="start" fill="#116F65" letter-spacing="0.25">АДАПТЕР СИМУЛЯТОРА · ПЛАН</text>
+<text x="590" y="733" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172D36" letter-spacing="0">API симулятора</text>
+<line x1="800" y1="749" x2="800" y2="783" stroke="#81969F" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="570" y="783" width="460" height="112" rx="10" fill="#FFFFFF" stroke="#C9D5DA" stroke-width="1.3"/>
+<text x="594" y="818" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="600" text-anchor="start" fill="#172D36" letter-spacing="0">Складской тренажёр</text>
+<text x="594" y="850" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#596D76" letter-spacing="0">Перемещение груза</text>
+<text x="594" y="878" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="600" text-anchor="start" fill="#116F65" letter-spacing="0">Следующий пилот</text>
+<rect x="1080" y="678" width="460" height="71" rx="9" fill="#E5F3EF" stroke="#94BFB5" stroke-width="1.2"/>
+<text x="1100" y="704" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="600" text-anchor="start" fill="#116F65" letter-spacing="0.25">АДАПТЕР УЧЕБНОГО UI · ПЛАН</text>
+<text x="1100" y="733" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172D36" letter-spacing="0">Действия и состояние UI</text>
+<line x1="1310" y1="749" x2="1310" y2="783" stroke="#81969F" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="1080" y="783" width="460" height="112" rx="10" fill="#FFFFFF" stroke="#C9D5DA" stroke-width="1.3"/>
+<text x="1104" y="818" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="600" text-anchor="start" fill="#172D36" letter-spacing="0">Тренажёр оператора</text>
+<text x="1104" y="850" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#596D76" letter-spacing="0">Обработка учебной заявки</text>
+<text x="1104" y="878" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="600" text-anchor="start" fill="#116F65" letter-spacing="0">Следующий пилот</text>
+<line x1="60" y1="926" x2="1540" y2="926" stroke="#C9D5DA" stroke-width="1.2" stroke-linecap="round"/>
+<text x="60" y="961" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="600" text-anchor="start" fill="#116F65" letter-spacing="0.6">ЦЕЛЬ ПРОВЕРКИ</text>
+<text x="254" y="962" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" text-anchor="start" fill="#172D36" letter-spacing="0">Переносимость доказываем двумя реально подключёнными средами</text>
+</svg>
