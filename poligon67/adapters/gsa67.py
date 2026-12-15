@@ -8,6 +8,7 @@ import time
 from typing import Protocol
 
 from .studio import DROPS, player_input
+from ..core.interfaces import RunDeadlineExceeded
 from ..validation import ConfigurationError, require_uuid, validate_action, validate_scenario
 
 ACTIONS = {"walk_hub": "Подойти к киоску", "take_order": "Взять заказ у киоска",
@@ -46,6 +47,7 @@ class CourierAdapter:
         self.cache = {}
         self.revision = 0
         self.started = self.uncertain = self.ready = False
+        self.delivery_confirmed = False
         self.limit = 0
         self.clock = time.monotonic
 
@@ -58,7 +60,7 @@ class CourierAdapter:
             raise ConfigurationError("GSA67 NOT RUN. Нет согласованной изолированной сессии и источника RewardGranted")
 
     def capabilities(self):
-        return dict(environment_id="gsa67", adapter_version="0.2.0", supports_reset=self.session is not None,
+        return dict(environment_id="gsa67", adapter_version="0.2.1", supports_reset=self.session is not None,
                     supports_multi_actor=False, action_schemas={
                         name: dict(type="object", description=label, properties={}, required=[], additionalProperties=False)
                         for name, label in ACTIONS.items()},
@@ -71,15 +73,23 @@ class CourierAdapter:
             raise RuntimeError("Нельзя менять предел запущенной сессии")
         self.limit, self.clock = deadline, clock
 
-    def _call(self, fn, *args, cap=5):
+    def _call(self, fn, *args, cap=5, dispatch=False):
         now = self.clock()
         end = min(now + cap, self.limit)
-        if end <= now:
-            raise TimeoutError("Исчерпан бюджет Studio")
-        value = fn(*args, end - now)
-        if self.clock() >= end:
-            raise TimeoutError("Поздний ответ Studio")
-        return value
+        try:
+            if end <= now:
+                raise TimeoutError("Исчерпан бюджет Studio")
+            if dispatch:
+                self.uncertain = True
+            value = fn(*args, end - now)
+            if self.clock() >= end:
+                raise TimeoutError("Поздний ответ Studio")
+            return value
+        except TimeoutError as error:
+            # Между отправкой и подтверждением истечение времени не доказывает отказ.
+            if not self.uncertain and self.clock() >= self.limit:
+                raise RunDeadlineExceeded from error
+            raise
 
     def _read(self):
         data = self._call(self.session.public)
@@ -98,6 +108,7 @@ class CourierAdapter:
                 or status.get("isolated") is not True or type(status.get("players")) is not int
                 or status["players"] != 1):
             raise RuntimeError("Изоляция Player не подтверждена")
+        self.variable_rate = scenario["scenario_version"] == "2.0.0"
         self.actor = scenario["actor_id"]
         self.data = self._read()
         if self.data["destination"] is not None:
@@ -113,7 +124,20 @@ class CourierAdapter:
     def evaluation_snapshot(self):
         if not self.ready:
             raise RuntimeError("Снимок недоступен")
-        return deepcopy(self._call(self.session.facts))
+        facts = self._call(self.session.facts)
+        # Очередь выплаты и публикация Completed асинхронны. Одно окно
+        # ожидания на заказ, включая автоматическое вручение при ходьбе.
+        if not self.uncertain and not self.delivery_confirmed:
+            checks = _checks(self.run_id, facts, variable_rate=self.variable_rate)
+            if checks["delivered"]:
+                self.delivery_confirmed = True
+                for _ in range(8):
+                    if checks["reward_granted"] or not checks["delivered"]:
+                        break
+                    time.sleep(min(0.25, max(0, self.limit - self.clock())))
+                    facts = self._call(self.session.facts)
+                    checks = _checks(self.run_id, facts, variable_rate=self.variable_rate)
+        return deepcopy(facts)
 
     def act(self, actor_id, action):
         validate_action(action)
@@ -142,6 +166,8 @@ class CourierAdapter:
             return result("invalid_arguments")
         if action["expected_revision"] != self.revision:
             return result("stale_observation")
+        if self.delivery_confirmed:
+            return result("order_completed")
         current = self._read()
         if current != self.data:
             # Например, стекло вручено самой средой за время генерации решения.
@@ -158,9 +184,8 @@ class CourierAdapter:
         tool, args = player_input(name, dest)
         old_limit = self.limit
         self.limit = min(old_limit, self.clock() + 40)
-        self.uncertain = True
         try:
-            self._call(self.session.send, tool, args, cap=40)
+            self._call(self.session.send, tool, args, cap=40, dispatch=True)
             for _ in range(8):
                 data = self._read()
                 if name in ("deliver", "walk_drop") and data["destination"] is None:

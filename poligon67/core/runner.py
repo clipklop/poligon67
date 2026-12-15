@@ -16,7 +16,7 @@ from ..validation import (
     validate_scenario,
 )
 from .events import ArtifactError, EventSink, prepare_output, write_json
-from .interfaces import Controller, EnvironmentAdapter, Evaluator
+from .interfaces import Controller, EnvironmentAdapter, Evaluator, RunDeadlineExceeded
 from .model_budget import (
     ControllerFailure, ModelCallBudget, ModelBudgetExceeded, ModelDeadlineExceeded,
 )
@@ -148,12 +148,18 @@ class Runner:
             return value
 
         def inspect_state(current_observation: dict, parent: str) -> None:
-            nonlocal observation, observation_event, snapshot, evaluation, phase
+            nonlocal observation, observation_event, phase
             phase = "adapter_error"
             observation = deepcopy(current_observation)
             validate_observation(observation, actor_id)
             observation_event = sink.emit("observation.received", {"observation": observation},
                                           actor_id=actor_id, parent=parent)
+            refresh_evaluation()
+
+        def refresh_evaluation() -> None:
+            nonlocal snapshot, evaluation, phase
+            phase = "adapter_error"
+            snapshot = evaluation = None
             snapshot = deepcopy(external(self.adapter.evaluation_snapshot, final_inspection=True))
             require_object(snapshot, "evaluation snapshot")
             evaluation = deepcopy(external(self.evaluator.evaluate, self.run_id, deepcopy(snapshot), deepcopy(scenario),
@@ -207,7 +213,8 @@ class Runner:
                         plan_event = sink.emit(event_type, payload, actor_id=actor_id, parent=observation_event)
                         plan_signature = signature
                     if decision["kind"] == "stop":
-                        outcome, reason = "incomplete", "controller_stopped"
+                        refresh_evaluation()
+                        outcome, reason = terminal_state() or ("incomplete", "controller_stopped")
                         break
                     if deadline_expired():
                         outcome, reason = "budget_exceeded", "time_budget"
@@ -233,11 +240,11 @@ class Runner:
                     else:
                         try:
                             result = external(self.adapter.act, actor_id, deepcopy(request))
-                        except _DeadlineExpired:
+                        except (_DeadlineExpired, RunDeadlineExceeded):
                             result = {
                                 "schema_version": "1.0", "action_id": request["action_id"],
                                 "admission": "rejected", "status": "rejected", "code": "time_budget",
-                                "message": "Deadline истёк до передачи действия адаптеру",
+                                "message": "Deadline истёк до отправки команды среде",
                                 "state_revision": observation["revision"], "duplicate": False, "evidence_refs": [],
                             }
                     validate_result(result, request["action_id"])
@@ -253,7 +260,7 @@ class Runner:
                     history.append({"observation": deepcopy(observation), "action": deepcopy(request), "result": deepcopy(result)})
                     updated = external(self.adapter.observe, actor_id, final_inspection=True)
                     inspect_state(updated, result_event)
-            except (_DeadlineExpired, ModelDeadlineExceeded):
+            except (_DeadlineExpired, RunDeadlineExceeded, ModelDeadlineExceeded):
                 outcome, reason = "budget_exceeded", "time_budget"
             except ModelBudgetExceeded:
                 outcome, reason = "budget_exceeded", "model_budget"

@@ -166,3 +166,149 @@ class CourierTest(unittest.TestCase):
         self.assertFalse(evaluate(facts | {"run_id": "other"}))
         self.assertFalse(evaluate(facts | {"events": facts["events"][:2], "coins": 100}))
         self.assertFalse(evaluate(facts | {"events": facts["events"] + [grant]}))
+
+
+class DeliverySession(Session):
+    """Время идёт только при ожидании или моделируемой задержке."""
+
+    def __init__(self):
+        super().__init__()
+        self.payment_at = 0.1
+        self.auto = False
+        self.completed = False
+        self.grant_changes = {}
+
+    def send(self, name, arguments, timeout):
+        self.sent += 1
+        if self.sent == 1:
+            self.data["at_hub"] = True
+        elif self.sent == 2:
+            self.data["destination"] = "drop_park"
+        elif self.sent == 3 and not self.auto:
+            self.data.update(at_hub=False, at_drop=True)
+        else:
+            self.completed = True
+            self.data.update(at_hub=False, at_drop=False, destination=None)
+
+    def facts(self, timeout):
+        snapshot = super().facts(timeout)
+        if not self.completed:
+            return snapshot
+        base = dict(player="local", order="a", generation=1, drop="drop_park")
+        reward = "100/courier/a/local"
+        events = snapshot["events"]
+        events.extend([base | dict(event="CourierStarted", personal=False),
+                       base | dict(event="CourierCompleted", reward=reward)])
+        paid = self.now >= self.payment_at
+        if paid:
+            events.append(dict(event="RewardGranted", player="local", source="courier/a/local",
+                               reward=reward, amount=100, night=False) | self.grant_changes)
+        snapshot["profile"] = dict(mode="Memory", coins=100 if paid else 0,
+                                   deliveries=1, orders=0, pending=int(not paid))
+        return snapshot
+
+
+class CourierBoundaryTest(unittest.TestCase):
+    def execute(self, session, decision_time=0, stop_time=0):
+        from unittest.mock import patch
+        from poligon67.controllers.scripted import CourierController
+
+        class Policy(CourierController):
+            def decide(self, goal, observation, capabilities, history):
+                if not history:
+                    session.now += decision_time
+                decision = super().decide(goal, observation, capabilities, history)
+                if decision["kind"] == "stop":
+                    session.now += stop_time
+                return decision
+
+        def advance(seconds):
+            session.now += seconds
+
+        run = str(uuid4())
+        self.adapter = CourierAdapter(run, session)
+        runner = Runner(self.adapter, Policy(), CourierEvaluator(), run_id=run, clock=lambda: session.now)
+        scenario = json.loads(PATH.with_name("gsa67-courier-v2.json").read_bytes())
+        with TemporaryDirectory() as output, patch("poligon67.adapters.gsa67.time.sleep", advance):
+            report = runner.run(scenario, "a" * 64, Path(output))
+            state = Path(output, "state.json")
+            self.state = json.loads(state.read_bytes()) if state.exists() else None
+            self.events = [json.loads(line) for line in Path(output, "events.jsonl").read_text().splitlines()]
+        return report["outcome"], report["reason"]
+
+    def test_wait_for_payment_after_manual_or_auto_delivery(self):
+        for auto in (False, True):
+            with self.subTest(auto=auto):
+                session = DeliverySession()
+                session.auto = auto
+                self.assertEqual(self.execute(session), ("success", "goal_reached"))
+                self.assertEqual(session.sent, 3 if auto else 4)
+                self.assertEqual(self.state["profile"]["pending"], 0)
+                self.assertLessEqual(session.now, 0.25)
+
+    def test_refresh_on_stop_after_poll_window(self):
+        session = DeliverySession()
+        session.payment_at = 2.1
+        self.assertEqual(self.execute(session, stop_time=0.2), ("success", "goal_reached"))
+        self.assertEqual(session.sent, 4)
+        self.assertEqual(self.state["events"][-1]["event"], "RewardGranted")
+
+    def test_missing_or_unlinked_payment_never_retries_delivery(self):
+        for changes in (None, {"reward": "other"}, {"player": "other"}, {"source": "courier/b/local"}):
+            with self.subTest(changes=changes):
+                session = DeliverySession()
+                if changes is None:
+                    session.payment_at = float("inf")
+                else:
+                    session.grant_changes = changes
+                self.assertEqual(self.execute(session), ("incomplete", "controller_stopped"))
+                self.assertLessEqual(session.now, 2)
+                self.assertEqual(session.sent, 4)
+                rejected = self.adapter.act("agent-1", request() | {"expected_revision": 4})
+                self.assertEqual(rejected["code"], "order_completed")
+                self.assertEqual(session.sent, 4)
+
+    def test_payment_wait_respects_deadline(self):
+        session = DeliverySession()
+        session.payment_at = 301
+        self.assertEqual(self.execute(session, decision_time=299.9), ("budget_exceeded", "time_budget"))
+        self.assertEqual(session.now, 300)
+        self.assertEqual(session.sent, 4)
+        self.assertIsNone(self.state)
+
+    def test_freshness_timeout_before_dispatch(self):
+        for start, expected in [(299, ("budget_exceeded", "time_budget")), (100, ("error", "adapter_error"))]:
+            with self.subTest(start=start):
+                session = Session()
+                def public(timeout):
+                    if session.now:
+                        session.now += timeout
+                        raise TimeoutError
+                    return session.data
+                session.public = public
+                self.assertEqual(self.execute(session, decision_time=start), expected)
+                self.assertEqual(session.sent, 0)
+                self.assertEqual(session.now, min(start + 5, 300))
+                if start == 299:
+                    failed = [e["payload"]["result"] for e in self.events if e["type"] == "action.failed"]
+                    self.assertEqual([r["code"] for r in failed], ["time_budget"])
+                    self.assertIsNone(self.state)
+
+    def test_final_read_exhausts_budget_without_stale_snapshot(self):
+        session = Session()
+        def facts(timeout):
+            if session.sent:
+                session.now += timeout
+            return Session.facts(session, timeout)
+        session.facts = facts
+        self.assertEqual(self.execute(session, decision_time=299), ("budget_exceeded", "time_budget"))
+        self.assertEqual(session.sent, 1)
+        self.assertIsNone(self.state)
+        self.assertEqual(self.events[-1]["payload"]["actions_succeeded"], 1)
+
+    def test_unknown_effect_at_deadline_is_adapter_error(self):
+        session = Session()
+        session.mode = "late"
+        self.assertEqual(self.execute(session, decision_time=299), ("error", "adapter_error"))
+        self.assertTrue(self.adapter.uncertain)
+        self.assertEqual(session.sent, 1)
