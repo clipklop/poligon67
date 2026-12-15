@@ -22,4 +22,4 @@ Evidence T002–T006: code 9cbb0d56b6bb679d0dc70eefa9ebf058eb8c900e, [Actions 49
 - [x] LOC-T004 — проверить настоящий Decision с json_schema отдельно от запусков. LLM-FR-004,008,016 → LLM-AC-LOCAL.
 - [x] LOC-T005 — собрать все исходы, JSONL, отчёты и снимки серии. LLM-FR-009,011,016 → LLM-AC-LIVE, LLM-AC-LOCAL, AC-011.
 - [x] LOC-T006 — проверить actual/llm в браузере, сохранить снимки экрана. VC-T007 → VC-AC-009, AC-013. Chrome 158, [пять снимков](../../docs/experiments/OLLAMA_INKLING_LOCAL.md#снимки-экрана).
-- [ ] LOC-T007 — опубликовать манифест, отчёт с ограничениями и зависимый draft PR. LLM-AC-LOCAL.
+- [x] LOC-T007 — опубликовать манифест, отчёт с ограничениями и зависимый [черновик PR #12](https://github.com/clipklop/poligon67/pull/12). LLM-AC-LOCAL.

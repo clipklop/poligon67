@@ -2,7 +2,7 @@
 
 Дата: 15 декабря 2026 года, Москва.
 
-**P67-002A / [#11](https://github.com/clipklop/poligon67/issues/11).** Локальная Ollama прошла приёмку на складе. [Отчёт, ограничения и команды](docs/experiments/OLLAMA_INKLING_LOCAL.md) · [шесть журналов, отчёты, снимки и манифест](examples/warehouse-ollama/README.md). [Приёмка консоли и снимки экрана](docs/experiments/OLLAMA_INKLING_LOCAL.md#браузерная-приёмка) подтверждены в Chrome.
+**P67-002A / [#11](https://github.com/clipklop/poligon67/issues/11).** Локальная Ollama и консоль прошли приёмку на складе. Открыт [черновик PR #12](https://github.com/clipklop/poligon67/pull/12). [Отчёт и команды](docs/experiments/OLLAMA_INKLING_LOCAL.md) · [шесть журналов, отчёты, состояния и манифест](examples/warehouse-ollama/README.md) · [пять снимков Chrome](docs/experiments/OLLAMA_INKLING_LOCAL.md#снимки-экрана).
 
 | Компонент | Состояние | Основание |
 |---|---|---|
